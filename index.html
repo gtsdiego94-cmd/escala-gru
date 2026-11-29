@@ -1271,11 +1271,22 @@
 
   function carregarFaturamentoT1Dia(mesKey, dia) {
     try {
-      if (typeof localStorage === 'undefined') return null;
-      const raw = localStorage.getItem(getFaturamentoT1Key(mesKey, dia));
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      return (parsed && typeof parsed === 'object') ? parsed : null;
+      // 1. Prioridade: dados manuais importados via botão (localStorage)
+      if (typeof localStorage !== 'undefined') {
+        const raw = localStorage.getItem(getFaturamentoT1Key(mesKey, dia));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      }
+      // 2. Fallback: dados injetados automaticamente pelo Sentinela
+      if (typeof FATURAMENTO_T1_ATUAL !== 'undefined' && FATURAMENTO_T1_ATUAL) {
+        const ftDia = String(dia).padStart(2, '0');
+        if (FATURAMENTO_T1_ATUAL.mesKey === mesKey && FATURAMENTO_T1_ATUAL.dia === ftDia) {
+          return FATURAMENTO_T1_ATUAL;
+        }
+      }
+      return null;
     } catch (e) {
       return null;
     }
@@ -2908,7 +2919,7 @@
     ],
     "dataTurno": "29/11/2026",
     "arquivoNome": "RelatorioMovimentoCaixa 2026-11-28 07-50-19.xlsx",
-    "atualizadoEm": "29/11/2026 13:20"
+    "atualizadoEm": "29/11/2026 13:31"
   },
   "2025-11": {
     "chaveMes": "2025-11",
@@ -3612,6 +3623,32 @@
   "dataTurno": "29/11/2026",
   "arquivoNome": "RelatorioMovimentoCaixa 2026-11-28 07-50-19.xlsx"
 }; // __END_DADOS_ATUAIS__
+
+    let FATURAMENTO_T1_ATUAL = {
+  "mesKey": "2026-11",
+  "dia": "28",
+  "totalT1": 466835.0,
+  "qtdColabs": 16,
+  "arquivo": "RelatorioMovimentoCaixa 2026-11-28 07-50-19.xlsx",
+  "porColaborador": {
+    "RODRIGO SILVA": 34730.0,
+    "VICTOR COSTA DOMENE DOS SANTOS": 32209.0,
+    "DALTON DUARTE": 54773.0,
+    "RICARDO LIMA": 36946.0,
+    "DANILO PEREIRA": 33824.0,
+    "KAUAN MIRANDA": 28040.0,
+    "KAUE AMORIM": 25296.0,
+    "WILSON": 25728.0,
+    "MATHEUS SENHORINHO": 30323.0,
+    "PEDRO HENRIQUE DA SILVA SANTOS": 28910.0,
+    "JOAO FERREIRA": 30138.0,
+    "LUCAS TRINDADE": 32586.0,
+    "EDUARDO LIMA": 43144.0,
+    "KAUAN GERALDO": 21855.0,
+    "JOSE RAMOS": 7736.0,
+    "DIEGO ALMEIDA": 597.0
+  }
+}; // __END_FATURAMENTO_T1__
 
     const META_BRONZE = 1500000;
     const META_PRATA  = 1600000;

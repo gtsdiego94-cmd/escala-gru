@@ -184,6 +184,29 @@ def processar_relatorio():
             'media': media
         })
 
+    # === FATURAMENTO TURNO 1 (somente Turno A) ===
+    def normalizar_nome_fat(s):
+        import unicodedata
+        s = unicodedata.normalize("NFD", s)
+        s = ''.join(ch for ch in s if unicodedata.category(ch) != 'Mn')
+        s = s.upper()
+        import re
+        s = re.sub(r'[^A-Z0-9 ]', ' ', s)
+        s = re.sub(r'\s+', ' ', s).strip()
+        return s
+
+    fat_t1_por_colab = {}
+    fat_t1_total = 0.0
+    for k, c in colabs_map.items():
+        if c['turno'] == 'A':
+            nome_norm = normalizar_nome_fat(c['nome'])
+            fat_t1_por_colab[nome_norm] = round(c['fat'], 2)
+            fat_t1_total += c['fat']
+
+    dia_ref = datetime.now().strftime("%d")
+    if len(dias_unicos) > 0:
+        dia_ref = str(max(dias_unicos).day).zfill(2)
+
     # Detecção dinâmica do Mês e Dias (Multi-Mês)
     MESES_PT = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"]
     ano_atual = datetime.now().year
@@ -302,9 +325,32 @@ def processar_relatorio():
 
             bloco_subst = "let DADOS_ATUAIS = " + json.dumps(novo_dados, indent=2, ensure_ascii=False) + "; // __END_DADOS_ATUAIS__"
             html = html[:start] + bloco_subst + html[end:]
+
+            # === Injeção FATURAMENTO_T1_ATUAL ===
+            fat_t1_dados = {
+                "mesKey": chave_mes,
+                "dia": dia_ref,
+                "totalT1": round(fat_t1_total, 2),
+                "qtdColabs": len(fat_t1_por_colab),
+                "arquivo": os.path.basename(arquivo),
+                "porColaborador": fat_t1_por_colab
+            }
+            start_ft = html.find("let FATURAMENTO_T1_ATUAL = ")
+            if start_ft != -1:
+                end_ft_marker = html.find("// __END_FATURAMENTO_T1__", start_ft)
+                if end_ft_marker != -1:
+                    end_ft = end_ft_marker + len("// __END_FATURAMENTO_T1__")
+                else:
+                    end_ft = html.find(";", start_ft) + 1
+                bloco_ft = "let FATURAMENTO_T1_ATUAL = " + json.dumps(fat_t1_dados, indent=2, ensure_ascii=False) + "; // __END_FATURAMENTO_T1__"
+                html = html[:start_ft] + bloco_ft + html[end_ft:]
+                print(f"✅ FATURAMENTO_T1_ATUAL injetado: {len(fat_t1_por_colab)} colaboradores, total R$ {fat_t1_total:.2f}")
+            else:
+                print("⚠️ Aviso: bloco FATURAMENTO_T1_ATUAL não localizado no index.html")
+
             with open(INDEX_PATH, "w", encoding="utf-8") as f:
                 f.write(html)
-            print("✅ index.html atualizado com sucesso (DADOS_ATUAIS + HISTORICO_VENDAS)!")
+            print("✅ index.html atualizado com sucesso (DADOS_ATUAIS + HISTORICO_VENDAS + FATURAMENTO_T1)!")
         else:
             print("⚠️ Aviso: bloco DADOS_ATUAIS não localizado no index.html")
 
