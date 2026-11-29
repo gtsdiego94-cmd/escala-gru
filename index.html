@@ -59,7 +59,7 @@
       <button id="tab-btn-novembro" onclick="switchTab('novembro')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer bg-blue-600 text-white shadow-sm">
         <span>Escala</span>
       </button>
-      <button id="tab-btn-vendas" onclick="switchTab('vendas')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer text-[#94a3b8] hover:text-white hover:bg-[#1e2530]" title="Vendas & Metas">
+      <button id="tab-btn-vendas" onclick="switchTab('novembro')" class="hidden px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer text-[#94a3b8] hover:text-white hover:bg-[#1e2530]" title="Desativado" disabled>
         <span>Vendas</span>
       </button>
     </div>
@@ -508,11 +508,18 @@
             </div>
             <button type="button" onclick="mudarDia(1)" class="w-8 h-8 rounded-lg bg-[#141923] border border-[var(--border)] hover:border-blue-500/50 text-white font-bold flex items-center justify-center transition cursor-pointer" title="Próximo dia">›</button>
           </div>
-          <button type="button" id="btn-toggle-calendario" onclick="toggleCalendario()" class="px-3 py-1.5 rounded-lg bg-[#141923] border border-[var(--border)] hover:border-blue-500/40 text-xs font-semibold text-[#94a3b8] hover:text-white transition cursor-pointer flex items-center gap-1.5">
-            <span>Calendário do Mês</span>
-            <span id="calendario-seta" class="font-mono-code text-[10px]">▾</span>
-          </button>
+          <div class="flex items-center gap-2 flex-wrap">
+            <input type="file" id="faturamentoTurno1Input" accept=".xlsx,.xls,.csv,.txt,.tsv,*" class="hidden" onchange="handleFaturamentoTurno1Upload(event)">
+            <button type="button" id="btn-puxar-faturamento-t1" onclick="document.getElementById('faturamentoTurno1Input').click()" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 hover:bg-emerald-600/30 text-xs font-bold text-emerald-300 transition cursor-pointer flex items-center gap-1.5" title="Importar relatório OneBoss do Turno 1 (substitui o anterior do dia)">
+              <span>📂 Puxar Faturamento (T1)</span>
+            </button>
+            <button type="button" id="btn-toggle-calendario" onclick="toggleCalendario()" class="px-3 py-1.5 rounded-lg bg-[#141923] border border-[var(--border)] hover:border-blue-500/40 text-xs font-semibold text-[#94a3b8] hover:text-white transition cursor-pointer flex items-center gap-1.5">
+              <span>Calendário do Mês</span>
+              <span id="calendario-seta" class="font-mono-code text-[10px]">▾</span>
+            </button>
+          </div>
         </div>
+        <div id="faturamento-t1-resumo" class="hidden mt-2.5 pt-2.5 border-t border-[var(--border)]/50 flex items-center justify-between gap-2 flex-wrap text-xs"></div>
         <div id="calendario-wrapper" class="hidden mt-3 pt-3 border-t border-[var(--border)]/60">
           <div id="dayGrid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-15 gap-1.5"></div>
         </div>
@@ -1023,10 +1030,14 @@
       const elEscalaReal = document.getElementById('container-escala-real');
       const elTurnoB = document.getElementById('container-turno-b');
       const elEquidade = document.getElementById('container-equidade');
+      const btnFatT1 = document.getElementById('btn-puxar-faturamento-t1');
+      const resFatT1 = document.getElementById('faturamento-t1-resumo');
       if (elPostosA) elPostosA.classList.add('hidden');
       if (elEscalaReal) elEscalaReal.classList.add('hidden');
       if (elTurnoB) elTurnoB.classList.remove('hidden');
       if (elEquidade) elEquidade.classList.add('hidden');
+      if (btnFatT1) btnFatT1.classList.add('hidden');
+      if (resFatT1) resFatT1.classList.add('hidden');
 
       const totalTrabEl = document.getElementById('turno-b-total-trab');
       if (totalTrabEl) totalTrabEl.textContent = `${trabalhando.length} Operadores`;
@@ -1104,13 +1115,18 @@
     const elEscalaReal = document.getElementById('container-escala-real');
     const elTurnoB = document.getElementById('container-turno-b');
     const elEquidade = document.getElementById('container-equidade');
+    const btnFatT1 = document.getElementById('btn-puxar-faturamento-t1');
     if (elPostosA) elPostosA.classList.remove('hidden');
     if (elEscalaReal) elEscalaReal.classList.remove('hidden');
     if (elTurnoB) elTurnoB.classList.add('hidden');
+    if (btnFatT1) btnFatT1.classList.remove('hidden');
     if (elEquidade) {
       if (briefingMode) elEquidade.classList.add('hidden');
       else elEquidade.classList.remove('hidden');
     }
+
+    const fatDia = carregarFaturamentoT1Dia(activeEscalaKey, selectedDay);
+    renderResumoFaturamentoT1(fatDia);
 
     const currentRes = getActiveRes();
     const day = currentRes.allDays[selectedDay - 1];
@@ -1156,9 +1172,14 @@
       const badgeLabel = isGru11Inativa ? 'INATIVA' : s.label;
       const badgeStyle = isGru11Inativa ? 'bg-slate-800 text-slate-500' : `${s.badgeBg} ${s.text}`;
       const rowBorder = isGru11Inativa ? 'border-[#1e2530] border-l-4 border-l-slate-700 opacity-60' : s.border;
+      const fatVal = (!isGru11Inativa && person) ? buscarFaturamentoColab(person, fatDia) : null;
+      const fatBadge = (fatVal !== null)
+        ? `<span class="badge bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono-code text-[11px]">${formatarBRLSimples(fatVal)}</span>`
+        : '';
       return `<div class="gru-row ${s.bg} border ${rowBorder}">
         <span class="font-mono-code font-extrabold text-base min-w-[2.75rem] text-white">G${parseInt(gru.replace("GRU-",""))}</span>
         <span class="flex-1 font-semibold text-sm text-slate-100 truncate">${displayPerson}</span>
+        ${fatBadge}
         <span class="badge ${badgeStyle} font-mono-code text-[10px]">${badgeLabel}</span></div>`;
     }).join('');
 
@@ -1170,21 +1191,28 @@
     </div>`;
 
     const gru02cat = GRU02_FORTE.has(dow) ? "Forte" : "Média";
+    const fatR1 = day.r1 ? buscarFaturamentoColab(day.r1, fatDia) : null;
+    const fatR2 = day.r2 ? buscarFaturamentoColab(day.r2, fatDia) : null;
     document.getElementById('rendicoes').innerHTML = `
       <div class="gru-row bg-[#141923] border border-[#1e2530] border-l-4 border-l-orange-500 rounded-lg">
         <span class="font-mono-code font-extrabold text-base text-orange-400 min-w-[2.75rem]">R1</span>
         <div class="flex-1 min-w-0"><div class="font-semibold text-sm text-white truncate">${day.r1||'<span class="italic text-[var(--muted-foreground)]">—</span>'}</div>
         <div class="text-[11px] font-mono-code text-[var(--muted-foreground)] mt-0.5"><span class="text-red-400">G6</span> → <span class="${gru02cat==='Forte'?'text-red-400':'text-amber-300'}">G2</span> → <span class="text-sky-400">G1</span></div></div>
+        ${fatR1 !== null ? `<span class="badge bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono-code text-[11px]">${formatarBRLSimples(fatR1)}</span>` : ''}
         <span class="badge bg-orange-500/15 text-orange-400 font-mono-code text-[10px]">07:00</span></div>
       <div class="gru-row bg-[#141923] border border-[#1e2530] border-l-4 border-l-orange-500 rounded-lg">
         <span class="font-mono-code font-extrabold text-base text-orange-400 min-w-[2.75rem]">R2</span>
         <div class="flex-1 min-w-0"><div class="font-semibold text-sm text-white truncate">${day.r2||'<span class="italic text-[var(--muted-foreground)]">—</span>'}</div>
         <div class="text-[11px] font-mono-code text-[var(--muted-foreground)] mt-0.5"><span class="text-red-400">G8</span> → <span class="text-amber-300">G10</span> → <span class="text-amber-300">G5</span></div></div>
+        ${fatR2 !== null ? `<span class="badge bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono-code text-[11px]">${formatarBRLSimples(fatR2)}</span>` : ''}
         <span class="badge bg-orange-500/15 text-orange-400 font-mono-code text-[10px]">07:00</span></div>`;
 
     const apoioEl = document.getElementById('apoio');
     apoioEl.innerHTML = day.apoio.length
-      ? `<div class="flex flex-wrap gap-1.5">${day.apoio.map(p=>`<span class="badge bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 py-1 px-2.5 text-xs">${p}</span>`).join('')}</div>`
+      ? `<div class="flex flex-wrap gap-1.5">${day.apoio.map(p=>{
+          const fatAp = buscarFaturamentoColab(p, fatDia);
+          return `<span class="badge bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 py-1 px-2.5 text-xs">${p}${fatAp !== null ? ` • <span class="font-mono-code text-white ml-1">${formatarBRLSimples(fatAp)}</span>` : ''}</span>`;
+        }).join('')}</div>`
       : '<p class="text-xs text-[var(--muted-foreground)] italic">Todos alocados — nenhum apoio hoje</p>';
 
     const entries = Object.entries(currentRes.score).sort((a,b)=>b[1]-a[1]);
@@ -1218,6 +1246,270 @@
       document.getElementById('frase-texto').textContent = '\u201c' + f.frase + '\u201d';
       document.getElementById('frase-autor').textContent = '— ' + f.autor;
       document.getElementById('frase-fonte').textContent  = f.fonte;
+    }
+  }
+
+  // ===== FATURAMENTO TURNO 1 (ONEBOSS - TURNO A) =====
+  function getFaturamentoT1Key(mesKey, dia) {
+    return `faturamento_t1_${mesKey}_${String(dia).padStart(2, '0')}`;
+  }
+
+  function normalizarNomeFat(str) {
+    return (str || '')
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toUpperCase()
+      .replace(/[^A-Z0-9 ]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function formatarBRLSimples(val) {
+    const num = Number(val) || 0;
+    return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function carregarFaturamentoT1Dia(mesKey, dia) {
+    try {
+      if (typeof localStorage === 'undefined') return null;
+      const raw = localStorage.getItem(getFaturamentoT1Key(mesKey, dia));
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === 'object') ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function salvarFaturamentoT1Dia(mesKey, dia, dados) {
+    try {
+      if (typeof localStorage === 'undefined') return;
+      if (!dados) {
+        localStorage.removeItem(getFaturamentoT1Key(mesKey, dia));
+      } else {
+        // Sempre substitui o registro anterior daquele dia
+        localStorage.setItem(getFaturamentoT1Key(mesKey, dia), JSON.stringify(dados));
+      }
+    } catch (e) {
+      // ignora erro de armazenamento
+    }
+  }
+
+  function limparFaturamentoT1Dia() {
+    salvarFaturamentoT1Dia(activeEscalaKey, selectedDay, null);
+    render();
+  }
+
+  function buscarFaturamentoColab(nomeEscala, fatDia) {
+    if (!fatDia || !fatDia.porColaborador || !nomeEscala) return null;
+    const normEsc = normalizarNomeFat(nomeEscala);
+    const mapa = fatDia.porColaborador;
+
+    if (Object.prototype.hasOwnProperty.call(mapa, normEsc)) {
+      return mapa[normEsc];
+    }
+
+    // Match flexível por inclusão ou primeiro + último nome
+    const partesEsc = normEsc.split(' ').filter(Boolean);
+    const primeiroEsc = partesEsc[0] || '';
+    const ultimoEsc = partesEsc[partesEsc.length - 1] || '';
+
+    for (const [k, v] of Object.entries(mapa)) {
+      if (!k) continue;
+      if (normEsc.includes(k) || k.includes(normEsc)) return v;
+      const partesK = k.split(' ').filter(Boolean);
+      if (partesK.length >= 2 && partesEsc.length >= 2) {
+        if (partesK[0] === primeiroEsc && partesK[partesK.length - 1] === ultimoEsc) return v;
+      }
+    }
+    return null;
+  }
+
+  function renderResumoFaturamentoT1(fatDia) {
+    const el = document.getElementById('faturamento-t1-resumo');
+    if (!el) return;
+    if (!fatDia) {
+      el.classList.add('hidden');
+      el.innerHTML = '';
+      return;
+    }
+    el.classList.remove('hidden');
+    el.innerHTML = `
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono-code">FATURAMENTO T1: ${formatarBRLSimples(fatDia.totalT1 || 0)}</span>
+        <span class="text-[var(--muted-foreground)] truncate max-w-[260px]" title="${fatDia.arquivo || ''}">${fatDia.arquivo || 'Relatório OneBoss'} • ${fatDia.qtdColabs || 0} oper.</span>
+      </div>
+      <button type="button" onclick="limparFaturamentoT1Dia()" class="text-[11px] text-red-400 hover:text-red-300 underline cursor-pointer">Limpar do dia</button>
+    `;
+  }
+
+  function inferirTurno1Fallback(funcNome, turnoIdStr, turnoNumStr, horaStr) {
+    if (typeof inferirTurnoOneBoss === 'function') {
+      return inferirTurnoOneBoss(funcNome, turnoIdStr, turnoNumStr, horaStr);
+    }
+    const tId = (turnoIdStr || '').trim();
+    if (tId === '001' || tId === '1') return 'A';
+    if (tId === '002' || tId === '2' || tId === '003' || tId === '3' || tId === '004' || tId === '4') return 'B';
+    const tNum = (turnoNumStr || '').trim();
+    if (tNum === '1') return 'A';
+    if (tNum === '2' || tNum === '3' || tNum === '4') return 'B';
+    if (horaStr && horaStr.includes(':')) {
+      const p = horaStr.split(':');
+      const minTot = (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1] || '0', 10) || 0);
+      if (minTot >= 300 && minTot <= 820) return 'A';
+    }
+    return 'B';
+  }
+
+  function processarFaturamentoTurno1(text, fileName) {
+    if (!text || !text.trim()) {
+      alert('O arquivo selecionado está vazio.');
+      return;
+    }
+    const cleanText = text.replace(/^\uFEFF/, '').trim();
+    const rawLines = cleanText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+    if (rawLines.length < 2) {
+      alert('O relatório precisa ter cabeçalho e dados.');
+      return;
+    }
+
+    const norm = (str) => (str || '').normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+    let sep = ',';
+    let maxSemi = 0, maxComma = 0, maxTab = 0;
+    for (let i = 0; i < Math.min(5, rawLines.length); i++) {
+      maxSemi += (rawLines[i].match(/;/g) || []).length;
+      maxComma += (rawLines[i].match(/,/g) || []).length;
+      maxTab += (rawLines[i].match(/\t/g) || []).length;
+    }
+    if (maxSemi > maxComma && maxSemi > maxTab) sep = ';';
+    else if (maxTab > maxComma) sep = '\t';
+
+    const splitCSVLine = (line, delimiter) => {
+      const dEsc = delimiter === ';' ? ';' : (delimiter === '\t' ? '\t' : ',');
+      const regex = new RegExp('(?:^|' + dEsc + ')(?:"([^"]*(?:""[^"]*)*)"|([^"' + dEsc + ']*))', 'g');
+      const matches = [];
+      let match;
+      while ((match = regex.exec(line)) !== null) {
+        let val = match[1] !== undefined ? match[1].replace(/""/g, '"') : match[2];
+        matches.push((val || '').trim());
+      }
+      return matches;
+    };
+
+    let headerLineIndex = -1, idxValor = -1, idxFunc = -1, idxTurnoNum = -1, idxTurnoId = -1, idxHora = -1;
+    for (let i = 0; i < Math.min(15, rawLines.length); i++) {
+      const testCols = splitCSVLine(rawLines[i], sep).map(norm);
+      const testFunc = testCols.findIndex(h => h.includes('func') || h.includes('operador') || h.includes('vendedor') || h.includes('colab'));
+      const testValor = testCols.findIndex(h => h === 'valor' || h === 'valortotal' || h === 'totalvenda' || h === 'vlunitario' || (h.includes('valor') && !h.includes('pago')));
+      if (testFunc !== -1 && testValor !== -1) {
+        headerLineIndex = i;
+        idxFunc = testFunc;
+        idxValor = testValor;
+        idxTurnoId = testCols.findIndex(h => h === 'turnoid');
+        idxTurnoNum = testCols.findIndex(h => h === 'turno');
+        idxHora = testCols.findIndex(h => h === 'hora' || h.includes('horario'));
+        break;
+      }
+    }
+
+    if (headerLineIndex === -1) {
+      alert('Não foi possível identificar as colunas de "Funcionário" e "Valor" no relatório.');
+      return;
+    }
+
+    const porColaborador = {};
+    let totalT1 = 0;
+
+    for (let i = headerLineIndex + 1; i < rawLines.length; i++) {
+      const cols = splitCSVLine(rawLines[i], sep);
+      if (cols.length <= Math.max(idxValor, idxFunc)) continue;
+
+      let funcNome = (cols[idxFunc] || '').trim();
+      if (!funcNome || norm(funcNome) === 'total') continue;
+
+      const rawTurnoId  = idxTurnoId  !== -1 && cols[idxTurnoId]  ? cols[idxTurnoId].trim()  : '';
+      const rawTurnoNum = idxTurnoNum !== -1 && cols[idxTurnoNum] ? cols[idxTurnoNum].trim() : '';
+      const rawHora     = idxHora     !== -1 && cols[idxHora]     ? cols[idxHora].trim()     : '';
+
+      // Filtra apenas Turno 1 (Turno A)
+      const turno = inferirTurno1Fallback(funcNome, rawTurnoId, rawTurnoNum, rawHora);
+      if (turno !== 'A') continue;
+
+      let rawVal = (cols[idxValor] || '0').replace(/[^0-9,\.-]/g, '');
+      if (rawVal.includes(',') && rawVal.includes('.')) rawVal = rawVal.replace(/\./g, '').replace(',', '.');
+      else if (rawVal.includes(',')) rawVal = rawVal.replace(',', '.');
+      const val = parseFloat(rawVal) || 0;
+
+      const key = normalizarNomeFat(funcNome);
+      porColaborador[key] = (porColaborador[key] || 0) + val;
+      totalT1 += val;
+    }
+
+    salvarFaturamentoT1Dia(activeEscalaKey, selectedDay, {
+      totalT1: Math.round(totalT1 * 100) / 100,
+      qtdColabs: Object.keys(porColaborador).length,
+      arquivo: fileName || 'OneBoss',
+      porColaborador
+    });
+
+    render();
+  }
+
+  function handleFaturamentoTurno1Upload(event) {
+    const file = event && event.target && event.target.files ? event.target.files[0] : null;
+    if (!file) return;
+
+    const fileName = file.name || '';
+    const isExcel = fileName.toLowerCase().endsWith('.xlsx') || fileName.toLowerCase().endsWith('.xls');
+    const btn = document.getElementById('btn-puxar-faturamento-t1');
+    const origHtml = btn ? btn.innerHTML : '';
+    if (btn) btn.innerHTML = '<span>⏳ Processando...</span>';
+
+    const finalizar = () => {
+      if (btn && origHtml) btn.innerHTML = origHtml;
+      if (event.target) event.target.value = '';
+    };
+
+    const reader = new FileReader();
+    if (isExcel) {
+      reader.onload = function(e) {
+        setTimeout(() => {
+          try {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            let targetSheet = workbook.Sheets[workbook.SheetNames[0]];
+            for (const name of workbook.SheetNames) {
+              const sheet = workbook.Sheets[name];
+              const csvSample = XLSX.utils.sheet_to_csv(sheet, { FS: ',' }).toLowerCase();
+              if (csvSample.includes('func') || csvSample.includes('valor')) {
+                targetSheet = sheet;
+                break;
+              }
+            }
+            const csvText = XLSX.utils.sheet_to_csv(targetSheet, { FS: ',' });
+            processarFaturamentoTurno1(csvText, fileName);
+          } catch (err) {
+            alert('Erro ao ler planilha OneBoss: ' + err.message);
+          } finally {
+            finalizar();
+          }
+        }, 30);
+      };
+      reader.readAsArrayBuffer(file);
+    } else {
+      reader.onload = function(e) {
+        setTimeout(() => {
+          try {
+            processarFaturamentoTurno1(e.target.result, fileName);
+          } catch (err) {
+            alert('Erro ao ler arquivo: ' + err.message);
+          } finally {
+            finalizar();
+          }
+        }, 30);
+      };
+      reader.readAsText(file, 'UTF-8');
     }
   }
 
@@ -1855,17 +2147,13 @@
   }
 
   function switchTab(tab) {
-    ['novembro','vendas'].forEach(t => {
-      const c = document.getElementById(`tab-content-${t}`);
-      const b = document.getElementById(`tab-btn-${t}`);
-      if(c) c.classList.add('hidden');
-      if(b) b.className='px-4 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer text-[#a1a1aa] hover:text-white hover:bg-[#27272a]';
-    });
-    const ac = document.getElementById(`tab-content-${tab}`);
-    const ab = document.getElementById(`tab-btn-${tab}`);
-    if(ac) ac.classList.remove('hidden');
-    if(ab) ab.className='px-4 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer bg-blue-600 text-white shadow-sm';
-    if(tab === 'vendas' && typeof renderDashboardVendas === 'function') { renderDashboardVendas(); }
+    // Aba Vendas desativada: mantém sempre a aba Escala ativa
+    const cNov = document.getElementById('tab-content-novembro');
+    const cVen = document.getElementById('tab-content-vendas');
+    const bNov = document.getElementById('tab-btn-novembro');
+    if (cNov) cNov.classList.remove('hidden');
+    if (cVen) cVen.classList.add('hidden');
+    if (bNov) bNov.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer bg-blue-600 text-white shadow-sm';
   }
 
   // Inicialização padrão
