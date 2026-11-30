@@ -4,23 +4,23 @@
     "mesNome": "Novembro",
     "ano": 2026,
     "periodo": "Novembro / 2026",
-    "faturamentoTotal": 1386861,
-    "totalMalas": 8455,
-    "totalLinhas": 9252,
+    "faturamentoTotal": 1399630,
+    "totalMalas": 8530,
+    "totalLinhas": 9329,
     "diasOperacao": 30,
     "totalDiasMes": 30,
     "turnos": {
       "A": {
-        "fat": 490283.0,
-        "malas": 2875
+        "fat": 502356.0,
+        "malas": 2945
       },
       "B": {
         "fat": 772735.0,
         "malas": 4841
       },
       "D": {
-        "fat": 123843.0,
-        "malas": 739
+        "fat": 124539.0,
+        "malas": 744
       }
     },
     "colabs": [
@@ -76,9 +76,9 @@
         "pos": 7,
         "nome": "Dalton Duarte",
         "turno": "A",
-        "fat": 59841,
-        "malas": 346,
-        "media": 172.95
+        "fat": 62129,
+        "malas": 358,
+        "media": 173.54
       },
       {
         "pos": 8,
@@ -148,25 +148,25 @@
         "pos": 16,
         "nome": "ricardo lima",
         "turno": "A",
-        "fat": 40131,
-        "malas": 230,
-        "media": 174.48
+        "fat": 41116,
+        "malas": 236,
+        "media": 174.22
       },
       {
         "pos": 17,
-        "nome": "rodrigo silva",
+        "nome": "matheus senhorinho",
         "turno": "A",
-        "fat": 36083,
-        "malas": 219,
-        "media": 164.76
+        "fat": 40437,
+        "malas": 242,
+        "media": 167.1
       },
       {
         "pos": 18,
-        "nome": "matheus senhorinho",
+        "nome": "rodrigo silva",
         "turno": "A",
-        "fat": 35266,
-        "malas": 213,
-        "media": 165.57
+        "fat": 36490,
+        "malas": 222,
+        "media": 164.37
       },
       {
         "pos": 19,
@@ -178,6 +178,22 @@
       },
       {
         "pos": 20,
+        "nome": "Victor Costa Domene dos Santos",
+        "turno": "A",
+        "fat": 33719,
+        "malas": 199,
+        "media": 169.44
+      },
+      {
+        "pos": 21,
+        "nome": "joao ferreira",
+        "turno": "A",
+        "fat": 33281,
+        "malas": 189,
+        "media": 176.09
+      },
+      {
+        "pos": 22,
         "nome": "lucas trindade",
         "turno": "A",
         "fat": 32586,
@@ -185,36 +201,20 @@
         "media": 156.66
       },
       {
-        "pos": 21,
-        "nome": "joao ferreira",
-        "turno": "A",
-        "fat": 32386,
-        "malas": 184,
-        "media": 176.01
-      },
-      {
-        "pos": 22,
-        "nome": "Victor Costa Domene dos Santos",
-        "turno": "A",
-        "fat": 32209,
-        "malas": 189,
-        "media": 170.42
-      },
-      {
         "pos": 23,
         "nome": "kauan miranda",
         "turno": "A",
-        "fat": 32000,
-        "malas": 193,
-        "media": 165.8
+        "fat": 32199,
+        "malas": 194,
+        "media": 165.97
       },
       {
         "pos": 24,
         "nome": "Pedro Henrique da Silva Santos",
         "turno": "A",
-        "fat": 28910,
-        "malas": 148,
-        "media": 195.34
+        "fat": 29935,
+        "malas": 155,
+        "media": 193.13
       },
       {
         "pos": 25,
@@ -252,9 +252,9 @@
         "pos": 29,
         "nome": "elton gimenesd2",
         "turno": "D",
-        "fat": 18522,
-        "malas": 109,
-        "media": 169.93
+        "fat": 18682,
+        "malas": 110,
+        "media": 169.84
       },
       {
         "pos": 30,
@@ -284,9 +284,9 @@
         "pos": 33,
         "nome": "gabriel donadellod2",
         "turno": "D",
-        "fat": 13508,
-        "malas": 75,
-        "media": 180.11
+        "fat": 13637,
+        "malas": 76,
+        "media": 179.43
       },
       {
         "pos": 34,
@@ -354,8 +354,8 @@
       }
     ],
     "dataTurno": "30/11/2026",
-    "arquivoNome": "RelatorioMovimentoCaixa 2026-11-30 10-40-30.xlsx",
-    "atualizadoEm": "30/11/2026 11:06"
+    "arquivoNome": "RelatorioMovimentoCaixa 2026-11-30 11-35-38.xlsx",
+    "atualizadoEm": "30/11/2026 11:35"
   },
   "2025-11": {
     "chaveMes": "2025-11",
