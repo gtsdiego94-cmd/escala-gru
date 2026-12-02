@@ -1,35 +1,35 @@
 📊 *RELATÓRIO OPERACIONAL GRU - ONEBOSS*
-📅 *Data:* 02/12/2026 (2 dias de operação)
+📅 *Data:* 02/12/2026 (31 dias de operação)
 ━━━━━━━━━━━━━━━━━━━━━
 
 *🌅 TURNO A (Manhã)*
-💰 Fat: R$ 42.416,00 | 🧳 Malas: 230
-🥇 *WILSON*: R$ 13.527,00 (72 malas)
-🥈 *MATHEUS SENHORINHO*: R$ 7.301,00 (39 malas)
-🥉 *JOSE RAMOS*: R$ 5.501,00 (29 malas)
-▫️ *REGINALDO CRUZ*: R$ 4.675,00 (25 malas)
-▫️ *ADSON JUNIOR*: R$ 3.332,00 (18 malas)
+💰 Fat: R$ 530.034,00 | 🧳 Malas: 3108
+🥇 *DALTON DUARTE*: R$ 63.970,00 (368 malas)
+🥈 *EDUARDO LIMA*: R$ 49.559,00 (272 malas)
+🥉 *RICARDO LIMA*: R$ 42.211,00 (244 malas)
+▫️ *MATHEUS SENHORINHO*: R$ 41.750,00 (249 malas)
+▫️ *RODRIGO SILVA*: R$ 38.877,00 (236 malas)
 
 *☀️ TURNO B (Tarde)*
-💰 Fat: R$ 64.822,00 | 🧳 Malas: 377
-🥇 *RONI OLIVEIRA*: R$ 9.639,00 (51 malas)
-🥈 *DYLAN CASAGRANDE*: R$ 9.252,00 (53 malas)
-🥉 *JOSE MACEDO*: R$ 9.232,00 (49 malas)
-▫️ *ELTON GIMENES*: R$ 7.697,00 (44 malas)
-▫️ *VITOR VIANA*: R$ 5.862,00 (39 malas)
+💰 Fat: R$ 805.480,00 | 🧳 Malas: 5042
+🥇 *JOSE MACEDO*: R$ 72.506,00 (444 malas)
+🥈 *DAVI ARAUJO*: R$ 70.987,00 (425 malas)
+🥉 *GABRIEL GONCALVES*: R$ 70.866,00 (472 malas)
+▫️ *HENRIQUE PEDRO*: R$ 66.972,00 (409 malas)
+▫️ *RAFAEL MESSIAS*: R$ 65.719,00 (365 malas)
 
 *🌙 TURNO D (Madrugada)*
-💰 Fat: R$ 8.701,00 | 🧳 Malas: 48
-🥇 *WILLY SILVA*: R$ 2.193,00 (13 malas)
-🥈 *MARCUS VINICIUSD2*: R$ 2.055,00 (10 malas)
-🥉 *WILLY SILVAD2*: R$ 925,00 (5 malas)
-▫️ *GABRIEL DONADELLO*: R$ 746,00 (4 malas)
-▫️ *ISRAEL LUCASD2*: R$ 745,00 (5 malas)
+💰 Fat: R$ 128.316,00 | 🧳 Malas: 768
+🥇 *ISRAEL LUCAS*: R$ 20.502,00 (119 malas)
+🥈 *ELTON GIMENESD2*: R$ 19.835,00 (117 malas)
+🥉 *GABRIEL DONADELLO*: R$ 16.462,00 (96 malas)
+▫️ *WELLINGTON FERREIRA*: R$ 15.629,00 (110 malas)
+▫️ *GABRIEL DONADELLOD2*: R$ 14.243,00 (80 malas)
 
 ━━━━━━━━━━━━━━━━━━━━━
 🎯 *TOTAL GERAL ACUMULADO*
-💵 *Faturamento Total:* R$ 115.939,00
-🧳 *Total de Malas:* 655
-💳 *Lançamentos:* 694
+💵 *Faturamento Total:* R$ 1.463.830,00
+🧳 *Total de Malas:* 8918
+💳 *Lançamentos:* 9748
 
 🚀 *Equipe Protecbag GRU*
