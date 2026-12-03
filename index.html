@@ -2167,8 +2167,16 @@
     if (bNov) bNov.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer bg-blue-600 text-white shadow-sm';
   }
 
-  // Inicialização padrão
-  render();
+  // Inicialização padrão: abre automaticamente no mês e dia do dispositivo
+  const _dataInit = new Date();
+  const _chaveInit = `${_dataInit.getFullYear()}-${String(_dataInit.getMonth() + 1).padStart(2, '0')}`;
+  if (MESES_ESCALA[_chaveInit]) {
+    const selMes = document.getElementById('seletorMesEscala');
+    if (selMes) selMes.value = _chaveInit;
+    trocarMesEscala(_chaveInit);
+  } else {
+    render();
+  }
   </script>
 
   <script>if (typeof renderDashboardVendas === 'function') { renderDashboardVendas(); }</script>
