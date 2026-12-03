@@ -1,35 +1,35 @@
 📊 *RELATÓRIO OPERACIONAL GRU - ONEBOSS*
-📅 *Data:* 03/12/2026 (3 dias de operação)
+📅 *Data:* 03/12/2026 (31 dias de operação)
 ━━━━━━━━━━━━━━━━━━━━━
 
 *🌅 TURNO A (Manhã)*
-💰 Fat: R$ 38.628,00 | 🧳 Malas: 219
-🥇 *DANILO PEREIRA*: R$ 6.147,00 (34 malas)
-🥈 *LUCAS TRINDADE*: R$ 4.504,00 (26 malas)
-🥉 *RODRIGO SILVA*: R$ 4.111,00 (26 malas)
-▫️ *KAUAN GERALDO*: R$ 3.872,00 (26 malas)
-▫️ *WILSON*: R$ 3.661,00 (20 malas)
+💰 Fat: R$ 530.034,00 | 🧳 Malas: 3108
+🥇 *DALTON DUARTE*: R$ 63.970,00 (368 malas)
+🥈 *EDUARDO LIMA*: R$ 49.559,00 (272 malas)
+🥉 *RICARDO LIMA*: R$ 42.211,00 (244 malas)
+▫️ *MATHEUS SENHORINHO*: R$ 41.750,00 (249 malas)
+▫️ *RODRIGO SILVA*: R$ 38.877,00 (236 malas)
 
 *☀️ TURNO B (Tarde)*
-💰 Fat: R$ 53.404,00 | 🧳 Malas: 351
-🥇 *DIEGO PEREIRA*: R$ 11.715,00 (67 malas)
-🥈 *JOSE CARLOS GUILHERME*: R$ 7.631,00 (46 malas)
-🥉 *ERIC VINICIUS*: R$ 6.387,00 (39 malas)
-▫️ *MIHAEL HENRIQUE*: R$ 6.357,00 (42 malas)
-▫️ *KAIQUE MENDES*: R$ 6.122,00 (35 malas)
+💰 Fat: R$ 805.480,00 | 🧳 Malas: 5042
+🥇 *JOSE MACEDO*: R$ 72.506,00 (444 malas)
+🥈 *DAVI ARAUJO*: R$ 70.987,00 (425 malas)
+🥉 *GABRIEL GONCALVES*: R$ 70.866,00 (472 malas)
+▫️ *HENRIQUE PEDRO*: R$ 66.972,00 (409 malas)
+▫️ *RAFAEL MESSIAS*: R$ 65.719,00 (365 malas)
 
 *🌙 TURNO D (Madrugada)*
-💰 Fat: R$ 11.854,00 | 🧳 Malas: 63
-🥇 *ELTON GIMENES*: R$ 4.568,00 (22 malas)
-🥈 *ELTON GIMENESD2*: R$ 2.403,00 (12 malas)
-🥉 *ISRAEL LUCASD2*: R$ 1.791,00 (10 malas)
-▫️ *ISRAEL LUCAS*: R$ 1.194,00 (6 malas)
-▫️ *GABRIEL DONADELLOD2*: R$ 954,00 (6 malas)
+💰 Fat: R$ 128.316,00 | 🧳 Malas: 768
+🥇 *ISRAEL LUCAS*: R$ 20.502,00 (119 malas)
+🥈 *ELTON GIMENESD2*: R$ 19.835,00 (117 malas)
+🥉 *GABRIEL DONADELLO*: R$ 16.462,00 (96 malas)
+▫️ *WELLINGTON FERREIRA*: R$ 15.629,00 (110 malas)
+▫️ *GABRIEL DONADELLOD2*: R$ 14.243,00 (80 malas)
 
 ━━━━━━━━━━━━━━━━━━━━━
 🎯 *TOTAL GERAL ACUMULADO*
-💵 *Faturamento Total:* R$ 103.886,00
-🧳 *Total de Malas:* 633
-💳 *Lançamentos:* 682
+💵 *Faturamento Total:* R$ 1.463.830,00
+🧳 *Total de Malas:* 8918
+💳 *Lançamentos:* 9748
 
 🚀 *Equipe Protecbag GRU*
