@@ -1054,357 +1054,357 @@
     "mesNome": "Dezembro",
     "ano": 2026,
     "periodo": "Dezembro / 2026",
-    "faturamentoTotal": 1463830,
-    "totalMalas": 8918,
-    "totalLinhas": 9748,
-    "diasOperacao": 31,
+    "faturamentoTotal": 266747,
+    "totalMalas": 1644,
+    "totalLinhas": 1772,
+    "diasOperacao": 5,
     "totalDiasMes": 31,
     "turnos": {
       "A": {
-        "fat": 530034.0,
-        "malas": 3108
+        "fat": 85542.0,
+        "malas": 530
       },
       "B": {
-        "fat": 805480.0,
-        "malas": 5042
+        "fat": 151393.0,
+        "malas": 955
       },
       "D": {
-        "fat": 128316.0,
-        "malas": 768
+        "fat": 29812.0,
+        "malas": 159
       }
     },
     "colabs": [
       {
         "pos": 1,
-        "nome": "jose macedo",
+        "nome": "Jose Carlos Guilherme",
         "turno": "B",
-        "fat": 72506,
-        "malas": 444,
-        "media": 163.3
+        "fat": 21758,
+        "malas": 127,
+        "media": 171.32
       },
       {
         "pos": 2,
-        "nome": "Davi Araujo",
+        "nome": "Walker Santos",
         "turno": "B",
-        "fat": 70987,
-        "malas": 425,
-        "media": 167.03
+        "fat": 20543,
+        "malas": 128,
+        "media": 160.49
       },
       {
         "pos": 3,
-        "nome": "gabriel goncalves",
+        "nome": "Diego Pereira",
         "turno": "B",
-        "fat": 70866,
-        "malas": 472,
-        "media": 150.14
+        "fat": 17352,
+        "malas": 96,
+        "media": 180.75
       },
       {
         "pos": 4,
         "nome": "Henrique Pedro",
         "turno": "B",
-        "fat": 66972,
-        "malas": 409,
-        "media": 163.75
+        "fat": 14372,
+        "malas": 83,
+        "media": 173.16
       },
       {
         "pos": 5,
-        "nome": "rafael messias",
+        "nome": "Davi Araujo",
         "turno": "B",
-        "fat": 65719,
-        "malas": 365,
-        "media": 180.05
+        "fat": 12438,
+        "malas": 82,
+        "media": 151.68
       },
       {
         "pos": 6,
-        "nome": "vitor viana",
+        "nome": "mihael henrique",
         "turno": "B",
-        "fat": 65641,
-        "malas": 410,
-        "media": 160.1
+        "fat": 10933,
+        "malas": 70,
+        "media": 156.19
       },
       {
         "pos": 7,
-        "nome": "Dalton Duarte",
-        "turno": "A",
-        "fat": 63970,
-        "malas": 368,
-        "media": 173.83
+        "nome": "eric vinicius",
+        "turno": "B",
+        "fat": 10612,
+        "malas": 64,
+        "media": 165.81
       },
       {
         "pos": 8,
-        "nome": "roni oliveira",
-        "turno": "B",
-        "fat": 62915,
-        "malas": 384,
-        "media": 163.84
+        "nome": "kauan geraldo",
+        "turno": "A",
+        "fat": 9277,
+        "malas": 65,
+        "media": 142.72
       },
       {
         "pos": 9,
-        "nome": "Jose Carlos Guilherme",
-        "turno": "B",
-        "fat": 59764,
-        "malas": 373,
-        "media": 160.23
+        "nome": "Pedro Henrique da Silva Santos",
+        "turno": "A",
+        "fat": 9038,
+        "malas": 52,
+        "media": 173.81
       },
       {
         "pos": 10,
-        "nome": "eric vinicius",
+        "nome": "kaique mendes",
         "turno": "B",
-        "fat": 53194,
-        "malas": 370,
-        "media": 143.77
+        "fat": 8909,
+        "malas": 51,
+        "media": 174.69
       },
       {
         "pos": 11,
-        "nome": "Wesley Matheus",
-        "turno": "B",
-        "fat": 51678,
-        "malas": 297,
-        "media": 174.0
+        "nome": "rodrigo silva",
+        "turno": "A",
+        "fat": 7939,
+        "malas": 49,
+        "media": 162.02
       },
       {
         "pos": 12,
-        "nome": "kaique mendes",
-        "turno": "B",
-        "fat": 50552,
-        "malas": 294,
-        "media": 171.95
+        "nome": "danilo pereira",
+        "turno": "A",
+        "fat": 7927,
+        "malas": 44,
+        "media": 180.16
       },
       {
         "pos": 13,
-        "nome": "eduardo lima",
-        "turno": "A",
-        "fat": 49559,
-        "malas": 272,
-        "media": 182.2
+        "nome": "rafael messias",
+        "turno": "B",
+        "fat": 7589,
+        "malas": 54,
+        "media": 140.54
       },
       {
         "pos": 14,
-        "nome": "mihael henrique",
+        "nome": "gabriel goncalves",
         "turno": "B",
-        "fat": 48291,
-        "malas": 271,
-        "media": 178.2
+        "fat": 7395,
+        "malas": 62,
+        "media": 119.27
       },
       {
         "pos": 15,
-        "nome": "ricardo lima",
+        "nome": "Victor Costa Domene dos Santos",
         "turno": "A",
-        "fat": 42211,
-        "malas": 244,
-        "media": 173.0
+        "fat": 7192,
+        "malas": 40,
+        "media": 179.8
       },
       {
         "pos": 16,
-        "nome": "matheus senhorinho",
+        "nome": "Dalton Duarte",
         "turno": "A",
-        "fat": 41750,
-        "malas": 249,
-        "media": 167.67
+        "fat": 6828,
+        "malas": 37,
+        "media": 184.54
       },
       {
         "pos": 17,
-        "nome": "Diego Pereira",
+        "nome": "vitor viana",
         "turno": "B",
-        "fat": 41605,
-        "malas": 267,
-        "media": 155.82
+        "fat": 6822,
+        "malas": 42,
+        "media": 162.43
       },
       {
         "pos": 18,
-        "nome": "rodrigo silva",
-        "turno": "A",
-        "fat": 38877,
-        "malas": 236,
-        "media": 164.73
+        "nome": "willy silva",
+        "turno": "D",
+        "fat": 6586,
+        "malas": 34,
+        "media": 193.71
       },
       {
         "pos": 19,
-        "nome": "Victor Costa Domene dos Santos",
+        "nome": "wilson",
         "turno": "A",
-        "fat": 37269,
-        "malas": 219,
-        "media": 170.18
+        "fat": 6575,
+        "malas": 36,
+        "media": 182.64
       },
       {
         "pos": 20,
-        "nome": "danilo pereira",
+        "nome": "lucas trindade",
         "turno": "A",
-        "fat": 37262,
-        "malas": 208,
-        "media": 179.14
+        "fat": 6284,
+        "malas": 36,
+        "media": 174.56
       },
       {
         "pos": 21,
-        "nome": "Pedro Henrique da Silva Santos",
+        "nome": "kauan miranda",
         "turno": "A",
-        "fat": 34769,
-        "malas": 184,
-        "media": 188.96
+        "fat": 5895,
+        "malas": 30,
+        "media": 196.5
       },
       {
         "pos": 22,
-        "nome": "joao ferreira",
+        "nome": "matheus senhorinho",
         "turno": "A",
-        "fat": 34077,
-        "malas": 193,
-        "media": 176.56
+        "fat": 5809,
+        "malas": 34,
+        "media": 170.85
       },
       {
         "pos": 23,
-        "nome": "lucas trindade",
+        "nome": "ricardo lima",
         "turno": "A",
-        "fat": 33710,
-        "malas": 214,
-        "media": 157.52
+        "fat": 5352,
+        "malas": 34,
+        "media": 157.41
       },
       {
         "pos": 24,
-        "nome": "kauan miranda",
-        "turno": "A",
-        "fat": 32398,
-        "malas": 195,
-        "media": 166.14
+        "nome": "elton gimenes",
+        "turno": "D",
+        "fat": 5165,
+        "malas": 25,
+        "media": 206.6
       },
       {
         "pos": 25,
-        "nome": "wilson",
-        "turno": "A",
-        "fat": 29290,
-        "malas": 167,
-        "media": 175.39
+        "nome": "Wesley Matheus",
+        "turno": "B",
+        "fat": 4453,
+        "malas": 27,
+        "media": 164.93
       },
       {
         "pos": 26,
-        "nome": "kaue amorim",
-        "turno": "A",
-        "fat": 26619,
-        "malas": 144,
-        "media": 184.85
+        "nome": "jose macedo",
+        "turno": "B",
+        "fat": 3929,
+        "malas": 22,
+        "media": 178.59
       },
       {
         "pos": 27,
-        "nome": "kauan geraldo",
-        "turno": "A",
-        "fat": 25429,
-        "malas": 154,
-        "media": 165.12
+        "nome": "gabriel donadellod2",
+        "turno": "D",
+        "fat": 3441,
+        "malas": 19,
+        "media": 181.11
       },
       {
         "pos": 28,
-        "nome": "israel lucas",
-        "turno": "D",
-        "fat": 20502,
-        "malas": 119,
-        "media": 172.29
+        "nome": "joao ferreira",
+        "turno": "A",
+        "fat": 3359,
+        "malas": 16,
+        "media": 209.94
       },
       {
         "pos": 29,
-        "nome": "elton gimenesd2",
+        "nome": "israel lucasd2",
         "turno": "D",
-        "fat": 19835,
-        "malas": 117,
-        "media": 169.53
+        "fat": 2901,
+        "malas": 15,
+        "media": 193.4
       },
       {
         "pos": 30,
-        "nome": "Walker Santos",
-        "turno": "B",
-        "fat": 18338,
-        "malas": 122,
-        "media": 150.31
+        "nome": "kaue amorim",
+        "turno": "A",
+        "fat": 2864,
+        "malas": 16,
+        "media": 179.0
       },
       {
         "pos": 31,
-        "nome": "gabriel donadello",
+        "nome": "wellington ferreirad2",
         "turno": "D",
-        "fat": 16462,
-        "malas": 96,
-        "media": 171.48
+        "fat": 2834,
+        "malas": 20,
+        "media": 141.7
       },
       {
         "pos": 32,
-        "nome": "wellington ferreira",
+        "nome": "israel lucas",
         "turno": "D",
-        "fat": 15629,
-        "malas": 110,
-        "media": 142.08
+        "fat": 2686,
+        "malas": 14,
+        "media": 191.86
       },
       {
         "pos": 33,
-        "nome": "gabriel donadellod2",
+        "nome": "elton gimenesd2",
         "turno": "D",
-        "fat": 14243,
-        "malas": 80,
-        "media": 178.04
+        "fat": 2643,
+        "malas": 12,
+        "media": 220.25
       },
       {
         "pos": 34,
-        "nome": "wellington ferreirad2",
-        "turno": "D",
-        "fat": 12801,
-        "malas": 83,
-        "media": 154.23
+        "nome": "roni oliveira",
+        "turno": "B",
+        "fat": 1993,
+        "malas": 9,
+        "media": 221.44
       },
       {
         "pos": 35,
-        "nome": "elton gimenes",
+        "nome": "gabriel donadello",
         "turno": "D",
-        "fat": 11920,
-        "malas": 61,
-        "media": 195.41
+        "fat": 1736,
+        "malas": 9,
+        "media": 192.89
       },
       {
         "pos": 36,
-        "nome": "israel lucasd2",
-        "turno": "D",
-        "fat": 10260,
-        "malas": 64,
-        "media": 160.31
+        "nome": "Rafael Lima",
+        "turno": "B",
+        "fat": 1698,
+        "malas": 18,
+        "media": 94.33
       },
       {
         "pos": 37,
-        "nome": "jose ramos",
+        "nome": "eduardo lima",
         "turno": "A",
-        "fat": 7736,
-        "malas": 150,
-        "media": 51.57
+        "fat": 1601,
+        "malas": 12,
+        "media": 133.42
       },
       {
         "pos": 38,
-        "nome": "dylan casagrande",
-        "turno": "B",
-        "fat": 4285,
-        "malas": 44,
-        "media": 97.39
+        "nome": "wellington ferreira",
+        "turno": "D",
+        "fat": 1422,
+        "malas": 9,
+        "media": 158.0
       },
       {
         "pos": 39,
-        "nome": "Rafael Lima",
-        "turno": "B",
-        "fat": 3193,
-        "malas": 22,
-        "media": 145.14
+        "nome": "willy silvad2",
+        "turno": "D",
+        "fat": 597,
+        "malas": 3,
+        "media": 199.0
       },
       {
         "pos": 40,
-        "nome": "diego almeida",
+        "nome": "fabio barros",
         "turno": "A",
-        "fat": 597,
-        "malas": 21,
-        "media": 28.43
+        "fat": 0,
+        "malas": 25,
+        "media": 0.0
       },
       {
         "pos": 41,
-        "nome": "lucas bittencourt",
-        "turno": "B",
-        "fat": 149,
-        "malas": 1,
-        "media": 149.0
+        "nome": "jose ramos",
+        "turno": "A",
+        "fat": 0,
+        "malas": 23,
+        "media": 0.0
       }
     ],
-    "dataTurno": "03/12/2026",
-    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-01 13-19-37.xlsx",
-    "atualizadoEm": "03/12/2026 14:04"
+    "dataTurno": "06/12/2026",
+    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-06 02-52-50.xlsx",
+    "atualizadoEm": "06/12/2026 13:41"
   }
 }
