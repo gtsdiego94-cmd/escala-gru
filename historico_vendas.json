@@ -1070,15 +1070,15 @@
     "mesNome": "Dezembro",
     "ano": 2026,
     "periodo": "Dezembro / 2026",
-    "faturamentoTotal": 1390083,
-    "totalMalas": 8853,
-    "totalLinhas": 9580,
+    "faturamentoTotal": 1390282,
+    "totalMalas": 8854,
+    "totalLinhas": 9581,
     "diasOperacao": 22,
     "totalDiasMes": 31,
     "turnos": {
       "A": {
-        "fat": 463413.0,
-        "malas": 2973
+        "fat": 463612.0,
+        "malas": 2974
       },
       "B": {
         "fat": 799434.0,
@@ -1254,9 +1254,9 @@
         "pos": 21,
         "nome": "rodrigo silva",
         "turno": "A",
-        "fat": 35667,
-        "malas": 213,
-        "media": 167.45
+        "fat": 35866,
+        "malas": 214,
+        "media": 167.6
       },
       {
         "pos": 22,
@@ -1428,7 +1428,7 @@
       }
     ],
     "dataTurno": "22/12/2026",
-    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-22 11-12-46.xlsx",
-    "atualizadoEm": "22/12/2026 11:14"
+    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-22 11-14-09.xlsx",
+    "atualizadoEm": "22/12/2026 12:45"
   }
 }
