@@ -1070,15 +1070,15 @@
     "mesNome": "Dezembro",
     "ano": 2026,
     "periodo": "Dezembro / 2026",
-    "faturamentoTotal": 1388263,
-    "totalMalas": 8843,
-    "totalLinhas": 9569,
+    "faturamentoTotal": 1390083,
+    "totalMalas": 8853,
+    "totalLinhas": 9580,
     "diasOperacao": 22,
     "totalDiasMes": 31,
     "turnos": {
       "A": {
-        "fat": 461593.0,
-        "malas": 2963
+        "fat": 463413.0,
+        "malas": 2973
       },
       "B": {
         "fat": 799434.0,
@@ -1238,33 +1238,33 @@
         "pos": 19,
         "nome": "Pedro Henrique da Silva Santos",
         "turno": "A",
-        "fat": 37555,
-        "malas": 212,
-        "media": 177.15
+        "fat": 37754,
+        "malas": 213,
+        "media": 177.25
       },
       {
         "pos": 20,
         "nome": "danilo pereira",
         "turno": "A",
-        "fat": 37007,
-        "malas": 207,
-        "media": 178.78
+        "fat": 37206,
+        "malas": 208,
+        "media": 178.88
       },
       {
         "pos": 21,
         "nome": "rodrigo silva",
         "turno": "A",
-        "fat": 35060,
-        "malas": 210,
-        "media": 166.95
+        "fat": 35667,
+        "malas": 213,
+        "media": 167.45
       },
       {
         "pos": 22,
         "nome": "lucas trindade",
         "turno": "A",
-        "fat": 31310,
-        "malas": 187,
-        "media": 167.43
+        "fat": 31708,
+        "malas": 189,
+        "media": 167.77
       },
       {
         "pos": 23,
@@ -1278,17 +1278,17 @@
         "pos": 24,
         "nome": "joao ferreira",
         "turno": "A",
-        "fat": 28119,
-        "malas": 174,
-        "media": 161.6
+        "fat": 28337,
+        "malas": 176,
+        "media": 161.01
       },
       {
         "pos": 25,
         "nome": "kauan miranda",
         "turno": "A",
-        "fat": 27835,
-        "malas": 157,
-        "media": 177.29
+        "fat": 28034,
+        "malas": 158,
+        "media": 177.43
       },
       {
         "pos": 26,
@@ -1428,7 +1428,7 @@
       }
     ],
     "dataTurno": "22/12/2026",
-    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-22 10-27-45.xlsx",
-    "atualizadoEm": "22/12/2026 10:27"
+    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-22 11-11-27.xlsx",
+    "atualizadoEm": "22/12/2026 11:12"
   }
 }
