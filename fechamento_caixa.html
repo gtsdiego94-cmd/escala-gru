@@ -7,139 +7,511 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg: #090e17;
-      --card-bg: #111927;
-      --border: #1f2c42;
+      --bg: #080d16;
+      --surface: #0f1726;
+      --card-bg: #111b2d;
+      --card-elevated: #162238;
+      --border: #1e2d45;
+      --border-strong: #2c4163;
       --primary: #2563eb;
+      --primary-hover: #1d4ed8;
       --accent: #38bdf8;
       --success: #10b981;
       --warning: #f59e0b;
       --danger: #ef4444;
+      --purple: #a855f7;
       --text: #f1f5f9;
       --text-muted: #94a3b8;
-      --wa-bg: #0a1f14;
-      --wa-bubble: #113322;
+      --wa-bg: #091d13;
+      --wa-bubble: #102e20;
       --wa-border: #1b4d35;
+      --radius: 10px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 12px; font-size: 13px; }
-    .container { max-width: 1600px; margin: 0 auto; }
 
-    /* TOPO COMPACTO */
-    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 10px; }
-    .logo-area { display: flex; align-items: center; gap: 8px; }
-    h1 { font-size: 18px; font-weight: 800; color: #fff; }
-    .badge-sub { font-size: 11px; color: var(--accent); background: rgba(56, 189, 248, 0.1); padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.2); }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-    .header-controls { display: flex; align-items: center; gap: 8px; }
-    .date-input { background: #1a2436; border: 1px solid var(--border); color: #fff; padding: 5px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-    
-    .tabs { display: flex; gap: 4px; }
-    .tab-btn { background: #1a2436; border: 1px solid var(--border); color: var(--text-muted); padding: 5px 12px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 12px; }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    body {
+      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.08), transparent 40%), var(--bg);
+      color: var(--text);
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.4;
+      min-height: 100vh;
+    }
 
-    /* CARDS OBJETIVOS DO TOPO (LINHA ÚNICA) */
-    .summary-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+    .container { max-width: 1620px; margin: 0 auto; }
+
+    /* TOPO */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo-area { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    h1 { font-size: 17px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+    .badge-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .save-status {
+      font-size: 11px;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .date-input {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color-scheme: dark;
+    }
+    .date-input:focus { outline: none; border-color: var(--accent); }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px 13px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+      transition: 0.15s ease;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+    }
+
+    /* BANNER CONSOLIDAÇÃO TURNO C */
+    .shift-c-banner {
+      display: none;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.16), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .shift-c-banner.visible { display: flex; }
+    .shift-c-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: #fff;
+      user-select: none;
+    }
+    .shift-c-toggle input { width: 16px; height: 16px; accent-color: var(--success); cursor: pointer; }
+    .shift-c-breakdown { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .shift-pill {
+      background: rgba(8, 13, 22, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .shift-pill b { color: #fff; }
+    .shift-pill.total-day {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }
+    .shift-pill.total-day b { color: #34d399; }
+
+    /* CARDS OBJETIVOS DO TOPO */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
     @media (max-width: 900px) { .summary-strip { grid-template-columns: repeat(2, 1fr); } }
-    .sum-box { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; }
-    .sum-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
-    .sum-val { font-size: 20px; font-weight: 800; margin-top: 2px; }
-    .sum-sub { font-size: 11px; margin-top: 2px; }
+    @media (max-width: 520px) { .summary-strip { grid-template-columns: 1fr; } }
 
-    /* LAYOUT: TABELA DE MÁQUINAS À ESQUERDA + PAINEL OBJETIVO À DIREITA */
-    .layout-grid { display: grid; grid-template-columns: 2.3fr 1fr; gap: 14px; }
-    @media (max-width: 1200px) { .layout-grid { grid-template-columns: 1fr; } }
+    .sum-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .sum-box:hover { border-color: var(--border-strong); }
+    .sum-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; }
+    .sum-val { font-size: 21px; font-weight: 800; margin-top: 3px; letter-spacing: -0.02em; }
+    .sum-sub { font-size: 11px; margin-top: 2px; font-weight: 600; }
 
-    /* TABELA DE MÁQUINAS RÁPIDA (LINHA ÚNICA POR MÁQUINA) */
-    .table-container { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; }
+    /* LAYOUT PRINCIPAL */
+    .layout-grid { display: grid; grid-template-columns: 2.35fr 1fr; gap: 14px; align-items: start; }
+    @media (max-width: 1220px) { .layout-grid { grid-template-columns: 1fr; } }
+
+    /* TABELA DE MÁQUINAS */
+    .table-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
     .mach-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
-    .mach-table th { background: #162032; padding: 8px 6px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
-    .mach-table td { padding: 5px 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    .mach-table tr.active-row { background: rgba(37, 99, 235, 0.08); }
+    .mach-table th {
+      background: #152136;
+      padding: 9px 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .mach-table td {
+      padding: 6px 5px;
+      border-bottom: 1px solid rgba(30, 45, 69, 0.75);
+      vertical-align: middle;
+    }
+    .mach-table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+    .mach-table tr.active-row { background: rgba(37, 99, 235, 0.09); }
+    .mach-table tr.active-row:hover { background: rgba(37, 99, 235, 0.14); }
 
-    .tag-cell { font-weight: 800; color: #60a5fa; background: #0b132b; padding: 3px 6px; border-radius: 4px; text-align: center; border: 1px solid #1e3a8a; }
-    .t-input { background: #0b132b; border: 1px solid var(--border); color: #fff; padding: 5px; border-radius: 4px; font-size: 12px; text-align: center; font-weight: 600; }
-    .t-input:focus { border-color: var(--primary); outline: none; background: #162035; }
-    .t-input.has-val { border-color: var(--accent); color: #34d399; font-weight: 800; }
-    .t-input-op { width: 130px; text-align: left; padding-left: 8px; }
-    .t-input-lacre { width: 95px; }
+    .tag-cell {
+      font-weight: 800;
+      color: #60a5fa;
+      background: var(--surface);
+      padding: 4px 7px;
+      border-radius: 5px;
+      text-align: center;
+      border: 1px solid #1e3a8a;
+      display: inline-block;
+      min-width: 36px;
+    }
+
+    .t-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 5px;
+      border-radius: 5px;
+      font-size: 12px;
+      text-align: center;
+      font-weight: 600;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .t-input:focus { border-color: var(--accent); outline: none; background: var(--card-elevated); }
+    .t-input.has-val { border-color: rgba(56, 189, 248, 0.7); color: #34d399; font-weight: 800; }
+    .t-input.inherited-seal { border-style: dashed; border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; }
+    .t-input.is-invalid { border-color: var(--danger) !important; background: rgba(239, 68, 68, 0.12) !important; color: #fca5a5 !important; }
+    .t-input-op { width: 125px; text-align: left; padding-left: 8px; }
+    .t-input-lacre { width: 96px; font-variant-numeric: tabular-nums; }
     .t-input-num { width: 44px; }
 
-    .badge-bags { background: #0b132b; border: 1px solid var(--primary); padding: 4px 6px; border-radius: 4px; font-size: 11.5px; font-weight: 800; text-align: center; color: #38bdf8; min-width: 50px; display: inline-block; }
-    .btn-mini { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 3px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; cursor: pointer; }
-    .btn-mini:hover { border-color: var(--accent); color: #fff; }
+    /* Remover setas nativas de number para visual mais limpo */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+
+    .badge-bags {
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      padding: 4px 6px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--accent);
+      min-width: 48px;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-bags.is-zero { border-color: var(--border); color: var(--text-muted); }
+
+    .btn-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 4px 7px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.12s;
+      white-space: nowrap;
+    }
+    .btn-mini:hover { border-color: var(--accent); color: #fff; background: var(--card-elevated); }
+    .btn-mini.open { border-color: #8b5cf6; color: #c4b5fd; }
 
     /* PAINEL DIREITO */
     .right-pane { display: flex; flex-direction: column; gap: 12px; }
-    .box-pane { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
-    .box-title { font-size: 12px; font-weight: 800; color: #e2e8f0; text-transform: uppercase; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .box-pane {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .box-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #e2e8f0;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
 
     /* GRADE DE BAGS VENDIDAS */
+    .sync-progress-wrap {
+      width: 100%;
+      height: 4px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .sync-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--warning);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
     .bags-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .bag-item { background: #090e17; border: 1px solid var(--border); border-radius: 6px; padding: 6px; text-align: center; }
-    .bag-item-label { font-size: 10px; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 3px; }
+    @media (max-width: 520px) { .bags-grid { grid-template-columns: repeat(2, 1fr); } }
+    .bag-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px;
+      text-align: center;
+      transition: border-color 0.15s;
+    }
+    .bag-item.has-val { border-color: rgba(56, 189, 248, 0.45); }
+    .bag-item-label { font-size: 10.5px; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 4px; }
     .bag-input-row { display: flex; align-items: center; gap: 3px; }
-    .bag-step-btn { background: #1a2436; border: 1px solid var(--border); color: var(--text-muted); width: 22px; height: 26px; border-radius: 4px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: 0.12s; }
-    .bag-step-btn:hover { border-color: var(--accent); color: #fff; background: #23314a; }
-    .bag-step-btn.plus { color: #38bdf8; }
-    .bag-item-input { width: 100%; min-width: 0; background: #111927; border: 1px solid var(--border); color: #fff; padding: 4px 2px; border-radius: 4px; text-align: center; font-size: 13px; font-weight: 800; height: 26px; }
+    .bag-step-btn {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 22px;
+      height: 27px;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: 0.12s;
+    }
+    .bag-step-btn:hover { border-color: var(--accent); color: #fff; background: #1e2e4a; }
+    .bag-step-btn.plus { color: var(--accent); }
+    .bag-item-input {
+      width: 100%;
+      min-width: 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 4px 2px;
+      border-radius: 5px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      height: 27px;
+      font-variant-numeric: tabular-nums;
+    }
     .bag-item-input:focus { border-color: var(--primary); outline: none; }
-    .bag-item-input.has-val { border-color: #38bdf8; color: #38bdf8; }
-    .bag-item-sub { font-size: 9.5px; color: var(--text-muted); margin-top: 3px; min-height: 12px; font-weight: 700; }
-    .bags-sync-status { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 4px; }
+    .bag-item-input.has-val { border-color: var(--accent); color: var(--accent); }
+    .bag-item-sub { font-size: 9.5px; color: var(--text-muted); margin-top: 3px; min-height: 13px; font-weight: 700; }
+
+    .bags-sync-status { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
     .bags-sync-ok { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
     .bags-sync-pending { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
     .bags-sync-over { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
 
+    /* DINHEIRO */
+    .cash-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--success);
+      padding: 8px;
+      font-size: 17px;
+      font-weight: 800;
+      border-radius: 7px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .cash-input:focus { outline: none; border-color: var(--success); }
+    .cash-input.is-invalid { border-color: var(--warning); color: #fbbf24; }
+
     /* WHATSAPP BUBBLE */
-    .wa-bubble { background: var(--wa-bubble); border: 1px solid var(--wa-border); border-radius: 8px; padding: 10px 12px; font-family: monospace; font-size: 11.5px; line-height: 1.45; color: #e9edef; white-space: pre-wrap; word-break: break-word; max-height: 280px; overflow-y: auto; }
+    .wa-bubble {
+      background: var(--wa-bubble);
+      border: 1px solid var(--wa-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #e9edef;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 290px;
+      overflow-y: auto;
+    }
 
     /* BOTÕES */
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 12px; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer; border: none; transition: 0.15s; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      border: none;
+      transition: 0.15s;
+    }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: #1d4ed8; }
+    .btn-primary:hover { background: var(--primary-hover); }
     .btn-success { background: var(--success); color: #fff; }
     .btn-success:hover { background: #059669; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { background: rgba(255,255,255,0.05); }
-    .btn-danger { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5; }
+    .btn-outline { background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); }
+    .btn-outline:hover { background: var(--card-elevated); border-color: var(--accent); }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.5); color: #fca5a5; }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.25); color: #fff; }
 
     /* MODAL */
-    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 999; }
-    .modal-content { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; width: 90%; max-width: 500px; }
-    .modal textarea { width: 100%; height: 200px; background: #090e17; border: 1px solid var(--border); color: #fff; padding: 8px; border-radius: 6px; font-family: monospace; font-size: 12px; margin: 10px 0; }
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .modal-content {
+      background: var(--card-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 18px;
+      width: 92%;
+      max-width: 520px;
+      box-shadow: var(--shadow);
+    }
+    .modal textarea {
+      width: 100%;
+      height: 210px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px;
+      border-radius: 7px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      margin: 10px 0;
+      resize: vertical;
+    }
+    .modal textarea:focus { outline: none; border-color: var(--accent); }
 
-    .toast { position: fixed; bottom: 20px; right: 20px; background: #059669; color: #fff; padding: 10px 16px; border-radius: 6px; font-weight: 700; font-size: 12px; display: none; z-index: 1000; }
-
-    /* BANNER CONSOLIDAÇÃO TURNO C */
-    .shift-c-banner { display: none; background: linear-gradient(90deg, rgba(37, 99, 235, 0.14), rgba(16, 185, 129, 0.12)); border: 1px solid #2563eb; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .shift-c-banner.visible { display: flex; }
-    .shift-c-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 800; font-size: 12.5px; color: #fff; user-select: none; }
-    .shift-c-toggle input { width: 16px; height: 16px; accent-color: #10b981; cursor: pointer; }
-    .shift-c-breakdown { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .shift-pill { background: #0b132b; border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11px; font-weight: 700; color: var(--text-muted); }
-    .shift-pill b { color: #fff; }
-    .shift-pill.total-day { border-color: #10b981; background: rgba(16, 185, 129, 0.12); color: #34d399; }
-    .shift-pill.total-day b { color: #34d399; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #059669;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      display: none;
+      z-index: 1000;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .toast.warn { background: #b45309; }
+    .toast.err { background: #b91c1c; }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- TOPO OBJETIVO -->
+    <!-- TOPO -->
     <header>
       <div class="logo-area">
         <h1>🛡️ Protecbag GRU</h1>
         <span class="badge-sub">Fechamento Objetivo OneBoss</span>
+        <span class="save-status" id="saveStatus">💾 Salvo</span>
       </div>
-      
+
       <div class="header-controls">
-        <div class="tabs">
-          <button class="tab-btn active" onclick="switchShift('A')">Turno A</button>
-          <button class="tab-btn" onclick="switchShift('B')">Turno B</button>
-          <button class="tab-btn" onclick="switchShift('C')">Turno C</button>
+        <div class="tabs" role="tablist" aria-label="Turnos">
+          <button type="button" class="tab-btn active" data-shift="A" onclick="switchShift('A')">Turno A</button>
+          <button type="button" class="tab-btn" data-shift="B" onclick="switchShift('B')">Turno B</button>
+          <button type="button" class="tab-btn" data-shift="C" onclick="switchShift('C')">Turno C</button>
         </div>
-        <input type="date" id="dateInput" class="date-input" onchange="recalc()">
-        <button class="btn btn-outline" style="padding: 5px 10px;" onclick="openImportModal()">📥 Colar WhatsApp</button>
+        <input type="date" id="dateInput" class="date-input" onchange="onDateChange()" title="Data do fechamento">
+        <button type="button" class="btn btn-outline" style="padding: 6px 10px;" onclick="openImportModal()">📥 Colar WhatsApp</button>
       </div>
     </header>
 
@@ -152,7 +524,7 @@
       <div class="shift-c-breakdown" id="shiftCBreakdown"></div>
     </div>
 
-    <!-- FAIXA DE RESUMO OBJETIVO -->
+    <!-- FAIXA DE RESUMO -->
     <div class="summary-strip">
       <div class="sum-box" style="border-left: 3px solid #3b82f6;">
         <span class="sum-label" style="color: #60a5fa;">🧳 Malas (Lacres)</span>
@@ -181,13 +553,12 @@
 
     <!-- ÁREA PRINCIPAL -->
     <div class="layout-grid">
-      
-      <!-- ESQUERDA: TABELA RÁPIDA DE TODAS AS MÁQUINAS -->
+      <!-- ESQUERDA: TABELA DE MÁQUINAS -->
       <div class="table-container">
         <table class="mach-table">
           <thead>
             <tr>
-              <th style="width: 45px; text-align: center;">Máq.</th>
+              <th style="width: 48px; text-align: center;">Máq.</th>
               <th>Colaborador</th>
               <th>Lacre Inicial</th>
               <th>Lacre Final</th>
@@ -203,100 +574,27 @@
               <th style="text-align: center;">2º Rolo</th>
             </tr>
           </thead>
-          <tbody id="machinesTableBody">
-            <!-- Gerado via JavaScript -->
-          </tbody>
+          <tbody id="machinesTableBody"></tbody>
         </table>
       </div>
 
       <!-- DIREITA: PAINEL DE CONFERÊNCIA & WHATSAPP -->
       <div class="right-pane">
-        
         <!-- 1. VENDAS DE BAGS POR PREÇO -->
         <div class="box-pane">
           <div class="box-title">
             <span>🧳 Bags Vendidas por Preço</span>
-            <span id="badgeBagsSum" class="bags-sync-status bags-sync-pending">0 / 0 Bags</span>
+            <span id="badgeBagsSum" class="bags-sync-status bags-sync-pending">0 Bags</span>
           </div>
-          <div class="bags-grid">
-            <div class="bag-item">
-              <span class="bag-item-label">R$ 199</span>
-              <div class="bag-input-row">
-                <button type="button" class="bag-step-btn" onclick="stepBagPrice('199', -1)" title="Remover 1">-</button>
-                <input type="text" inputmode="decimal" id="pr_199" class="bag-item-input" placeholder="0" oninput="onBagPriceInput('199')" onblur="commitBagPrice('199')" onkeydown="onBagPriceKey(event, '199')" onfocus="this.select()">
-                <button type="button" class="bag-step-btn plus" onclick="stepBagPrice('199', 1)" title="Adicionar 1">+</button>
-              </div>
-              <div class="bag-item-sub" id="sub_pr_199"></div>
-            </div>
-            <div class="bag-item">
-              <span class="bag-item-label">R$ 179</span>
-              <div class="bag-input-row">
-                <button type="button" class="bag-step-btn" onclick="stepBagPrice('179', -1)" title="Remover 1">-</button>
-                <input type="text" inputmode="decimal" id="pr_179" class="bag-item-input" placeholder="0" oninput="onBagPriceInput('179')" onblur="commitBagPrice('179')" onkeydown="onBagPriceKey(event, '179')" onfocus="this.select()">
-                <button type="button" class="bag-step-btn plus" onclick="stepBagPrice('179', 1)" title="Adicionar 1">+</button>
-              </div>
-              <div class="bag-item-sub" id="sub_pr_179"></div>
-            </div>
-            <div class="bag-item">
-              <span class="bag-item-label">R$ 149</span>
-              <div class="bag-input-row">
-                <button type="button" class="bag-step-btn" onclick="stepBagPrice('149', -1)" title="Remover 1">-</button>
-                <input type="text" inputmode="decimal" id="pr_149" class="bag-item-input" placeholder="0" oninput="onBagPriceInput('149')" onblur="commitBagPrice('149')" onkeydown="onBagPriceKey(event, '149')" onfocus="this.select()">
-                <button type="button" class="bag-step-btn plus" onclick="stepBagPrice('149', 1)" title="Adicionar 1">+</button>
-              </div>
-              <div class="bag-item-sub" id="sub_pr_149"></div>
-            </div>
-            <div class="bag-item">
-              <span class="bag-item-label">R$ 129</span>
-              <div class="bag-input-row">
-                <button type="button" class="bag-step-btn" onclick="stepBagPrice('129', -1)" title="Remover 1">-</button>
-                <input type="text" inputmode="decimal" id="pr_129" class="bag-item-input" placeholder="0" oninput="onBagPriceInput('129')" onblur="commitBagPrice('129')" onkeydown="onBagPriceKey(event, '129')" onfocus="this.select()">
-                <button type="button" class="bag-step-btn plus" onclick="stepBagPrice('129', 1)" title="Adicionar 1">+</button>
-              </div>
-              <div class="bag-item-sub" id="sub_pr_129"></div>
-            </div>
-            <div class="bag-item">
-              <span class="bag-item-label">R$ 109</span>
-              <div class="bag-input-row">
-                <button type="button" class="bag-step-btn" onclick="stepBagPrice('109', -1)" title="Remover 1">-</button>
-                <input type="text" inputmode="decimal" id="pr_109" class="bag-item-input" placeholder="0" oninput="onBagPriceInput('109')" onblur="commitBagPrice('109')" onkeydown="onBagPriceKey(event, '109')" onfocus="this.select()">
-                <button type="button" class="bag-step-btn plus" onclick="stepBagPrice('109', 1)" title="Adicionar 1">+</button>
-              </div>
-              <div class="bag-item-sub" id="sub_pr_109"></div>
-            </div>
-            <div class="bag-item">
-              <span class="bag-item-label">R$ 90</span>
-              <div class="bag-input-row">
-                <button type="button" class="bag-step-btn" onclick="stepBagPrice('90', -1)" title="Remover 1">-</button>
-                <input type="text" inputmode="decimal" id="pr_90" class="bag-item-input" placeholder="0" oninput="onBagPriceInput('90')" onblur="commitBagPrice('90')" onkeydown="onBagPriceKey(event, '90')" onfocus="this.select()">
-                <button type="button" class="bag-step-btn plus" onclick="stepBagPrice('90', 1)" title="Adicionar 1">+</button>
-              </div>
-              <div class="bag-item-sub" id="sub_pr_90"></div>
-            </div>
-            <div class="bag-item">
-              <span class="bag-item-label">R$ 60</span>
-              <div class="bag-input-row">
-                <button type="button" class="bag-step-btn" onclick="stepBagPrice('60', -1)" title="Remover 1">-</button>
-                <input type="text" inputmode="decimal" id="pr_60" class="bag-item-input" placeholder="0" oninput="onBagPriceInput('60')" onblur="commitBagPrice('60')" onkeydown="onBagPriceKey(event, '60')" onfocus="this.select()">
-                <button type="button" class="bag-step-btn plus" onclick="stepBagPrice('60', 1)" title="Adicionar 1">+</button>
-              </div>
-              <div class="bag-item-sub" id="sub_pr_60"></div>
-            </div>
-            <div class="bag-item">
-              <span class="bag-item-label">Cortesia</span>
-              <div class="bag-input-row">
-                <button type="button" class="bag-step-btn" onclick="stepBagPrice('cort', -1)" title="Remover 1">-</button>
-                <input type="text" inputmode="decimal" id="pr_cort" class="bag-item-input" placeholder="0" oninput="onBagPriceInput('cort')" onblur="commitBagPrice('cort')" onkeydown="onBagPriceKey(event, 'cort')" onfocus="this.select()">
-                <button type="button" class="bag-step-btn plus" onclick="stepBagPrice('cort', 1)" title="Adicionar 1">+</button>
-              </div>
-              <div class="bag-item-sub" id="sub_pr_cort"></div>
-            </div>
+          <div class="sync-progress-wrap">
+            <div class="sync-progress-bar" id="syncProgressBar"></div>
           </div>
+          <div class="bags-grid" id="bagsPriceGrid"></div>
           <div style="font-size: 10px; color: var(--text-muted); margin-top: 6px;">
-            💡 Dica: use <b>+</b> / <b>-</b> ou digite somas direto no campo (ex: <code>5+3+2</code> e Enter).
+            💡 Use <b>+</b> / <b>-</b> ou digite somas direto no campo (ex.: <code>5+3+2</code> e Enter).
           </div>
-          <div style="display: flex; justify-content: space-between; font-size: 11px; margin-top: 6px; font-weight: 700; color: #94a3b8; border-top: 1px solid var(--border); padding-top: 6px;">
-            <span>Subtotal Malas:</span>
+          <div style="display: flex; justify-content: space-between; font-size: 11.5px; margin-top: 6px; font-weight: 700; color: #94a3b8; border-top: 1px solid var(--border); padding-top: 6px;">
+            <span>Subtotal Malas (Turno):</span>
             <span id="totMalasValor" style="color: #38bdf8;">R$ 0,00</span>
           </div>
         </div>
@@ -306,9 +604,9 @@
           <div class="box-title">
             <span>💵 Dinheiro na Gaveta (R$)</span>
           </div>
-          <input type="number" id="inputDinheiro" placeholder="0,00" step="0.01" style="width: 100%; background: #090e17; border: 1px solid var(--border); color: #10b981; padding: 8px; font-size: 16px; font-weight: 800; border-radius: 6px; text-align: center;" oninput="recalc()" onfocus="this.select()">
+          <input type="number" id="inputDinheiro" class="cash-input" placeholder="0,00" step="0.01" min="0" oninput="recalc()" onfocus="this.select()">
           <div style="display: flex; justify-content: space-between; font-size: 11px; margin-top: 6px; font-weight: 700; color: #94a3b8;">
-            <span>Cartão / PIX calculado:</span>
+            <span id="labelCartaoTitle">Cartão / PIX calculado:</span>
             <span id="labelCartaoCalculado" style="color: #38bdf8;">R$ 0,00</span>
           </div>
         </div>
@@ -316,31 +614,30 @@
         <!-- 3. PREVIEW WHATSAPP OFICIAL -->
         <div class="box-pane" style="background: var(--wa-bg); border-color: var(--wa-border);">
           <div class="box-title" style="color: #25d366;">
-            <span>📱 Resumo WhatsApp</span>
-            <button class="btn btn-success" style="padding: 4px 10px; font-size: 11px;" onclick="copiarWhatsAppOficial()">📋 Copiar</button>
+            <span id="waPreviewTitle">📱 Resumo WhatsApp</span>
+            <button type="button" class="btn btn-success" style="padding: 4px 10px; font-size: 11px;" onclick="copiarWhatsAppOficial()">📋 Copiar</button>
           </div>
           <div class="wa-bubble" id="waLivePreview"></div>
         </div>
 
         <!-- AÇÕES -->
         <div style="display: flex; gap: 8px;">
-          <button class="btn btn-outline" style="flex: 1;" onclick="exportarExcel()">📊 Baixar Excel</button>
-          <button class="btn btn-danger" onclick="limparTurno()">🗑️ Limpar</button>
+          <button type="button" class="btn btn-outline" style="flex: 1;" onclick="exportarExcel()">📊 Baixar Excel</button>
+          <button type="button" class="btn btn-danger" onclick="limparTurno()">🗑️ Limpar Turno</button>
         </div>
-
       </div>
     </div>
   </div>
 
   <!-- MODAL DE IMPORTAÇÃO -->
-  <div class="modal" id="importModal">
+  <div class="modal" id="importModal" onclick="if(event.target===this) closeImportModal()">
     <div class="modal-content">
       <h3 style="color: #fff; font-size: 14px; margin-bottom: 6px;">📥 Colar Texto do WhatsApp</h3>
       <p style="color: var(--text-muted); font-size: 12px;">Cole o relatório do WhatsApp para preencher o turno instantaneamente:</p>
-      <textarea id="importText" placeholder="Ex: G1 - dalton 6 BAG 111296322 - 111296327..."></textarea>
+      <textarea id="importText" placeholder="Ex: G1 - dalton&#10;6 BAG 111296322 - 111296327..."></textarea>
       <div style="display: flex; justify-content: flex-end; gap: 8px;">
-        <button class="btn btn-outline" onclick="closeImportModal()">Cancelar</button>
-        <button class="btn btn-primary" onclick="processarImportacao()">Processar</button>
+        <button type="button" class="btn btn-outline" onclick="closeImportModal()">Cancelar</button>
+        <button type="button" class="btn btn-primary" onclick="processarImportacao()">Processar</button>
       </div>
     </div>
   </div>
@@ -348,78 +645,133 @@
   <div id="toast" class="toast">Copiado com sucesso!</div>
 
   <script>
+    const STORAGE_KEY_V2 = 'fechamento_direto_v2';
+    const STORAGE_KEY_V1 = 'fechamento_direto_v1';
+    const ROLL_SIZE = 500;
+    const SHIFTS = ['A', 'B', 'C'];
     const MACHINES = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G8', 'G10', 'G11', 'G12', 'G13'];
 
-    // PRODUTOS ATIVOS DO ONEBOSS COM PREÇOS OFICIAIS
-    const PROD_PRICES = {
-      latao:   80.00,  // 025 - TSA Chave
-      segredo: 90.00,  // 2031 - Segredo
-      tsa:     110.00, // 036 - TSA
-      tag:     65.00,  // 016 - Tag Mala
-      tagloc:  60.00,  // 5202 - Tag Localização
-      adapt:   85.00,  // 100 - Adaptador
-      ziplock: 10.00,  // 400 - Zip Lock
-      aero:    0.00
-    };
+    const PROD_DEFS = [
+      { key: 'aero',    waLabel: 'AEROBAG',         price: 0 },
+      { key: 'latao',   waLabel: 'LATAO',           price: 80 },
+      { key: 'segredo', waLabel: 'SEGREDO',         price: 90 },
+      { key: 'tsa',     waLabel: 'TSA',             price: 110 },
+      { key: 'tag',     waLabel: 'TAG',             price: 65 },
+      { key: 'tagloc',  waLabel: 'TAG LOCALIZACAO', price: 60 },
+      { key: 'adapt',   waLabel: 'ADAPTADOR',       price: 85 },
+      { key: 'ziplock', waLabel: 'ZIPLOCK',         price: 10 }
+    ];
+    const PROD_KEYS = PROD_DEFS.map(p => p.key);
 
     const PRICES = [
-      { key: '199', label: '199', price: 199 },
-      { key: '179', label: '179', price: 179 },
-      { key: '149', label: '149', price: 149 },
-      { key: '129', label: '129', price: 129 },
-      { key: '109', label: '109', price: 109 },
-      { key: '90',  label: '90',  price: 90 },
-      { key: '60',  label: '60',  price: 60 },
-      { key: 'cort', label: 'Cort.', price: 0 }
+      { key: '199',  label: 'R$ 199',   excelLabel: '199',   price: 199 },
+      { key: '179',  label: 'R$ 179',   excelLabel: '179',   price: 179 },
+      { key: '149',  label: 'R$ 149',   excelLabel: '149',   price: 149 },
+      { key: '129',  label: 'R$ 129',   excelLabel: '129',   price: 129 },
+      { key: '109',  label: 'R$ 109',   excelLabel: '109',   price: 109 },
+      { key: '90',   label: 'R$ 90',    excelLabel: '90',    price: 90 },
+      { key: '60',   label: 'R$ 60',    excelLabel: '60',    price: 60 },
+      { key: 'cort', label: 'Cortesia', excelLabel: 'Cort.', price: 0 }
     ];
 
-    // DADOS REAIS DO TURNO A 18/11/2026
-    let defaultShifts = {
-      'A': {
-        machines: {
-          'G1':  { op: 'dalton',    ini1: '111296322', fim1: '111296327', aero: '3' },
-          'G2':  { op: 'kauan m',   ini1: '111296777', fim1: '111296784', aero: '4' },
-          'G5':  { op: 'ricardo l', ini1: '111301239', fim1: '111301244', aero: '6', latao: '3' },
-          'G6':  { op: 'pedro',     ini1: '111306535', fim1: '111306544', aero: '5', latao: '1', segredo: '2' },
-          'G8':  { op: 'danilo p',  ini1: '111307584', fim1: '111307596', aero: '3', latao: '1' },
-          'G10': { op: 'victor',    ini1: '111298789', fim1: '111298791', tag: '1' },
-          'G11': { op: 'wilson',    ini1: '111199965', fim1: '111199967', aero: '1' }
-        },
-        prices: {
-          '199': '22',
-          '179': '10',
-          '149': '12',
-          '129': '5'
-        },
-        dinheiro: ''
-      },
-      'B': { machines: {}, prices: {}, dinheiro: '' },
-      'C': { machines: {}, prices: {}, dinheiro: '' }
-    };
-
-    let currentShift = 'A';
-    let rawStored = localStorage.getItem('fechamento_direto_v1');
-    let appData = rawStored ? JSON.parse(rawStored) : null;
-    if (!appData || !appData.shifts || !appData.shifts.A || Object.keys(appData.shifts.A.machines).length === 0) {
-      appData = {
-        date: '2026-11-18',
-        shifts: defaultShifts
+    function createEmptyShifts() {
+      return {
+        A: { machines: {}, prices: {}, dinheiro: '' },
+        B: { machines: {}, prices: {}, dinheiro: '' },
+        C: { machines: {}, prices: {}, dinheiro: '' }
       };
     }
 
-    function init() {
-      document.getElementById('dateInput').value = appData.date || '2026-11-18';
-      renderMachinesTable();
-      loadShift(currentShift);
+    function createDefaultExampleShifts() {
+      const s = createEmptyShifts();
+      s.A = {
+        machines: {
+          G1:  { op: 'dalton',    ini1: '111296322', fim1: '111296327', aero: '3' },
+          G2:  { op: 'kauan m',   ini1: '111296777', fim1: '111296784', aero: '4' },
+          G5:  { op: 'ricardo l', ini1: '111301239', fim1: '111301244', aero: '6', latao: '3' },
+          G6:  { op: 'pedro',     ini1: '111306535', fim1: '111306544', aero: '5', latao: '1', segredo: '2' },
+          G8:  { op: 'danilo p',  ini1: '111307584', fim1: '111307596', aero: '3', latao: '1' },
+          G10: { op: 'victor',    ini1: '111298789', fim1: '111298791', tag: '1' },
+          G11: { op: 'wilson',    ini1: '111199965', fim1: '111199967', aero: '1' }
+        },
+        prices: { '199': '22', '179': '10', '149': '12', '129': '5' },
+        dinheiro: ''
+      };
+      return s;
     }
 
-    function switchShift(shift) {
-      saveData();
-      currentShift = shift;
-      document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
-        btn.classList.toggle('active', (idx === 0 && shift === 'A') || (idx === 1 && shift === 'B') || (idx === 2 && shift === 'C'));
+    function loadStore() {
+      try {
+        const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
+        if (rawV2) {
+          const parsed = JSON.parse(rawV2);
+          if (parsed && parsed.byDate) return parsed;
+        }
+        const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
+        if (rawV1) {
+          const v1 = JSON.parse(rawV1);
+          if (v1 && v1.shifts) {
+            const d = v1.date || '2026-11-18';
+            return {
+              currentDate: d,
+              byDate: { [d]: v1.shifts },
+              lastSeals: {}
+            };
+          }
+        }
+      } catch (e) {
+        console.warn('Falha ao ler localStorage, usando padrão:', e);
+      }
+
+      const defaultDate = '2026-11-18';
+      return {
+        currentDate: defaultDate,
+        byDate: { [defaultDate]: createDefaultExampleShifts() },
+        lastSeals: {}
+      };
+    }
+
+    let store = loadStore();
+    let currentDate = store.currentDate || '2026-11-18';
+    let currentShift = 'A';
+    let inheritedFlags = {};
+    let toastTimer = null;
+
+    function getDayShifts(dateStr = currentDate) {
+      if (!store.byDate[dateStr]) {
+        store.byDate[dateStr] = createEmptyShifts();
+      }
+      return store.byDate[dateStr];
+    }
+
+    function init() {
+      document.getElementById('dateInput').value = currentDate;
+      renderMachinesTable();
+      renderPricesGrid();
+      loadShift(currentShift);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeImportModal();
       });
-      loadShift(shift);
+    }
+
+    function renderPricesGrid() {
+      const grid = document.getElementById('bagsPriceGrid');
+      grid.innerHTML = PRICES.map(p => `
+        <div class="bag-item" id="bag_card_${p.key}">
+          <span class="bag-item-label">${p.label}</span>
+          <div class="bag-input-row">
+            <button type="button" class="bag-step-btn" tabindex="-1" onclick="stepBagPrice('${p.key}', -1)" title="Remover 1">-</button>
+            <input type="text" inputmode="decimal" id="pr_${p.key}" class="bag-item-input" placeholder="0"
+              oninput="onBagPriceInput('${p.key}')"
+              onblur="commitBagPrice('${p.key}')"
+              onkeydown="onBagPriceKey(event, '${p.key}')"
+              onfocus="this.select()">
+            <button type="button" class="bag-step-btn plus" tabindex="-1" onclick="stepBagPrice('${p.key}', 1)" title="Adicionar 1">+</button>
+          </div>
+          <div class="bag-item-sub" id="sub_pr_${p.key}"></div>
+        </div>
+      `).join('');
     }
 
     function renderMachinesTable() {
@@ -432,73 +784,100 @@
         tr.innerHTML = `
           <td style="text-align: center;"><span class="tag-cell">${m}</span></td>
           <td><input type="text" id="op_${m}" class="t-input t-input-op" placeholder="Colaborador" oninput="recalc()"></td>
-          <td><input type="number" id="ini1_${m}" class="t-input t-input-lacre" placeholder="Inicial" oninput="recalc()" onfocus="this.select()"></td>
-          <td><input type="number" id="fim1_${m}" class="t-input t-input-lacre" placeholder="Final" oninput="recalc()" onblur="checkRollLimit('${m}')" onkeydown="if(event.key==='Enter'){checkRollLimit('${m}');}" onfocus="this.select()"></td>
-          <td style="text-align: center;"><span class="badge-bags" id="bags_${m}">0</span></td>
-          <td style="text-align: center;"><input type="number" id="p_aero_${m}" class="t-input t-input-num" placeholder="0" min="0" oninput="recalc()" onfocus="this.select()"></td>
-          <td style="text-align: center;"><input type="number" id="p_latao_${m}" class="t-input t-input-num" placeholder="0" min="0" oninput="recalc()" onfocus="this.select()"></td>
-          <td style="text-align: center;"><input type="number" id="p_segredo_${m}" class="t-input t-input-num" placeholder="0" min="0" oninput="recalc()" onfocus="this.select()"></td>
-          <td style="text-align: center;"><input type="number" id="p_tsa_${m}" class="t-input t-input-num" placeholder="0" min="0" oninput="recalc()" onfocus="this.select()"></td>
-          <td style="text-align: center;"><input type="number" id="p_tag_${m}" class="t-input t-input-num" placeholder="0" min="0" oninput="recalc()" onfocus="this.select()"></td>
-          <td style="text-align: center;"><input type="number" id="p_tagloc_${m}" class="t-input t-input-num" placeholder="0" min="0" oninput="recalc()" onfocus="this.select()"></td>
-          <td style="text-align: center;"><input type="number" id="p_adapt_${m}" class="t-input t-input-num" placeholder="0" min="0" oninput="recalc()" onfocus="this.select()"></td>
-          <td style="text-align: center;"><input type="number" id="p_ziplock_${m}" class="t-input t-input-num" placeholder="0" min="0" oninput="recalc()" onfocus="this.select()"></td>
-          <td style="text-align: center;"><button class="btn-mini" onclick="toggleRolo2('${m}')">+ 2º</button></td>
+          <td><input type="number" id="ini1_${m}" class="t-input t-input-lacre" placeholder="Inicial" oninput="onIni1Input('${m}')" onfocus="this.select()"></td>
+          <td><input type="number" id="fim1_${m}" class="t-input t-input-lacre" placeholder="Final" oninput="recalc()" onblur="checkRollLimit('${m}', 1)" onkeydown="if(event.key==='Enter'){checkRollLimit('${m}', 1);}" onfocus="this.select()"></td>
+          <td style="text-align: center;"><span class="badge-bags is-zero" id="bags_${m}">0</span></td>
+          ${PROD_KEYS.map(k => `<td style="text-align: center;"><input type="number" id="p_${k}_${m}" class="t-input t-input-num" placeholder="0" min="0" oninput="recalc()" onfocus="this.select()"></td>`).join('')}
+          <td style="text-align: center;"><button type="button" class="btn-mini" id="btn_rolo2_${m}" tabindex="-1" onclick="toggleRolo2('${m}')">+ 2º</button></td>
         `;
         tbody.appendChild(tr);
 
-        // Linha oculta para o 2º rolo de lacre
         const trRolo2 = document.createElement('tr');
         trRolo2.id = `rolo2_row_${m}`;
         trRolo2.style.display = 'none';
-        trRolo2.style.background = '#151c2c';
+        trRolo2.style.background = '#131d31';
         trRolo2.innerHTML = `
           <td></td>
           <td style="font-size: 11px; color: #a78bfa; font-weight: 700; text-align: right; padding-right: 8px;">2º Rolo Lacre:</td>
           <td><input type="number" id="ini2_${m}" class="t-input t-input-lacre" placeholder="Inicial 2" oninput="recalc()" onfocus="this.select()"></td>
           <td><input type="number" id="fim2_${m}" class="t-input t-input-lacre" placeholder="Final 2" oninput="recalc()" onfocus="this.select()"></td>
-          <td style="text-align: center;"><span class="badge-bags" id="bags2_${m}" style="border-color: #8b5cf6; color: #a78bfa;">0</span></td>
+          <td style="text-align: center;"><span class="badge-bags is-zero" id="bags2_${m}" style="border-color: #8b5cf6; color: #a78bfa;">0</span></td>
           <td colspan="9"></td>
         `;
         tbody.appendChild(trRolo2);
       });
     }
 
+    function updateShiftButtons() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.shift === currentShift);
+      });
+    }
+
+    function switchShift(shift) {
+      saveData();
+      currentShift = shift;
+      updateShiftButtons();
+      loadShift(shift);
+    }
+
+    function onDateChange() {
+      saveData();
+      const newDate = document.getElementById('dateInput').value;
+      if (!newDate) return;
+      currentDate = newDate;
+      store.currentDate = newDate;
+      loadShift(currentShift);
+    }
+
     function getRollEnd(ini) {
       if (!ini || ini <= 0) return 0;
-      return Math.ceil(ini / 500) * 500;
+      return Math.ceil(ini / ROLL_SIZE) * ROLL_SIZE;
+    }
+
+    function onIni1Input(m) {
+      inheritedFlags[m] = false;
+      const el = document.getElementById(`ini1_${m}`);
+      if (el) el.classList.remove('inherited-seal');
+      recalc();
     }
 
     function checkRollLimit(m) {
-      const iniEl = document.getElementById(`ini1_${m}`);
+      const ini1 = parseInt(document.getElementById(`ini1_${m}`)?.value, 10) || 0;
       const fimEl = document.getElementById(`fim1_${m}`);
-      const ini1 = parseInt(iniEl?.value) || 0;
-      const fim1 = parseInt(fimEl?.value) || 0;
+      const fim1 = parseInt(fimEl?.value, 10) || 0;
       if (ini1 <= 0 || fim1 <= 0) return;
 
       const rollEnd = getRollEnd(ini1);
       if (fim1 > rollEnd) {
         fimEl.value = rollEnd;
-        const rRow = document.getElementById(`rolo2_row_${m}`);
-        if (rRow) rRow.style.display = 'table-row';
+        setRolo2Visible(m, true);
         recalc();
         const ini2El = document.getElementById(`ini2_${m}`);
         if (ini2El) {
           ini2El.focus();
           ini2El.select();
         }
-        showToast(`🔄 ${m}: Rolo de 500 fechado em ${rollEnd}. Informe o Lacre Inicial do 2º rolo.`);
+        showToast(`🔄 ${m}: Rolo de ${ROLL_SIZE} fechado em ${rollEnd}. Informe o Lacre Inicial do 2º rolo.`, 'warn');
       }
+    }
+
+    function setRolo2Visible(m, visible) {
+      const row = document.getElementById(`rolo2_row_${m}`);
+      const btn = document.getElementById(`btn_rolo2_${m}`);
+      if (row) row.style.display = visible ? 'table-row' : 'none';
+      if (btn) btn.classList.toggle('open', visible);
     }
 
     function toggleRolo2(m) {
       const row = document.getElementById(`rolo2_row_${m}`);
       const isHidden = row.style.display === 'none';
-      row.style.display = isHidden ? 'table-row' : 'none';
+      setRolo2Visible(m, isHidden);
+
       if (isHidden) {
-        const ini1 = parseInt(document.getElementById(`ini1_${m}`)?.value) || 0;
+        const ini1 = parseInt(document.getElementById(`ini1_${m}`)?.value, 10) || 0;
         const fimEl = document.getElementById(`fim1_${m}`);
-        const fim1 = parseInt(fimEl?.value) || 0;
+        const fim1 = parseInt(fimEl?.value, 10) || 0;
         if (ini1 > 0 && (!fim1 || fim1 < ini1)) {
           const rollEnd = getRollEnd(ini1);
           fimEl.value = rollEnd;
@@ -529,12 +908,10 @@
 
     function commitBagPrice(key) {
       const el = document.getElementById(`pr_${key}`);
-      if (!el) return;
-      if (el.value.includes('+')) {
-        const total = evalSum(el.value);
-        el.value = total > 0 ? String(total) : '';
-        recalc();
-      }
+      if (!el || !el.value.includes('+')) return;
+      const total = evalSum(el.value);
+      el.value = total > 0 ? String(total) : '';
+      recalc();
     }
 
     function onBagPriceKey(e, key) {
@@ -553,255 +930,45 @@
       recalc();
     }
 
-    function recalc() {
-      let totalBagsMachines = 0;
-      let totalProdutosCount = 0;
-      let totalProdutosValor = 0;
-      let waMachinesText = '';
-
-      MACHINES.forEach(m => {
-        const op = (document.getElementById(`op_${m}`)?.value || '').trim();
-        const ini1 = parseInt(document.getElementById(`ini1_${m}`)?.value) || 0;
-        const fimEl1 = document.getElementById(`fim1_${m}`);
-        const fim1 = parseInt(fimEl1?.value) || 0;
-        if (fimEl1) {
-          fimEl1.placeholder = ini1 > 0 ? `Até ${getRollEnd(ini1)}` : 'Final';
-        }
-        let b1 = (fim1 >= ini1 && ini1 > 0) ? (fim1 - ini1 + 1) : 0;
-
-        const ini2 = parseInt(document.getElementById(`ini2_${m}`)?.value) || 0;
-        const fim2 = parseInt(document.getElementById(`fim2_${m}`)?.value) || 0;
-        let b2 = (fim2 >= ini2 && ini2 > 0) ? (fim2 - ini2 + 1) : 0;
-        if (b2 > 0 || ini2 > 0) {
-          const rRow = document.getElementById(`rolo2_row_${m}`);
-          if (rRow) rRow.style.display = 'table-row';
-        }
-        if (document.getElementById(`bags2_${m}`)) {
-          document.getElementById(`bags2_${m}`).innerText = b2;
-        }
-
-        const bTot = b1 + b2;
-        if (document.getElementById(`bags_${m}`)) {
-          document.getElementById(`bags_${m}`).innerText = bTot;
-        }
-        totalBagsMachines += bTot;
-
-        // Produtos
-        const getP = id => {
-          const el = document.getElementById(`p_${id}_${m}`);
-          const q = parseInt(el?.value) || 0;
-          if (el) el.classList.toggle('has-val', q > 0);
-          return q;
-        };
-
-        const aero = getP('aero');
-        const latao = getP('latao');
-        const segredo = getP('segredo');
-        const tsa = getP('tsa');
-        const tag = getP('tag');
-        const tagloc = getP('tagloc');
-        const adapt = getP('adapt');
-        const ziplock = getP('ziplock');
-
-        const pCount = latao + segredo + tsa + tag + tagloc + adapt + ziplock;
-        totalProdutosCount += pCount;
-
-        const pVal = (latao * PROD_PRICES.latao) +
-                     (segredo * PROD_PRICES.segredo) +
-                     (tsa * PROD_PRICES.tsa) +
-                     (tag * PROD_PRICES.tag) +
-                     (tagloc * PROD_PRICES.tagloc) +
-                     (adapt * PROD_PRICES.adapt) +
-                     (ziplock * PROD_PRICES.ziplock);
-        totalProdutosValor += pVal;
-
-        const row = document.getElementById(`row_${m}`);
-        if (bTot > 0 || op !== '' || aero > 0 || pCount > 0) {
-          row?.classList.add('active-row');
-
-          let mText = `${m}${op ? ' - ' + op : ''}\n`;
-          if (bTot > 0) {
-            mText += `${bTot} BAG ${ini1} - ${fim1}\n`;
-            if (b2 > 0) mText += `             ${ini2} - ${fim2}\n`;
-          }
-          if (aero > 0) mText += `${aero} AEROBAG\n`;
-          if (latao > 0) mText += `${latao} LATAO\n`;
-          if (segredo > 0) mText += `${segredo} SEGREDO\n`;
-          if (tsa > 0) mText += `${tsa} TSA\n`;
-          if (tag > 0) mText += `${tag} TAG\n`;
-          if (tagloc > 0) mText += `${tagloc} TAG LOCALIZACAO\n`;
-          if (adapt > 0) mText += `${adapt} ADAPTADOR\n`;
-          if (ziplock > 0) mText += `${ziplock} ZIPLOCK\n`;
-
-          waMachinesText += mText + '\n';
-        } else {
-          row?.classList.remove('active-row');
-        }
-      });
-
-      // Bags vendidas
-      let totalBagsVenda = 0;
-      let totalServicosValor = 0;
-      let waBagsPriceText = 'BAGS VENDIDAS\n\n';
-
-      PRICES.forEach(p => {
-        const el = document.getElementById(`pr_${p.key}`);
-        const rawVal = el?.value || '';
-        const qty = evalSum(rawVal);
-        if (el) el.classList.toggle('has-val', qty > 0);
-
-        const sub = qty * p.price;
-        totalBagsVenda += qty;
-        totalServicosValor += sub;
-
-        const subEl = document.getElementById(`sub_pr_${p.key}`);
-        if (subEl) {
-          if (qty > 0) {
-            const prefix = rawVal.includes('+') ? `= ${qty} • ` : '';
-            subEl.innerText = p.price > 0 ? `${prefix}R$ ${sub.toLocaleString('pt-BR')}` : (rawVal.includes('+') ? `= ${qty}` : 'Cortesia');
-            subEl.style.color = '#38bdf8';
-          } else {
-            subEl.innerText = '';
-          }
-        }
-
-        if (qty > 0) {
-          if (p.price > 0) {
-            waBagsPriceText += `BAG R$ ${p.price.toFixed(2).replace('.', ',')} - ${qty}\n`;
-          } else {
-            waBagsPriceText += `CORTESIA - ${qty}\n`;
-          }
-        }
-      });
-
-      const badgeSumEl = document.getElementById('badgeBagsSum');
-      badgeSumEl.className = 'bags-sync-status';
-      if (totalBagsMachines === 0 && totalBagsVenda === 0) {
-        badgeSumEl.innerText = '0 Bags';
-        badgeSumEl.classList.add('bags-sync-pending');
-      } else if (totalBagsVenda === totalBagsMachines) {
-        badgeSumEl.innerText = `${totalBagsVenda} / ${totalBagsMachines} Bags ✓`;
-        badgeSumEl.classList.add('bags-sync-ok');
-      } else if (totalBagsVenda < totalBagsMachines) {
-        badgeSumEl.innerText = `${totalBagsVenda} / ${totalBagsMachines} (Faltam ${totalBagsMachines - totalBagsVenda})`;
-        badgeSumEl.classList.add('bags-sync-pending');
-      } else {
-        badgeSumEl.innerText = `${totalBagsVenda} / ${totalBagsMachines} (+${totalBagsVenda - totalBagsMachines})`;
-        badgeSumEl.classList.add('bags-sync-over');
-      }
-      document.getElementById('totMalasValor').innerText = formatBRL(totalServicosValor);
-
-      saveData();
-
-      const statsA = computeShiftStats(appData.shifts['A']);
-      const statsB = computeShiftStats(appData.shifts['B']);
-      const statsC = computeShiftStats(appData.shifts['C']);
-
-      const isShiftC = currentShift === 'C';
-      const bannerEl = document.getElementById('shiftCBanner');
-      if (bannerEl) bannerEl.classList.toggle('visible', isShiftC);
-
-      const consolidateDay = isShiftC && document.getElementById('chkConsolidateDay')?.checked;
-
-      const dayBagsMachines = statsA.totalBagsMachines + statsB.totalBagsMachines + statsC.totalBagsMachines;
-      const dayProdutosCount = statsA.totalProdutosCount + statsB.totalProdutosCount + statsC.totalProdutosCount;
-      const dayProdutosValor = statsA.totalProdutosValor + statsB.totalProdutosValor + statsC.totalProdutosValor;
-      const dayServicosValor = statsA.totalServicosValor + statsB.totalServicosValor + statsC.totalServicosValor;
-      const dayTotalGeral = dayServicosValor + dayProdutosValor;
-      const dayDinheiro = statsA.dinheiro + statsB.dinheiro + statsC.dinheiro;
-      const dayCartao = Math.max(0, dayTotalGeral - dayDinheiro);
-
-      if (isShiftC) {
-        const bd = document.getElementById('shiftCBreakdown');
-        if (bd) {
-          bd.innerHTML = `
-            <span class="shift-pill">Turno A: <b>${statsA.totalBagsMachines}</b> Bag • <b>${formatBRL(statsA.totalGeral)}</b></span>
-            <span class="shift-pill">Turno B: <b>${statsB.totalBagsMachines}</b> Bag • <b>${formatBRL(statsB.totalGeral)}</b></span>
-            <span class="shift-pill">Turno C: <b>${statsC.totalBagsMachines}</b> Bag • <b>${formatBRL(statsC.totalGeral)}</b></span>
-            <span class="shift-pill total-day">Dia (A+B+C): <b>${dayBagsMachines}</b> Bag • <b>${formatBRL(dayTotalGeral)}</b></span>
-          `;
-        }
-      }
-
-      // Cards topo (se Turno C consolidado, exibe a soma A+B+C)
-      const dispBags = consolidateDay ? dayBagsMachines : totalBagsMachines;
-      const dispServicosVal = consolidateDay ? dayServicosValor : totalServicosValor;
-      const dispProdCount = consolidateDay ? dayProdutosCount : totalProdutosCount;
-      const dispProdVal = consolidateDay ? dayProdutosValor : totalProdutosValor;
-      const dispTotalGeral = consolidateDay ? dayTotalGeral : (totalServicosValor + totalProdutosValor);
-      const dinheiro = parseFloat(document.getElementById('inputDinheiro').value) || 0;
-      const dispDinheiro = consolidateDay ? dayDinheiro : dinheiro;
-      const dispCartao = consolidateDay ? dayCartao : Math.max(0, dispTotalGeral - dinheiro);
-      const cartaoTurno = Math.max(0, (totalServicosValor + totalProdutosValor) - dinheiro);
-
-      document.getElementById('cardTotalBags').innerText = `${dispBags} BAG`;
-      document.getElementById('cardServicosValor').innerText = formatBRL(dispServicosVal) + (consolidateDay ? ' (Dia A+B+C)' : '');
-
-      document.getElementById('cardTotalProdutos').innerText = `${dispProdCount} un`;
-      document.getElementById('cardProdutosValor').innerText = formatBRL(dispProdVal) + (consolidateDay ? ' (Dia A+B+C)' : '');
-
-      document.getElementById('cardTotalGeral').innerText = formatBRL(dispTotalGeral);
-      document.getElementById('cardBagsSub').innerText = `${dispBags} Malas + ${dispProdCount} Prod` + (consolidateDay ? ' (A+B+C)' : '');
-      document.getElementById('cardDinheiro').innerText = formatBRL(dispDinheiro);
-      document.getElementById('cardCartao').innerText = `Cartão: ${formatBRL(dispCartao)}`;
-      document.getElementById('labelCartaoCalculado').innerText = formatBRL(cartaoTurno);
-
-      // WhatsApp Preview
-      const rawDate = document.getElementById('dateInput').value;
-      const parts = rawDate.split('-');
-      const formattedDate = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : new Date().toLocaleDateString('pt-BR');
-
-      let fullWaText = '';
-      if (consolidateDay) {
-        fullWaText = buildDayWaText(formattedDate, statsA, statsB, statsC, {
-          dayBagsMachines,
-          dayProdutosCount,
-          dayProdutosValor,
-          dayServicosValor,
-          dayTotalGeral,
-          dayDinheiro,
-          dayCartao
-        });
-      } else {
-        fullWaText = `*TURNO ${currentShift}  ${formattedDate}*\n\n`;
-        fullWaText += waMachinesText;
-        fullWaText += waBagsPriceText + '\n';
-        fullWaText += `TOTAIS\n\n`;
-        fullWaText += `BAG - *${totalBagsMachines}*\n`;
-        fullWaText += `PRODUTO - *${totalProdutosCount}*\n`;
-        fullWaText += `TOTAL - *${formatBRL(totalServicosValor + totalProdutosValor)}*`;
-      }
-
-      document.getElementById('waLivePreview').innerText = fullWaText;
-    }
-
     function computeShiftStats(shiftData) {
       const s = shiftData || { machines: {}, prices: {}, dinheiro: '' };
       let totalBagsMachines = 0;
       let totalProdutosCount = 0;
       let totalProdutosValor = 0;
-      const prodTotals = { aero: 0, latao: 0, segredo: 0, tsa: 0, tag: 0, tagloc: 0, adapt: 0, ziplock: 0 };
+      const prodTotals = {};
+      PROD_KEYS.forEach(k => { prodTotals[k] = 0; });
+      const activeMachines = [];
 
       MACHINES.forEach(m => {
         const mD = (s.machines && s.machines[m]) || {};
-        const ini1 = parseInt(mD.ini1) || 0;
-        const fim1 = parseInt(mD.fim1) || 0;
+        const op = (mD.op || '').trim();
+        const ini1 = parseInt(mD.ini1, 10) || 0;
+        const fim1 = parseInt(mD.fim1, 10) || 0;
         const b1 = (fim1 >= ini1 && ini1 > 0) ? (fim1 - ini1 + 1) : 0;
 
-        const ini2 = parseInt(mD.ini2) || 0;
-        const fim2 = parseInt(mD.fim2) || 0;
+        const ini2 = parseInt(mD.ini2, 10) || 0;
+        const fim2 = parseInt(mD.fim2, 10) || 0;
         const b2 = (fim2 >= ini2 && ini2 > 0) ? (fim2 - ini2 + 1) : 0;
 
-        totalBagsMachines += (b1 + b2);
+        const bTot = b1 + b2;
+        totalBagsMachines += bTot;
 
-        PROD_KEYS.forEach(k => {
-          const q = parseInt(mD[k]) || 0;
-          prodTotals[k] += q;
-          if (k !== 'aero') {
+        const prods = {};
+        let pCount = 0;
+        PROD_DEFS.forEach(pd => {
+          const q = parseInt(mD[pd.key], 10) || 0;
+          prods[pd.key] = q;
+          prodTotals[pd.key] += q;
+          if (pd.key !== 'aero') {
+            pCount += q;
             totalProdutosCount += q;
-            totalProdutosValor += q * (PROD_PRICES[k] || 0);
+            totalProdutosValor += q * pd.price;
           }
         });
+
+        if (bTot > 0 || op !== '' || prods.aero > 0 || pCount > 0) {
+          activeMachines.push({ m, op, ini1, fim1, b1, ini2, fim2, b2, bTot, prods });
+        }
       });
 
       const priceTotals = {};
@@ -828,65 +995,13 @@
         totalServicosValor,
         totalGeral,
         dinheiro,
-        cartao
+        cartao,
+        activeMachines
       };
     }
 
-    function buildDayWaText(formattedDate, statsA, statsB, statsC, day) {
-      let text = `*FECHAMENTO DO DIA (A+B+C)  ${formattedDate}*\n\n`;
-      text += `RESUMO POR TURNO\n`;
-      text += `TURNO A: ${statsA.totalBagsMachines} BAG | ${statsA.totalProdutosCount} PROD | ${formatBRL(statsA.totalGeral)}\n`;
-      text += `TURNO B: ${statsB.totalBagsMachines} BAG | ${statsB.totalProdutosCount} PROD | ${formatBRL(statsB.totalGeral)}\n`;
-      text += `TURNO C: ${statsC.totalBagsMachines} BAG | ${statsC.totalProdutosCount} PROD | ${formatBRL(statsC.totalGeral)}\n\n`;
-
-      const prodLabels = [
-        { k: 'aero', label: 'AEROBAG' },
-        { k: 'latao', label: 'LATAO' },
-        { k: 'segredo', label: 'SEGREDO' },
-        { k: 'tsa', label: 'TSA' },
-        { k: 'tag', label: 'TAG' },
-        { k: 'tagloc', label: 'TAG LOCALIZACAO' },
-        { k: 'adapt', label: 'ADAPTADOR' },
-        { k: 'ziplock', label: 'ZIPLOCK' }
-      ];
-      let prodLines = '';
-      prodLabels.forEach(pl => {
-        const q = (statsA.prodTotals[pl.k] || 0) + (statsB.prodTotals[pl.k] || 0) + (statsC.prodTotals[pl.k] || 0);
-        if (q > 0) prodLines += `${q} ${pl.label}\n`;
-      });
-      if (prodLines) {
-        text += `PRODUTOS DO DIA (A+B+C)\n${prodLines}\n`;
-      }
-
-      text += `BAGS VENDIDAS (A+B+C)\n\n`;
-      PRICES.forEach(p => {
-        const q = (statsA.priceTotals[p.key] || 0) + (statsB.priceTotals[p.key] || 0) + (statsC.priceTotals[p.key] || 0);
-        if (q > 0) {
-          if (p.price > 0) {
-            text += `BAG R$ ${p.price.toFixed(2).replace('.', ',')} - ${q}\n`;
-          } else {
-            text += `CORTESIA - ${q}\n`;
-          }
-        }
-      });
-
-      text += `\nTOTAIS DO DIA (A+B+C)\n\n`;
-      text += `BAG - *${day.dayBagsMachines}*\n`;
-      text += `PRODUTO - *${day.dayProdutosCount}*\n`;
-      text += `SERVIÇOS - *${formatBRL(day.dayServicosValor)}*\n`;
-      text += `PRODUTOS - *${formatBRL(day.dayProdutosValor)}*\n`;
-      text += `DINHEIRO - *${formatBRL(day.dayDinheiro)}*\n`;
-      text += `CARTÃO/PIX - *${formatBRL(day.dayCartao)}*\n`;
-      text += `TOTAL DO DIA - *${formatBRL(day.dayTotalGeral)}*`;
-      return text;
-    }
-
-    const PROD_KEYS = ['aero', 'latao', 'segredo', 'tsa', 'tag', 'tagloc', 'adapt', 'ziplock'];
-
-    function saveData() {
-      appData.date = document.getElementById('dateInput').value;
-      const s = appData.shifts[currentShift] || { machines: {}, prices: {}, dinheiro: 0 };
-
+    function readCurrentShiftFromDOM() {
+      const machines = {};
       MACHINES.forEach(m => {
         const mM = {
           op: document.getElementById(`op_${m}`)?.value || '',
@@ -898,45 +1013,338 @@
         PROD_KEYS.forEach(k => {
           mM[k] = document.getElementById(`p_${k}_${m}`)?.value || '';
         });
-        s.machines[m] = mM;
+        machines[m] = mM;
       });
 
+      const prices = {};
       PRICES.forEach(p => {
-        s.prices[p.key] = document.getElementById(`pr_${p.key}`)?.value || '';
+        prices[p.key] = document.getElementById(`pr_${p.key}`)?.value || '';
       });
 
-      s.dinheiro = document.getElementById('inputDinheiro').value;
+      return {
+        machines,
+        prices,
+        dinheiro: document.getElementById('inputDinheiro').value
+      };
+    }
 
-      appData.shifts[currentShift] = s;
-      localStorage.setItem('fechamento_direto_v1', JSON.stringify(appData));
+    function saveData() {
+      const dayShifts = getDayShifts(currentDate);
+      const currentData = readCurrentShiftFromDOM();
+      dayShifts[currentShift] = currentData;
+
+      // Atualiza histórico do último lacre válido por máquina
+      MACHINES.forEach(m => {
+        const pm = currentData.machines[m];
+        if (!pm) return;
+        const f2 = parseInt(pm.fim2, 10) || 0;
+        const f1 = parseInt(pm.fim1, 10) || 0;
+        const last = f2 > 0 ? f2 : f1;
+        if (last > 0) {
+          store.lastSeals[m] = { seal: last, date: currentDate, shift: currentShift };
+        }
+      });
+
+      store.currentDate = currentDate;
+      try {
+        localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(store));
+        const badge = document.getElementById('saveStatus');
+        if (badge) badge.innerText = '💾 Salvo';
+      } catch (e) {
+        console.warn('Erro ao salvar no localStorage:', e);
+      }
+    }
+
+    function recalc() {
+      saveData();
+
+      const dayShifts = getDayShifts(currentDate);
+      const curData = dayShifts[currentShift];
+      const curStats = computeShiftStats(curData);
+
+      // Atualiza UI da tabela (placeholders, badges, validação de lacre)
+      let waMachinesText = '';
+      MACHINES.forEach(m => {
+        const mD = curData.machines[m] || {};
+        const op = (mD.op || '').trim();
+        const iniEl1 = document.getElementById(`ini1_${m}`);
+        const fimEl1 = document.getElementById(`fim1_${m}`);
+        const iniEl2 = document.getElementById(`ini2_${m}`);
+        const fimEl2 = document.getElementById(`fim2_${m}`);
+
+        const ini1 = parseInt(mD.ini1, 10) || 0;
+        const fim1 = parseInt(mD.fim1, 10) || 0;
+        const ini2 = parseInt(mD.ini2, 10) || 0;
+        const fim2 = parseInt(mD.fim2, 10) || 0;
+
+        if (fimEl1) {
+          fimEl1.placeholder = ini1 > 0 ? `Até ${getRollEnd(ini1)}` : 'Final';
+          fimEl1.classList.toggle('is-invalid', fim1 > 0 && (ini1 <= 0 || fim1 < ini1));
+          fimEl1.title = (fim1 > 0 && fim1 < ini1) ? 'Lacre final menor que o inicial!' : '';
+        }
+        if (fimEl2) {
+          fimEl2.placeholder = ini2 > 0 ? `Até ${getRollEnd(ini2)}` : 'Final 2';
+          fimEl2.classList.toggle('is-invalid', fim2 > 0 && (ini2 <= 0 || fim2 < ini2));
+        }
+
+        const b1 = (fim1 >= ini1 && ini1 > 0) ? (fim1 - ini1 + 1) : 0;
+        const b2 = (fim2 >= ini2 && ini2 > 0) ? (fim2 - ini2 + 1) : 0;
+        const bTot = b1 + b2;
+
+        if (iniEl1) {
+          iniEl1.classList.toggle('inherited-seal', Boolean(inheritedFlags[m] && ini1 > 0 && fim1 === 0));
+        }
+
+        if (b2 > 0 || ini2 > 0) setRolo2Visible(m, true);
+
+        const bags2El = document.getElementById(`bags2_${m}`);
+        if (bags2El) {
+          bags2El.innerText = b2;
+          bags2El.classList.toggle('is-zero', b2 === 0);
+        }
+
+        const bagsEl = document.getElementById(`bags_${m}`);
+        if (bagsEl) {
+          bagsEl.innerText = bTot;
+          bagsEl.classList.toggle('is-zero', bTot === 0);
+        }
+
+        let aero = 0;
+        let pCount = 0;
+        PROD_KEYS.forEach(k => {
+          const el = document.getElementById(`p_${k}_${m}`);
+          const q = parseInt(mD[k], 10) || 0;
+          if (el) el.classList.toggle('has-val', q > 0);
+          if (k === 'aero') aero = q;
+          else pCount += q;
+        });
+
+        const isActive = bTot > 0 || op !== '' || aero > 0 || pCount > 0;
+        document.getElementById(`row_${m}`)?.classList.toggle('active-row', isActive);
+
+        if (isActive) {
+          let mText = `${m}${op ? ' - ' + op : ''}\n`;
+          if (bTot > 0) {
+            if (b1 > 0) mText += `${bTot} BAG ${ini1} - ${fim1}\n`;
+            if (b2 > 0) mText += (b1 > 0 ? `             ` : `${bTot} BAG `) + `${ini2} - ${fim2}\n`;
+          }
+          PROD_DEFS.forEach(pd => {
+            const q = parseInt(mD[pd.key], 10) || 0;
+            if (q > 0) mText += `${q} ${pd.waLabel}\n`;
+          });
+          waMachinesText += mText + '\n';
+        }
+      });
+
+      // Atualiza painel de preços do turno atual
+      let waBagsPriceText = 'BAGS VENDIDAS\n\n';
+      PRICES.forEach(p => {
+        const el = document.getElementById(`pr_${p.key}`);
+        const card = document.getElementById(`bag_card_${p.key}`);
+        const rawVal = el?.value || '';
+        const qty = curStats.priceTotals[p.key] || 0;
+        if (el) el.classList.toggle('has-val', qty > 0);
+        if (card) card.classList.toggle('has-val', qty > 0);
+
+        const sub = qty * p.price;
+        const subEl = document.getElementById(`sub_pr_${p.key}`);
+        if (subEl) {
+          if (qty > 0) {
+            const prefix = rawVal.includes('+') ? `= ${qty} • ` : '';
+            subEl.innerText = p.price > 0
+              ? `${prefix}R$ ${sub.toLocaleString('pt-BR')}`
+              : (rawVal.includes('+') ? `= ${qty}` : 'Cortesia');
+            subEl.style.color = '#38bdf8';
+          } else {
+            subEl.innerText = '';
+          }
+        }
+
+        if (qty > 0) {
+          waBagsPriceText += p.price > 0
+            ? `BAG R$ ${p.price.toFixed(2).replace('.', ',')} - ${qty}\n`
+            : `CORTESIA - ${qty}\n`;
+        }
+      });
+
+      // Badge & barra de progresso de sincronização com a tabela
+      const badgeSumEl = document.getElementById('badgeBagsSum');
+      const barEl = document.getElementById('syncProgressBar');
+      const tMach = curStats.totalBagsMachines;
+      const tSell = curStats.totalBagsVenda;
+
+      badgeSumEl.className = 'bags-sync-status';
+      if (tMach === 0 && tSell === 0) {
+        badgeSumEl.innerText = '0 Bags';
+        badgeSumEl.classList.add('bags-sync-pending');
+        if (barEl) { barEl.style.width = '0%'; barEl.style.background = 'var(--warning)'; }
+      } else if (tSell === tMach) {
+        badgeSumEl.innerText = `${tSell} / ${tMach} Bags ✓`;
+        badgeSumEl.classList.add('bags-sync-ok');
+        if (barEl) { barEl.style.width = '100%'; barEl.style.background = 'var(--success)'; }
+      } else if (tSell < tMach) {
+        badgeSumEl.innerText = `${tSell} / ${tMach} (Faltam ${tMach - tSell})`;
+        badgeSumEl.classList.add('bags-sync-pending');
+        const pct = tMach > 0 ? Math.min(100, Math.round((tSell / tMach) * 100)) : 0;
+        if (barEl) { barEl.style.width = `${pct}%`; barEl.style.background = 'var(--warning)'; }
+      } else {
+        badgeSumEl.innerText = `${tSell} / ${tMach} (+${tSell - tMach})`;
+        badgeSumEl.classList.add('bags-sync-over');
+        if (barEl) { barEl.style.width = '100%'; barEl.style.background = 'var(--danger)'; }
+      }
+      document.getElementById('totMalasValor').innerText = formatBRL(curStats.totalServicosValor);
+
+      // Consolidação dos 3 turnos do dia
+      const statsA = computeShiftStats(dayShifts.A);
+      const statsB = computeShiftStats(dayShifts.B);
+      const statsC = computeShiftStats(dayShifts.C);
+
+      const isShiftC = currentShift === 'C';
+      document.getElementById('shiftCBanner')?.classList.toggle('visible', isShiftC);
+      const consolidateDay = isShiftC && Boolean(document.getElementById('chkConsolidateDay')?.checked);
+
+      const day = {
+        bagsMachines: statsA.totalBagsMachines + statsB.totalBagsMachines + statsC.totalBagsMachines,
+        produtosCount: statsA.totalProdutosCount + statsB.totalProdutosCount + statsC.totalProdutosCount,
+        produtosValor: statsA.totalProdutosValor + statsB.totalProdutosValor + statsC.totalProdutosValor,
+        servicosValor: statsA.totalServicosValor + statsB.totalServicosValor + statsC.totalServicosValor,
+        dinheiro: statsA.dinheiro + statsB.dinheiro + statsC.dinheiro
+      };
+      day.totalGeral = day.servicosValor + day.produtosValor;
+      day.cartao = Math.max(0, day.totalGeral - day.dinheiro);
+
+      if (isShiftC) {
+        document.getElementById('shiftCBreakdown').innerHTML = `
+          <span class="shift-pill">Turno A: <b>${statsA.totalBagsMachines}</b> Bag • <b>${formatBRL(statsA.totalGeral)}</b></span>
+          <span class="shift-pill">Turno B: <b>${statsB.totalBagsMachines}</b> Bag • <b>${formatBRL(statsB.totalGeral)}</b></span>
+          <span class="shift-pill">Turno C: <b>${statsC.totalBagsMachines}</b> Bag • <b>${formatBRL(statsC.totalGeral)}</b></span>
+          <span class="shift-pill total-day">Dia (A+B+C): <b>${day.bagsMachines}</b> Bag • <b>${formatBRL(day.totalGeral)}</b></span>
+        `;
+      }
+
+      // Cards do topo
+      const dispBags = consolidateDay ? day.bagsMachines : curStats.totalBagsMachines;
+      const dispServicosVal = consolidateDay ? day.servicosValor : curStats.totalServicosValor;
+      const dispProdCount = consolidateDay ? day.produtosCount : curStats.totalProdutosCount;
+      const dispProdVal = consolidateDay ? day.produtosValor : curStats.totalProdutosValor;
+      const dispTotalGeral = consolidateDay ? day.totalGeral : curStats.totalGeral;
+      const dispDinheiro = consolidateDay ? day.dinheiro : curStats.dinheiro;
+      const dispCartao = consolidateDay ? day.cartao : curStats.cartao;
+
+      document.getElementById('cardTotalBags').innerText = `${dispBags} BAG`;
+      document.getElementById('cardServicosValor').innerText = formatBRL(dispServicosVal) + (consolidateDay ? ' (Dia A+B+C)' : '');
+      document.getElementById('cardTotalProdutos').innerText = `${dispProdCount} un`;
+      document.getElementById('cardProdutosValor').innerText = formatBRL(dispProdVal) + (consolidateDay ? ' (Dia A+B+C)' : '');
+      document.getElementById('cardTotalGeral').innerText = formatBRL(dispTotalGeral);
+      document.getElementById('cardBagsSub').innerText = `${dispBags} Malas + ${dispProdCount} Prod` + (consolidateDay ? ' (A+B+C)' : '');
+      document.getElementById('cardDinheiro').innerText = formatBRL(dispDinheiro);
+      document.getElementById('cardCartao').innerText = `Cartão/PIX: ${formatBRL(dispCartao)}`;
+
+      // Alerta caso dinheiro da gaveta ultrapasse o faturamento do turno
+      const cashEl = document.getElementById('inputDinheiro');
+      const cashTitleEl = document.getElementById('labelCartaoTitle');
+      const cashValEl = document.getElementById('labelCartaoCalculado');
+      if (curStats.dinheiro > curStats.totalGeral && curStats.totalGeral > 0) {
+        cashEl.classList.add('is-invalid');
+        cashTitleEl.innerText = '⚠️ Dinheiro excede faturamento:';
+        cashValEl.innerText = formatBRL(curStats.dinheiro - curStats.totalGeral);
+        cashValEl.style.color = '#fbbf24';
+      } else {
+        cashEl.classList.remove('is-invalid');
+        cashTitleEl.innerText = 'Cartão / PIX calculado:';
+        cashValEl.innerText = formatBRL(curStats.cartao);
+        cashValEl.style.color = '#38bdf8';
+      }
+
+      // Preview WhatsApp
+      const parts = currentDate.split('-');
+      const formattedDate = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : new Date().toLocaleDateString('pt-BR');
+      document.getElementById('waPreviewTitle').innerText = consolidateDay
+        ? '📱 Resumo WhatsApp (Dia A+B+C)'
+        : `📱 Resumo WhatsApp (Turno ${currentShift})`;
+
+      const fullWaText = consolidateDay
+        ? buildDayWaText(formattedDate, statsA, statsB, statsC, day)
+        : `*TURNO ${currentShift}  ${formattedDate}*\n\n${waMachinesText}${waBagsPriceText}\nTOTAIS\n\nBAG - *${curStats.totalBagsMachines}*\nPRODUTO - *${curStats.totalProdutosCount}*\nTOTAL - *${formatBRL(curStats.totalGeral)}*`;
+
+      document.getElementById('waLivePreview').innerText = fullWaText;
+    }
+
+    function buildDayWaText(formattedDate, statsA, statsB, statsC, day) {
+      let text = `*FECHAMENTO DO DIA (A+B+C)  ${formattedDate}*\n\n`;
+      text += `RESUMO POR TURNO\n`;
+      text += `TURNO A: ${statsA.totalBagsMachines} BAG | ${statsA.totalProdutosCount} PROD | ${formatBRL(statsA.totalGeral)}\n`;
+      text += `TURNO B: ${statsB.totalBagsMachines} BAG | ${statsB.totalProdutosCount} PROD | ${formatBRL(statsB.totalGeral)}\n`;
+      text += `TURNO C: ${statsC.totalBagsMachines} BAG | ${statsC.totalProdutosCount} PROD | ${formatBRL(statsC.totalGeral)}\n\n`;
+
+      let prodLines = '';
+      PROD_DEFS.forEach(pd => {
+        const q = (statsA.prodTotals[pd.key] || 0) + (statsB.prodTotals[pd.key] || 0) + (statsC.prodTotals[pd.key] || 0);
+        if (q > 0) prodLines += `${q} ${pd.waLabel}\n`;
+      });
+      if (prodLines) {
+        text += `PRODUTOS DO DIA (A+B+C)\n${prodLines}\n`;
+      }
+
+      text += `BAGS VENDIDAS (A+B+C)\n\n`;
+      PRICES.forEach(p => {
+        const q = (statsA.priceTotals[p.key] || 0) + (statsB.priceTotals[p.key] || 0) + (statsC.priceTotals[p.key] || 0);
+        if (q > 0) {
+          text += p.price > 0
+            ? `BAG R$ ${p.price.toFixed(2).replace('.', ',')} - ${q}\n`
+            : `CORTESIA - ${q}\n`;
+        }
+      });
+
+      text += `\nTOTAIS DO DIA (A+B+C)\n\n`;
+      text += `BAG - *${day.bagsMachines}*\n`;
+      text += `PRODUTO - *${day.produtosCount}*\n`;
+      text += `SERVIÇOS - *${formatBRL(day.servicosValor)}*\n`;
+      text += `PRODUTOS - *${formatBRL(day.produtosValor)}*\n`;
+      text += `DINHEIRO - *${formatBRL(day.dinheiro)}*\n`;
+      text += `CARTÃO/PIX - *${formatBRL(day.cartao)}*\n`;
+      text += `TOTAL DO DIA - *${formatBRL(day.totalGeral)}*`;
+      return text;
     }
 
     function getPreviousLastSeal(shift, m) {
+      const dayShifts = getDayShifts(currentDate);
       const order = shift === 'C' ? ['B', 'A'] : (shift === 'B' ? ['A'] : []);
       for (const prevShift of order) {
-        const pm = appData.shifts[prevShift]?.machines?.[m];
+        const pm = dayShifts[prevShift]?.machines?.[m];
         if (!pm) continue;
-        const f2 = parseInt(pm.fim2) || 0;
-        const f1 = parseInt(pm.fim1) || 0;
+        const f2 = parseInt(pm.fim2, 10) || 0;
+        const f1 = parseInt(pm.fim1, 10) || 0;
         const last = f2 > 0 ? f2 : f1;
         if (last > 0) return last;
+      }
+
+      // No Turno A de uma data nova (mais recente que a última registrada), sugere o último selo conhecido
+      if (shift === 'A' && store.lastSeals && store.lastSeals[m]) {
+        const rec = store.lastSeals[m];
+        if (rec.date && rec.date < currentDate && rec.seal > 0) {
+          return rec.seal;
+        }
       }
       return 0;
     }
 
     function loadShift(shift) {
-      const s = appData.shifts[shift] || { machines: {}, prices: {}, dinheiro: '' };
+      const dayShifts = getDayShifts(currentDate);
+      const s = dayShifts[shift] || { machines: {}, prices: {}, dinheiro: '' };
+      inheritedFlags = {};
 
       MACHINES.forEach(m => {
         const mData = s.machines[m] || {};
         const iniEl1 = document.getElementById(`ini1_${m}`);
         let iniVal = mData.ini1 || '';
 
-        if (!iniVal && (shift === 'B' || shift === 'C')) {
+        if (!iniVal) {
           const prevLast = getPreviousLastSeal(shift, m);
           if (prevLast > 0) {
-            if (prevLast % 500 !== 0) {
+            if (prevLast % ROLL_SIZE !== 0) {
               iniVal = String(prevLast + 1);
+              inheritedFlags[m] = true;
             } else if (iniEl1) {
               iniEl1.placeholder = `Fim rolo ${prevLast}`;
             }
@@ -947,25 +1355,23 @@
           iniEl1.placeholder = 'Inicial';
         }
 
-        if (document.getElementById(`op_${m}`)) document.getElementById(`op_${m}`).value = mData.op || '';
+        document.getElementById(`op_${m}`).value = mData.op || '';
         if (iniEl1) iniEl1.value = iniVal;
-        if (document.getElementById(`fim1_${m}`)) document.getElementById(`fim1_${m}`).value = mData.fim1 || '';
-        if (document.getElementById(`ini2_${m}`)) document.getElementById(`ini2_${m}`).value = mData.ini2 || '';
-        if (document.getElementById(`fim2_${m}`)) document.getElementById(`fim2_${m}`).value = mData.fim2 || '';
+        document.getElementById(`fim1_${m}`).value = mData.fim1 || '';
+        document.getElementById(`ini2_${m}`).value = mData.ini2 || '';
+        document.getElementById(`fim2_${m}`).value = mData.fim2 || '';
 
         PROD_KEYS.forEach(k => {
           const el = document.getElementById(`p_${k}_${m}`);
           if (el) el.value = mData[k] || '';
         });
 
-        const rRow = document.getElementById(`rolo2_row_${m}`);
-        if (rRow) rRow.style.display = (mData.ini2 || mData.fim2) ? 'table-row' : 'none';
+        setRolo2Visible(m, Boolean(mData.ini2 || mData.fim2));
       });
 
       PRICES.forEach(p => {
-        if (document.getElementById(`pr_${p.key}`)) {
-          document.getElementById(`pr_${p.key}`).value = (s.prices && s.prices[p.key]) || '';
-        }
+        const el = document.getElementById(`pr_${p.key}`);
+        if (el) el.value = (s.prices && s.prices[p.key]) || '';
       });
 
       document.getElementById('inputDinheiro').value = s.dinheiro || '';
@@ -973,23 +1379,43 @@
     }
 
     function formatBRL(val) {
-      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      return (Number(val) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    function showToast(msg) {
+    function showToast(msg, type = 'ok') {
       const t = document.getElementById('toast');
       t.innerText = msg;
+      t.className = 'toast' + (type === 'warn' ? ' warn' : type === 'err' ? ' err' : '');
       t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 2500);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2800);
     }
 
     function copiarWhatsAppOficial() {
       const text = document.getElementById('waLivePreview').innerText;
-      navigator.clipboard.writeText(text).then(() => {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('📋 Copiado para o WhatsApp!');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
         showToast('📋 Copiado para o WhatsApp!');
-      }).catch(err => {
-        alert('Erro ao copiar: ' + err);
-      });
+      } catch (err) {
+        alert('Não foi possível copiar automaticamente. Selecione o texto no resumo.');
+      }
+      document.body.removeChild(ta);
     }
 
     function openImportModal() {
@@ -1001,6 +1427,11 @@
       document.getElementById('importModal').style.display = 'none';
     }
 
+    function setElValue(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    }
+
     function processarImportacao() {
       const text = document.getElementById('importText').value;
       if (!text.trim()) return;
@@ -1008,10 +1439,12 @@
       if (text.includes('TURNO A')) currentShift = 'A';
       else if (text.includes('TURNO B')) currentShift = 'B';
       else if (text.includes('TURNO C')) currentShift = 'C';
+      updateShiftButtons();
 
       const dateMatch = text.match(/(\d{2})\/(\d{2})\/(\d{4})/);
       if (dateMatch) {
-        document.getElementById('dateInput').value = `${dateMatch[3]}-${dateMatch[2]}-${dateMatch[1]}`;
+        currentDate = `${dateMatch[3]}-${dateMatch[2]}-${dateMatch[1]}`;
+        document.getElementById('dateInput').value = currentDate;
       }
 
       limparTurnoSilencioso();
@@ -1025,149 +1458,138 @@
 
         const machMatch = l.match(/^(G\d+)\s*-\s*(.+)/i);
         if (machMatch) {
-          currentMachine = machMatch[1].toUpperCase();
-          if (document.getElementById(`op_${currentMachine}`)) {
-            document.getElementById(`op_${currentMachine}`).value = machMatch[2].trim();
-          }
+          const candidate = machMatch[1].toUpperCase();
+          currentMachine = MACHINES.includes(candidate) ? candidate : null;
+          if (currentMachine) setElValue(`op_${currentMachine}`, machMatch[2].trim());
           return;
         }
 
         const lacreMatch = l.match(/(\d+)\s*BAG\s*(\d+)\s*-\s*(\d+)/i);
         if (lacreMatch && currentMachine) {
-          document.getElementById(`ini1_${currentMachine}`).value = lacreMatch[2];
-          document.getElementById(`fim1_${currentMachine}`).value = lacreMatch[3];
+          setElValue(`ini1_${currentMachine}`, lacreMatch[2]);
+          setElValue(`fim1_${currentMachine}`, lacreMatch[3]);
           return;
         }
 
-        const lacre2Match = l.match(/^(\d{8,})\s*-\s*(\d{8,})/);
+        const lacre2Match = l.match(/^(\d{6,})\s*-\s*(\d{6,})/);
         if (lacre2Match && currentMachine) {
-          document.getElementById(`ini2_${currentMachine}`).value = lacre2Match[1];
-          document.getElementById(`fim2_${currentMachine}`).value = lacre2Match[2];
-          const rRow = document.getElementById(`rolo2_row_${currentMachine}`);
-          if (rRow) rRow.style.display = 'table-row';
+          setElValue(`ini2_${currentMachine}`, lacre2Match[1]);
+          setElValue(`fim2_${currentMachine}`, lacre2Match[2]);
+          setRolo2Visible(currentMachine, true);
           return;
         }
 
         if (currentMachine) {
           const aeroM = l.match(/(\d+)\s*AEROBAG/i);
-          if (aeroM) document.getElementById(`p_aero_${currentMachine}`).value = aeroM[1];
+          if (aeroM) setElValue(`p_aero_${currentMachine}`, aeroM[1]);
 
           const lataoM = l.match(/(\d+)\s*(LATAO|TSA CHAVE)/i);
-          if (lataoM) document.getElementById(`p_latao_${currentMachine}`).value = lataoM[1];
+          if (lataoM) setElValue(`p_latao_${currentMachine}`, lataoM[1]);
 
           const segM = l.match(/(\d+)\s*SEGREDO/i);
-          if (segM) document.getElementById(`p_segredo_${currentMachine}`).value = segM[1];
+          if (segM) setElValue(`p_segredo_${currentMachine}`, segM[1]);
 
           const tsaM = l.match(/(\d+)\s*TSA(?!\s*CHAVE)/i);
-          if (tsaM) document.getElementById(`p_tsa_${currentMachine}`).value = tsaM[1];
+          if (tsaM) setElValue(`p_tsa_${currentMachine}`, tsaM[1]);
 
           const tagLocM = l.match(/(\d+)\s*TAG\s*LOCALIZA/i);
-          if (tagLocM) document.getElementById(`p_tagloc_${currentMachine}`).value = tagLocM[1];
+          if (tagLocM) setElValue(`p_tagloc_${currentMachine}`, tagLocM[1]);
 
           const tagM = l.match(/(\d+)\s*TAG(?!\s*LOCALIZA)/i);
-          if (tagM) document.getElementById(`p_tag_${currentMachine}`).value = tagM[1];
+          if (tagM) setElValue(`p_tag_${currentMachine}`, tagM[1]);
 
           const adaptM = l.match(/(\d+)\s*ADAPT/i);
-          if (adaptM) document.getElementById(`p_adapt_${currentMachine}`).value = adaptM[1];
+          if (adaptM) setElValue(`p_adapt_${currentMachine}`, adaptM[1]);
 
           const zipM = l.match(/(\d+)\s*ZIP/i);
-          if (zipM) document.getElementById(`p_ziplock_${currentMachine}`).value = zipM[1];
+          if (zipM) setElValue(`p_ziplock_${currentMachine}`, zipM[1]);
         }
 
         const priceMatch = l.match(/BAG\s*R\$\s*([\d,\.]+)\s*-\s*(\d+)/i);
         if (priceMatch) {
-          const pVal = parseInt(priceMatch[1].replace(',00', '').replace('.', ''));
-          const qty = parseInt(priceMatch[2]);
+          const pVal = parseInt(priceMatch[1].replace(',00', '').replace('.', ''), 10);
           const found = PRICES.find(p => p.price === pVal);
-          if (found) {
-            document.getElementById(`pr_${found.key}`).value = qty;
-          }
+          if (found) setElValue(`pr_${found.key}`, priceMatch[2]);
           return;
         }
 
         const cortMatch = l.match(/CORTESIA\s*-\s*(\d+)/i);
         if (cortMatch) {
-          document.getElementById('pr_cort').value = cortMatch[1];
-          return;
+          setElValue('pr_cort', cortMatch[1]);
         }
       });
 
       recalc();
       closeImportModal();
-      showToast('✅ Dados importados!');
+      showToast('✅ Dados importados com sucesso!');
     }
 
     function limparTurnoSilencioso() {
+      inheritedFlags = {};
       MACHINES.forEach(m => {
-        ['op', 'ini1', 'fim1', 'ini2', 'fim2'].forEach(f => {
-          const el = document.getElementById(`${f}_${m}`);
-          if (el) el.value = '';
-        });
-        PROD_KEYS.forEach(k => {
-          const el = document.getElementById(`p_${k}_${m}`);
-          if (el) el.value = '';
-        });
+        ['op', 'ini1', 'fim1', 'ini2', 'fim2'].forEach(f => setElValue(`${f}_${m}`, ''));
+        PROD_KEYS.forEach(k => setElValue(`p_${k}_${m}`, ''));
+        setRolo2Visible(m, false);
       });
-      PRICES.forEach(p => {
-        document.getElementById(`pr_${p.key}`).value = '';
-      });
-      document.getElementById('inputDinheiro').value = '';
+      PRICES.forEach(p => setElValue(`pr_${p.key}`, ''));
+      setElValue('inputDinheiro', '');
     }
 
     function limparTurno() {
-      if (confirm(`Limpar todos os campos do TURNO ${currentShift}?`)) {
+      if (confirm(`Limpar todos os campos do TURNO ${currentShift} (${currentDate})?`)) {
         limparTurnoSilencioso();
         recalc();
-        showToast('Turno limpo.');
+        showToast(`Turno ${currentShift} limpo.`);
       }
     }
 
-    function exportarExcel() {
-      const wb = XLSX.utils.book_new();
-      const rawDate = document.getElementById('dateInput').value;
-
+    function buildShiftSheetRows(shiftName, stats) {
       const rows = [
-        ['FECHAMENTO DE CAIXA PROTECBAG GRU - TURNO ' + currentShift],
-        ['Data:', rawDate],
+        [`FECHAMENTO DE CAIXA PROTECBAG GRU - TURNO ${shiftName}`],
+        ['Data:', currentDate],
         [],
-        ['MÁQUINA', 'OPERADOR', 'INICIAL', 'FINAL', 'BAGS', 'AEROBAG', 'TSA CHAVE (80)', 'SEGREDO (90)', 'TSA (110)', 'TAG MALA (65)', 'TAG LOC (60)', 'ADAPT (85)', 'ZIPLOCK (10)']
+        ['MÁQUINA', 'OPERADOR', 'INICIAL 1', 'FINAL 1', 'INICIAL 2', 'FINAL 2', 'BAGS', 'AEROBAG', 'TSA CHAVE (80)', 'SEGREDO (90)', 'TSA (110)', 'TAG MALA (65)', 'TAG LOC (60)', 'ADAPT (85)', 'ZIPLOCK (10)']
       ];
 
-      MACHINES.forEach(m => {
-        const op = document.getElementById(`op_${m}`)?.value || '';
-        const ini1 = document.getElementById(`ini1_${m}`)?.value || '';
-        const fim1 = document.getElementById(`fim1_${m}`)?.value || '';
-        const b = document.getElementById(`bags_${m}`)?.innerText || '';
-        const getP = id => document.getElementById(`p_${id}_${m}`)?.value || '';
-
-        if (b > 0 || op) {
-          rows.push([m, op, ini1, fim1, b, getP('aero'), getP('latao'), getP('segredo'), getP('tsa'), getP('tag'), getP('tagloc'), getP('adapt'), getP('ziplock')]);
-        }
+      stats.activeMachines.forEach(am => {
+        rows.push([
+          am.m, am.op, am.ini1 || '', am.fim1 || '', am.ini2 || '', am.fim2 || '', am.bTot,
+          am.prods.aero || '', am.prods.latao || '', am.prods.segredo || '', am.prods.tsa || '',
+          am.prods.tag || '', am.prods.tagloc || '', am.prods.adapt || '', am.prods.ziplock || ''
+        ]);
       });
 
       rows.push([]);
-      rows.push(['BAGS VENDIDAS POR VALOR']);
+      rows.push(['BAGS VENDIDAS POR VALOR', 'QTD', 'PREÇO UNIT.', 'SUBTOTAL']);
       PRICES.forEach(p => {
-        const q = evalSum(document.getElementById(`pr_${p.key}`)?.value);
-        rows.push([p.label, q, p.price, q * p.price]);
+        const q = stats.priceTotals[p.key] || 0;
+        rows.push([p.excelLabel, q, p.price, q * p.price]);
       });
 
       rows.push([]);
-      rows.push(['TOTAIS FINAIS']);
-      rows.push(['TOTAL MALAS (BAGS):', document.getElementById('cardServicosValor').innerText]);
-      rows.push(['TOTAL PRODUTOS:', document.getElementById('cardProdutosValor').innerText]);
-      rows.push(['TOTAL GERAL FATURADO:', document.getElementById('cardTotalGeral').innerText]);
-      rows.push(['DINHEIRO GAVETA:', document.getElementById('cardDinheiro').innerText]);
-      rows.push(['CARTÃO / PIX:', document.getElementById('labelCartaoCalculado').innerText]);
+      rows.push(['TOTAIS DO TURNO ' + shiftName]);
+      rows.push(['TOTAL MALAS (BAGS):', stats.totalServicosValor]);
+      rows.push(['TOTAL PRODUTOS:', stats.totalProdutosValor]);
+      rows.push(['TOTAL GERAL FATURADO:', stats.totalGeral]);
+      rows.push(['DINHEIRO GAVETA:', stats.dinheiro]);
+      rows.push(['CARTÃO / PIX:', stats.cartao]);
+      return rows;
+    }
 
-      const ws = XLSX.utils.aoa_to_sheet(rows);
-      XLSX.utils.book_append_sheet(wb, ws, 'TURNO_' + currentShift);
+    function exportarExcel() {
+      if (typeof XLSX === 'undefined') {
+        showToast('Biblioteca Excel indisponível (verifique a internet).', 'err');
+        return;
+      }
 
-      const consolidateDay = currentShift === 'C' && document.getElementById('chkConsolidateDay')?.checked;
+      const wb = XLSX.utils.book_new();
+      const dayShifts = getDayShifts(currentDate);
+      const consolidateDay = currentShift === 'C' && Boolean(document.getElementById('chkConsolidateDay')?.checked);
+
       if (consolidateDay) {
-        const sA = computeShiftStats(appData.shifts['A']);
-        const sB = computeShiftStats(appData.shifts['B']);
-        const sC = computeShiftStats(appData.shifts['C']);
+        const sA = computeShiftStats(dayShifts.A);
+        const sB = computeShiftStats(dayShifts.B);
+        const sC = computeShiftStats(dayShifts.C);
         const dayServ = sA.totalServicosValor + sB.totalServicosValor + sC.totalServicosValor;
         const dayProd = sA.totalProdutosValor + sB.totalProdutosValor + sC.totalProdutosValor;
         const dayTot = dayServ + dayProd;
@@ -1176,7 +1598,7 @@
 
         const dayRows = [
           ['FECHAMENTO DO DIA INTEIRO (A + B + C) - PROTECBAG GRU'],
-          ['Data:', rawDate],
+          ['Data:', currentDate],
           [],
           ['TURNO', 'BAGS (LACRES)', 'PRODUTOS (UN)', 'SERVIÇOS (R$)', 'PRODUTOS (R$)', 'DINHEIRO (R$)', 'CARTÃO/PIX (R$)', 'TOTAL FATURADO (R$)'],
           ['Turno A', sA.totalBagsMachines, sA.totalProdutosCount, sA.totalServicosValor, sA.totalProdutosValor, sA.dinheiro, sA.cartao, sA.totalGeral],
@@ -1189,13 +1611,17 @@
         ];
         PRICES.forEach(p => {
           const q = (sA.priceTotals[p.key] || 0) + (sB.priceTotals[p.key] || 0) + (sC.priceTotals[p.key] || 0);
-          dayRows.push([p.label, q, p.price, q * p.price]);
+          dayRows.push([p.excelLabel, q, p.price, q * p.price]);
         });
-        const wsDay = XLSX.utils.aoa_to_sheet(dayRows);
-        XLSX.utils.book_append_sheet(wb, wsDay, 'DIA_INTEIRO_ABC');
-        XLSX.writeFile(wb, `FECHAMENTO_PROTECBAG_DIA_INTEIRO_${rawDate}.xlsx`);
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(dayRows), 'DIA_INTEIRO_ABC');
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(buildShiftSheetRows('A', sA)), 'TURNO_A');
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(buildShiftSheetRows('B', sB)), 'TURNO_B');
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(buildShiftSheetRows('C', sC)), 'TURNO_C');
+        XLSX.writeFile(wb, `FECHAMENTO_PROTECBAG_DIA_INTEIRO_${currentDate}.xlsx`);
       } else {
-        XLSX.writeFile(wb, `FECHAMENTO_PROTECBAG_TURNO_${currentShift}_${rawDate}.xlsx`);
+        const curStats = computeShiftStats(dayShifts[currentShift]);
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(buildShiftSheetRows(currentShift, curStats)), 'TURNO_' + currentShift);
+        XLSX.writeFile(wb, `FECHAMENTO_PROTECBAG_TURNO_${currentShift}_${currentDate}.xlsx`);
       }
       showToast('📊 Excel baixado com sucesso!');
     }
