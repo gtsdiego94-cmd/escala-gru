@@ -59,7 +59,7 @@
       <button id="tab-btn-novembro" onclick="switchTab('novembro')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer bg-blue-600 text-white shadow-sm">
         <span>Escala</span>
       </button>
-      <button id="tab-btn-vendas" onclick="switchTab('novembro')" class="hidden px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer text-[#94a3b8] hover:text-white hover:bg-[#1e2530]" title="Desativado" disabled>
+      <button id="tab-btn-vendas" onclick="switchTab('vendas')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer text-[#94a3b8] hover:text-white hover:bg-[#1e2530]" title="Vendas, Metas & Ranking">
         <span>Vendas</span>
       </button>
     </div>
@@ -2158,13 +2158,19 @@
   }
 
   function switchTab(tab) {
-    // Aba Vendas desativada: mantém sempre a aba Escala ativa
-    const cNov = document.getElementById('tab-content-novembro');
-    const cVen = document.getElementById('tab-content-vendas');
-    const bNov = document.getElementById('tab-btn-novembro');
-    if (cNov) cNov.classList.remove('hidden');
-    if (cVen) cVen.classList.add('hidden');
-    if (bNov) bNov.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer bg-blue-600 text-white shadow-sm';
+    ['novembro', 'vendas'].forEach(t => {
+      const c = document.getElementById(`tab-content-${t}`);
+      const b = document.getElementById(`tab-btn-${t}`);
+      if (c) c.classList.add('hidden');
+      if (b) b.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer text-[#94a3b8] hover:text-white hover:bg-[#1e2530]';
+    });
+    const ac = document.getElementById(`tab-content-${tab}`);
+    const ab = document.getElementById(`tab-btn-${tab}`);
+    if (ac) ac.classList.remove('hidden');
+    if (ab) ab.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer bg-blue-600 text-white shadow-sm';
+    if (tab === 'vendas' && typeof renderDashboardVendas === 'function') {
+      renderDashboardVendas();
+    }
   }
 
   // Inicialização padrão: abre automaticamente no mês e dia do dispositivo
