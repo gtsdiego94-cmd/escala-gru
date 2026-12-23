@@ -23,9 +23,9 @@ RESUMO_PATH = os.path.join(REPO_DIR, "resumo_whatsapp.txt")
 RESUMO_DIRETORIA_PATH = os.path.join(REPO_DIR, "resumo_diretoria.txt")
 HISTORICO_PATH = os.path.join(REPO_DIR, "historico_vendas.json")
 
-META_BRONZE = 1500000.0
-META_PRATA  = 1600000.0
-META_OURO   = 1650000.0
+META_BRONZE = 2000000.0
+META_PRATA  = 2100000.0
+META_OURO   = 2150000.0
 
 def inferir_turno(nome, turno_id, turno_num):
     tid = str(turno_id).strip() if pd.notna(turno_id) else ""
@@ -393,7 +393,7 @@ def processar_relatorio():
         status_proj = "🥉 Dentro da Meta Bronze (Base)."
     else:
         gap = META_BRONZE - projecao_mes
-        status_proj = f"Mantendo o ritmo atual, o fechamento ficará abaixo da Meta Bronze (R$ 1,5M) por {fmt_brl(gap)}."
+        status_proj = f"Mantendo o ritmo atual, o fechamento ficará abaixo da Meta Bronze (R$ 2,0M) por {fmt_brl(gap)}."
 
     def fmt_num(n):
         return f"{n:,}".replace(",", ".")

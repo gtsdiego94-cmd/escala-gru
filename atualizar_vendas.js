@@ -6,9 +6,9 @@ const XLSX = require('xlsx');
 const REPO_DIR = 'C:\\Users\\User\\Desktop\\escala-gru';
 const DIRS_TO_LOOK = ['C:\\Relatorios', 'C:\\Export', REPO_DIR];
 
-const META_BRONZE = 1500000;
-const META_PRATA  = 1600000;
-const META_OURO   = 1650000;
+const META_BRONZE = 2000000;
+const META_PRATA  = 2100000;
+const META_OURO   = 2150000;
 
 // Mapeamento de Turno ID do OneBoss para Turno A, B, D
 function inferirTurno(nome, turnoIdStr, turnoNumStr) {

@@ -2317,7 +2317,7 @@
       <!-- BARRA DE PROGRESSO MULTI-META -->
       <div class="space-y-2 pt-1">
         <div class="flex justify-between text-xs font-semibold">
-          <span class="text-zinc-400">Progresso Geral (Rumo ao Ouro R$ 1,65M)</span>
+          <span class="text-zinc-400">Progresso Geral (Rumo ao Ouro R$ 2,15M)</span>
           <span class="text-amber-400 font-bold" id="labelPctGeralOuro">0%</span>
         </div>
         <div class="w-full bg-[#27272a]/60 rounded-full h-4 overflow-hidden flex relative">
@@ -2332,12 +2332,12 @@
         <div class="p-4 rounded-xl bg-orange-950/20 border border-orange-700/40 relative overflow-hidden">
           <div class="flex justify-between items-center font-bold text-amber-500">
             <span class="flex items-center gap-1.5 text-sm">🥉 1ª Meta (Bronze)</span>
-            <span class="text-sm">R$ 1.500.000,00</span>
+            <span class="text-sm">R$ 2.000.000,00</span>
           </div>
           <div class="mt-3 space-y-1.5 text-xs">
             <div class="flex justify-between text-[#a1a1aa]">
               <span>Falta p/ Meta:</span>
-              <span class="font-bold text-white" id="faltaBronze">R$ 1.500.000,00</span>
+              <span class="font-bold text-white" id="faltaBronze">R$ 2.000.000,00</span>
             </div>
             <div class="flex justify-between text-[#a1a1aa]">
               <span>Média Diária Necessária:</span>
@@ -2354,12 +2354,12 @@
         <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-600/40 relative overflow-hidden">
           <div class="flex justify-between items-center font-bold text-slate-300">
             <span class="flex items-center gap-1.5 text-sm">🥈 2ª Meta (Prata)</span>
-            <span class="text-sm">R$ 1.600.000,00</span>
+            <span class="text-sm">R$ 2.100.000,00</span>
           </div>
           <div class="mt-3 space-y-1.5 text-xs">
             <div class="flex justify-between text-[#a1a1aa]">
               <span>Falta p/ Meta:</span>
-              <span class="font-bold text-white" id="faltaPrata">R$ 1.600.000,00</span>
+              <span class="font-bold text-white" id="faltaPrata">R$ 2.100.000,00</span>
             </div>
             <div class="flex justify-between text-[#a1a1aa]">
               <span>Média Diária Necessária:</span>
@@ -2376,12 +2376,12 @@
         <div class="p-4 rounded-xl bg-yellow-950/20 border border-yellow-600/40 relative overflow-hidden">
           <div class="flex justify-between items-center font-bold text-yellow-400">
             <span class="flex items-center gap-1.5 text-sm">🥇 3ª Meta (Ouro)</span>
-            <span class="text-sm">R$ 1.650.000,00</span>
+            <span class="text-sm">R$ 2.150.000,00</span>
           </div>
           <div class="mt-3 space-y-1.5 text-xs">
             <div class="flex justify-between text-[#a1a1aa]">
               <span>Falta p/ Meta:</span>
-              <span class="font-bold text-white" id="faltaOuro">R$ 1.650.000,00</span>
+              <span class="font-bold text-white" id="faltaOuro">R$ 2.150.000,00</span>
             </div>
             <div class="flex justify-between text-[#a1a1aa]">
               <span>Média Diária Necessária:</span>
@@ -4415,9 +4415,9 @@
   }
 }; // __END_FATURAMENTO_T1__
 
-    const META_BRONZE = 1500000;
-    const META_PRATA  = 1600000;
-    const META_OURO   = 1650000;
+    const META_BRONZE = 2000000;
+    const META_PRATA  = 2100000;
+    const META_OURO   = 2150000;
 
     function fmtBRL(val) {
       return 'R$ ' + (val || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -5060,7 +5060,7 @@
       else if (projecao >= META_BRONZE) statusProj = '🥉 Mantendo o ritmo, atingirá a Meta Bronze (Base).';
       else {
         const gap = META_BRONZE - projecao;
-        statusProj = `Mantendo o ritmo atual, o fechamento ficará abaixo da Meta Bronze (R$ 1,5M) por ${fmtBRL(gap)}.`;
+        statusProj = `Mantendo o ritmo atual, o fechamento ficará abaixo da Meta Bronze (R$ 2,0M) por ${fmtBRL(gap)}.`;
       }
 
       let msg = `Resumo de Desempenho Parcial (${diasOp} Dias de Operação)\n\n`;

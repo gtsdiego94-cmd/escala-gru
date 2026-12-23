@@ -100,7 +100,7 @@ def gerar_card_imagem(dados, caminho_saida):
     metas = [
         {
             'nome': '🥉 1ª META (BRONZE) - META BASE',
-            'meta': 'R$ 1.500.000,00',
+            'meta': 'R$ 2.000.000,00',
             'falta': f"Falta: {dados['falta_bronze']}",
             'ritmo': f"Necessário: {dados['media_nec_bronze']}/dia",
             'pct': dados['pct_bronze'],
@@ -110,7 +110,7 @@ def gerar_card_imagem(dados, caminho_saida):
         },
         {
             'nome': '🥈 2ª META (PRATA) - INTERMEDIÁRIA',
-            'meta': 'R$ 1.600.000,00',
+            'meta': 'R$ 2.100.000,00',
             'falta': f"Falta: {dados['falta_prata']}",
             'ritmo': f"Necessário: {dados['media_nec_prata']}/dia",
             'pct': dados['pct_prata'],
@@ -120,7 +120,7 @@ def gerar_card_imagem(dados, caminho_saida):
         },
         {
             'nome': '🥇 3ª META (OURO) - MÁXIMA',
-            'meta': 'R$ 1.650.000,00',
+            'meta': 'R$ 2.150.000,00',
             'falta': f"Falta: {dados['falta_ouro']}",
             'ritmo': f"Necessário: {dados['media_nec_ouro']}/dia",
             'pct': dados['pct_ouro'],
