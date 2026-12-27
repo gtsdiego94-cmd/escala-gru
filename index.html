@@ -59,6 +59,9 @@
       <button id="tab-btn-novembro" onclick="switchTab('novembro')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer bg-blue-600 text-white shadow-sm">
         <span>Escala</span>
       </button>
+      <button id="tab-btn-meninas" onclick="switchTab('meninas')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer text-[#94a3b8] hover:text-white hover:bg-[#1e2530]" title="Escala das Meninas">
+        <span>Escala Meninas</span>
+      </button>
       <button id="tab-btn-vendas" onclick="switchTab('vendas')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer text-[#94a3b8] hover:text-white hover:bg-[#1e2530]" title="Vendas, Metas & Ranking">
         <span>Vendas</span>
       </button>
@@ -219,6 +222,74 @@
     {nome:"VICTOR COSTA              ", dias:["1","1","F","F","1","1","1","1","1","F","1","1","1","1","F","1","1","1","F","F","1","1","F","1","1","1","1","1","F","1","1"]},
   ];
 
+  // Janeiro 2027: dia 1 = Sexta-feira (4=Sex). Total: 31 dias.
+  const TURNO_A_JAN = [
+    {nome:"LUCAS TRINDADE",           dias:["F","F","1","F","F","1","1","1","1","1","F","F","1","1","1","1","F","1","F","1","1","1","1","1","F","F","1","1","1","1","1"]},
+    {nome:"MATHEUS SENHORINHO",       dias:["F","1","1","1","1","F","F","1","1","1","1","1","F","F","1","1","F","1","1","F","1","1","1","1","F","1","F","1","1","1","1"]},
+    {nome:"WILSON RAMOS",             dias:["1","F","F","1","1","1","1","F","1","1","F","1","1","1","F","1","1","F","1","1","1","1","F","F","1","1","1","F","1","1","1"]},
+    {nome:"RICARDO LIMA",             dias:["F","F","F","1","1","1","1","1","F","1","1","F","1","1","1","F","1","1","1","1","1","F","F","F","1","1","1","1","F","1","1"]},
+    {nome:"DANILO PEREIRA DO SANTOS", dias:["F","1","1","F","F","1","1","1","1","F","1","1","F","1","1","F","F","1","1","1","F","1","1","1","F","1","1","1","1","F","F"]},
+    {nome:"KAUAN SANTOS",             dias:["F","F","1","1","1","F","F","1","1","F","1","1","1","F","1","1","1","1","1","F","F","1","1","1","1","F","F","1","1","1","F"]},
+    {nome:"DALTON",                   dias:["F","F","F","1","1","1","1","F","1","1","F","1","1","1","F","1","F","1","1","1","1","F","1","1","1","1","1","F","F","1","1"]},
+    {nome:"PEDRO",                    dias:["1","F","F","1","1","1","1","1","F","1","1","F","1","1","1","F","1","F","1","1","1","1","F","F","1","1","1","1","1","F","1"]},
+    {nome:"EDUARDO LIMA",             dias:["F","F","F","1","F","1","1","1","1","1","F","1","F","1","1","1","1","1","F","F","1","1","1","F","1","F","1","1","1","1","1"]},
+    {nome:"JOÃO PAULO",               dias:["1","1","F","1","1","F","1","1","1","1","1","F","1","F","1","1","1","F","1","1","F","1","1","F","1","1","F","1","1","1","1"]},
+    {nome:"KAUAN GERALDO SANTOS",     dias:["F","1","F","1","1","1","F","1","1","1","1","1","F","1","F","1","1","1","F","1","1","F","1","F","1","1","1","F","1","1","1"]},
+    {nome:"KAUE AMORIM",              dias:["F","F","F","1","1","1","1","F","1","F","1","1","1","1","1","F","1","1","1","F","1","1","F","1","1","1","1","1","F","F","F"]},
+    {nome:"RODRIGO SILVA",            dias:["F","1","1","1","F","1","1","1","F","1","1","1","1","F","F","1","F","1","1","1","F","1","1","1","F","F","1","1","1","1","1"]},
+    {nome:"VICTOR COSTA",             dias:["1","F","1","1","1","F","F","1","1","F","1","1","1","1","1","F","1","1","F","1","1","1","F","F","F","1","1","F","1","1","F"]},
+  ];
+
+  const TURNO_B_JAN = [
+    {nome:"GUILHERME",         dias:["F","1","F","F","1","1","1","1","1","1","F","1","1","1","F","1","1","F","F","1","1","1","1","F","1","F","1","1","1","1","1"]},
+    {nome:"KAIQUE MENDES",     dias:["1","F","F","1","1","F","1","1","1","1","F","1","F","1","1","1","1","F","1","F","1","1","1","F","1","1","F","1","1","1","1"]},
+    {nome:"HENRIQUE PEDRO",    dias:["F","F","F","1","1","1","F","1","1","1","1","F","1","F","1","1","1","1","F","1","F","1","1","F","1","1","1","F","1","1","1"]},
+    {nome:"MIHAEL",            dias:["F","1","1","F","1","1","1","F","1","1","1","1","F","1","F","1","F","1","1","1","1","F","1","1","F","1","1","1","F","1","1"]},
+    {nome:"ERIC BRITO",        dias:["F","1","1","F","1","1","1","1","F","1","1","1","1","F","1","F","F","1","1","1","1","1","F","1","F","1","1","1","1","F","1"]},
+    {nome:"GABRIEL GONCALVES", dias:["F","F","1","1","F","F","1","1","1","F","1","1","1","1","F","1","F","1","1","F","1","1","1","1","1","F","F","1","1","1","1"]},
+    {nome:"RONNY OLIVEIRA",    dias:["F","1","1","1","1","1","F","F","1","1","1","F","1","1","1","F","F","1","1","1","F","1","1","1","F","1","1","F","1","1","1"]},
+    {nome:"WESLEY MATHEUS",    dias:["1","F","1","F","1","1","1","1","F","F","1","1","F","1","1","1","1","F","1","1","1","F","1","1","1","F","1","1","F","1","F"]},
+    {nome:"WALKER",            dias:["F","1","1","1","F","F","1","1","1","1","F","1","1","F","1","1","F","1","1","1","1","1","F","F","1","1","1","1","1","F","F"]},
+    {nome:"RAFAEL MESSIAS",    dias:["F","1","1","1","1","1","F","F","1","F","1","1","1","1","F","1","1","1","F","F","1","1","1","1","F","1","1","F","1","1","F"]},
+    {nome:"JOSE CARLOS",       dias:["1","1","1","F","1","1","1","1","F","F","1","1","1","1","1","F","1","1","1","1","F","F","1","1","1","F","1","1","F","1","F"]},
+    {nome:"VITOR VIANA",       dias:["1","F","F","1","F","1","1","1","1","1","F","F","1","1","1","1","1","F","1","1","1","1","F","F","1","1","1","1","1","F","1"]},
+    {nome:"RAFAEL BARBOSA",    dias:["1","F","1","1","1","F","F","1","1","F","1","1","F","1","1","1","1","1","F","F","1","1","1","1","F","1","F","1","1","1","F"]},
+    {nome:"DIEGO SANTOS",      dias:["F","1","1","F","1","1","1","F","1","1","1","1","1","F","F","1","F","1","1","1","F","1","1","1","1","F","1","F","1","1","1"]},
+    {nome:"DAVI BRITO",        dias:["F","F","F","1","1","1","1","1","F","1","1","F","1","1","1","F","1","1","1","1","1","F","F","F","1","1","1","1","F","1","1"]},
+  ];
+
+  const LIDERES_JAN = [
+    {nome:"DIEGO ALMEIDA",     dias:["1","1","1","1","F","1","1","1","1","1","F","F","1","1","1","1","1","F","F","1","1","1","1","F","1","F","1","1","1","F","F"]},
+    {nome:"RAPHAEL SANTOS",    dias:["F","1","F","F","1","1","1","1","F","1","1","1","1","F","1","1","F","1","1","1","1","1","F","F","F","1","1","1","F","1","1"]},
+    {nome:"RENAN SANTANA",     dias:["1","1","F","F","1","1","F","1","1","1","1","F","1","1","1","F","F","1","1","1","F","1","1","1","F","F","1","1","1","1","1"]},
+    {nome:"LUCAS BITTENCOURT", dias:["F","F","1","1","F","1","1","F","1","F","1","1","1","1","F","1","1","F","1","1","1","F","1","1","1","F","1","1","F","1","F"]},
+    {nome:"DYLAN",             dias:["F","F","F","1","1","1","1","1","F","1","1","1","F","1","1","F","F","1","1","1","1","1","F","1","1","1","F","1","1","F","1"]},
+    {nome:"DIEGO MELO",        dias:["1","1","F","F","1","F","1","F","1","F","1","1","F","1","1","1","1","F","F","1","1","F","1","1","1","1","F","1","1","F","F"]},
+    {nome:"FABIO BARROS",      dias:["1","F","F","1","1","1","1","1","F","F","1","1","1","1","1","F","F","1","1","1","1","1","F","F","1","1","1","1","1","F","F"]},
+  ];
+
+  const TURNO_D_JAN = [
+    {nome:"WILLY ALVES",         dias:["F","1","1","F","F","1","1","1","1","F","1","F","1","1","1","1","1","F","F","1","1","1","1","1","F","F","1","1","1","1","F"]},
+    {nome:"GABRIEL DONADELLO",   dias:["F","F","1","1","1","F","F","1","1","F","1","1","F","1","1","1","1","F","1","F","1","1","1","1","F","1","F","1","1","1","F"]},
+    {nome:"ISRAEL LUCAS",        dias:["1","1","F","1","1","1","1","F","1","1","F","1","1","F","1","1","1","1","F","1","F","1","1","F","1","1","1","F","1","1","1"]},
+    {nome:"ELTON SILVA GIMENES", dias:["F","F","1","F","1","1","1","1","F","1","1","1","1","1","F","F","F","1","1","1","1","F","1","1","1","F","1","1","F","1","1"]},
+    {nome:"WELLINGTON",          dias:["1","F","1","1","F","F","1","1","1","1","F","F","1","1","1","1","F","1","1","1","1","1","F","1","1","1","F","1","1","F","1"]},
+  ];
+
+  const MENINAS_JAN_2027 = [
+    {nome:"LABELLY",   dias:["F","1","1","F","1","1","F","1","1","1","1","F","1","1","1","F","F","1","1","1","1","F","1","1","1","1","F","F","1","1","1"]},
+    {nome:"MILLENA",   dias:["F","1","1","1","1","F","1","1","1","1","F","F","1","1","1","1","F","1","1","1","1","F","1","1","1","F","F","1","1","1","1"]},
+    {nome:"EMILY",     dias:["F","1","F","F","1","1","1","1","1","F","1","1","1","F","1","1","1","1","F","1","1","1","F","F","1","1","1","1","F","1","1"]},
+    {nome:"JAQUELINE", dias:["1","F","F","1","F","1","1","1","1","1","1","1","F","1","F","1","1","F","1","1","1","1","F","F","1","1","1","1","F","1","1"]},
+  ];
+
+  const MENINAS_DEZ_2026 = [
+    {nome:"LABELLY", dias:["1","1","F","1","1","F","1","1","1","1","1","F","1","1","F","1","1","1","F","1","F","F","1","1","1","1","F","1","1","1","1"]},
+    {nome:"MILLENA", dias:["1","1","1","F","1","F","1","1","F","1","1","1","1","F","1","F","1","1","1","1","1","F","1","1","1","F","F","1","1","1","1"]},
+    {nome:"EMILY",   dias:["1","F","1","1","1","1","F","1","1","F","1","1","F","1","1","F","1","1","1","1","1","F","1","1","1","F","1","1","F","1","1"]},
+    {nome:"FABIANA", dias:["1","1","1","1","F","1","1","1","1","1","F","F","F","1","F","1","1","1","1","1","F","1","1","1","F","1","1","1","F","1","1"]},
+  ];
+
   const MESES_ESCALA = {
     '2026-11': {
       nome: 'Novembro 2026',
@@ -231,6 +302,18 @@
       dias: 31,
       offset: 1, // 1 Dez = Terça-feira
       dados: TURNO_A_DEZ
+    },
+    '2027-01': {
+      nome: 'Janeiro 2027',
+      dias: 31,
+      offset: 4, // 1 Jan 2027 = Sexta-feira
+      dados: TURNO_A_JAN,
+      turnos: {
+        A: TURNO_A_JAN,
+        B: TURNO_B_JAN,
+        D: TURNO_D_JAN,
+        L: LIDERES_JAN
+      }
     }
   };
 
@@ -278,7 +361,7 @@
 
   function getGruCat(gru, dow, isDez) {
     if (isDez === undefined) {
-      isDez = (typeof activeEscalaKey !== 'undefined' && activeEscalaKey === '2026-12');
+      isDez = (typeof activeEscalaKey !== 'undefined' && activeEscalaKey >= '2026-12');
     }
     // A partir de Dezembro: G2 passa a ser MÉDIA, G10 passa a ser FRACA, G6 e G8 são FORTES
     if (isDez) {
@@ -440,8 +523,10 @@
 
   const resNov = runMonth(TURNO_A_NOV, 30, (d) => (NOV_OFFSET + d - 1) % 7);
   const resDez = runMonth(TURNO_A_DEZ, 31, (d) => (1 + d - 1) % 7);
+  const resJan = runMonth(TURNO_A_JAN, 31, (d) => (4 + d - 1) % 7);
 
   function getActiveRes() {
+    if (activeEscalaKey === '2027-01') return resJan;
     return activeEscalaKey === '2026-12' ? resDez : resNov;
   }
   </script>
@@ -458,10 +543,13 @@
             <select id="seletorTurno" onchange="trocarTurno(this.value)" class="bg-[#141923] border border-amber-500/40 rounded-lg px-2.5 py-1 text-xs font-bold text-white focus:outline-none focus:border-amber-500 cursor-pointer">
               <option value="A" selected>Turno A • 05:00</option>
               <option value="B">Turno B • 14:00</option>
+              <option value="D" class="hidden" disabled>Turno D • 22:00</option>
+              <option value="L" class="hidden" disabled>Líderes • Plantão</option>
             </select>
             <select id="seletorMesEscala" onchange="trocarMesEscala(this.value)" class="bg-[#141923] border border-blue-500/40 rounded-lg px-2.5 py-1 text-xs font-bold text-white focus:outline-none focus:border-blue-500 cursor-pointer">
               <option value="2026-11" selected>Novembro 2026 (Oficial)</option>
               <option value="2026-12">Dezembro 2026 (Oficial - Turno A)</option>
+              <option value="2027-01">Janeiro 2027 (Oficial)</option>
             </select>
           </div>
           <p id="escalaSubtitulo" class="text-[var(--muted-foreground)] text-xs sm:text-sm mt-1">Novembro 2026 • 15 Colaboradores • Rodízio Equilibrado</p>
@@ -698,7 +786,7 @@
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
               <span>👤</span> <span>Escala Individual do Mês</span>
             </h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Selecione seu nome para ver todos os seus postos e folgas de Novembro</p>
+            <p id="colab-subtitulo" class="text-xs text-[var(--muted-foreground)]">Selecione seu nome para ver todos os seus postos e folgas</p>
           </div>
           <div class="w-full sm:w-72">
             <select id="colabSelect" onchange="renderColabDetail(this.value)" class="w-full bg-[#18181b] border border-[#27272a] rounded-xl px-3.5 py-2 text-sm font-bold text-white focus:outline-none focus:border-blue-500 cursor-pointer">
@@ -712,7 +800,7 @@
 
         <!-- GRADE DO MÊS DO COLABORADOR -->
         <div class="pt-3 border-t border-[var(--border)]">
-          <h3 class="text-sm font-semibold text-[var(--muted-foreground)] mb-3">🗓️ Calendário Completo de Novembro</h3>
+          <h3 id="colab-calendario-titulo" class="text-sm font-semibold text-[var(--muted-foreground)] mb-3">🗓️ Calendário Completo do Mês</h3>
           <div id="colab-month-grid" class="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-10 gap-2"></div>
         </div>
 
@@ -729,7 +817,7 @@
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
               <span>📊</span> <span>Tabela Geral do Mês — Todos os Colaboradores</span>
             </h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Visualize de uma só vez a alocação completa de toda a equipe para os 30 dias</p>
+            <p id="matriz-subtitulo" class="text-xs text-[var(--muted-foreground)]">Visualize de uma só vez a alocação completa de toda a equipe no mês</p>
           </div>
           <div class="flex items-center gap-2">
             <input type="text" id="matriz-search" placeholder="🔍 Filtrar por nome..." oninput="filterMatriz(this.value)" class="bg-[#18181b] border border-[#27272a] rounded-xl px-3 py-1.5 text-xs text-white placeholder-[var(--muted-foreground)] focus:outline-none focus:border-blue-500">
@@ -813,13 +901,36 @@
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  function getActiveTurnoDados() {
+    if (activeEscalaKey === '2027-01') {
+      return (activeEscalaConfig.turnos && activeEscalaConfig.turnos[activeTurno]) || TURNO_A_JAN;
+    }
+    if (activeTurno === 'B' && activeEscalaKey === '2026-11') {
+      return TURNO_B_NOV;
+    }
+    return activeEscalaConfig.dados;
+  }
+
+  function isPresencaSimplesTurno() {
+    return activeEscalaKey === '2027-01' && (activeTurno === 'B' || activeTurno === 'D' || activeTurno === 'L');
+  }
+
+  function getTurnoJanMeta(turno) {
+    if (turno === 'B') return { titulo: 'Turno B • Tarde (14:00 - 22:00)', badge: '☀️ Turno B (Tarde)', horario: '☀️ Tarde (14:00 - 22:00)', itemLabel: 'Operadores', workLabel: 'TRABALHANDO', shortWork: '1' };
+    if (turno === 'D') return { titulo: 'Turno D • Noite (22:00 - 05:00)', badge: '🌙 Turno D (Noite)', horario: '🌙 Noite (22:00 - 05:00)', itemLabel: 'Operadores', workLabel: 'TRABALHANDO', shortWork: '1' };
+    return { titulo: 'Líderes • Plantão', badge: '👑 Líderes', horario: '👔 Plantão Liderança', itemLabel: 'Líderes', workLabel: 'PLANTÃO', shortWork: '1' };
+  }
+
   function atualizarHeaderTurno() {
     const subEl = document.getElementById('escalaSubtitulo');
     const headerBadges = document.getElementById('header-badges-equidade');
     const seletorTurno = document.getElementById('seletorTurno');
-    const optTurnoB = (document.querySelector) 
-      ? document.querySelector('#seletorTurno option[value="B"]') 
-      : (seletorTurno && seletorTurno.querySelector ? seletorTurno.querySelector('option[value="B"]') : null);
+    const getOpt = (val) => (document.querySelector)
+      ? document.querySelector(`#seletorTurno option[value="${val}"]`)
+      : (seletorTurno && seletorTurno.querySelector ? seletorTurno.querySelector(`option[value="${val}"]`) : null);
+    const optTurnoB = getOpt('B');
+    const optTurnoD = getOpt('D');
+    const optTurnoL = getOpt('L');
 
     if (activeEscalaKey === '2026-12') {
       // Em Dezembro: APENAS Turno A disponível
@@ -829,6 +940,8 @@
         optTurnoB.disabled = true;
         optTurnoB.textContent = '☀️ Turno B (Indisponível em Dezembro)';
       }
+      if (optTurnoD) { optTurnoD.disabled = true; optTurnoD.classList.add('hidden'); }
+      if (optTurnoL) { optTurnoL.disabled = true; optTurnoL.classList.add('hidden'); }
       if (subEl) subEl.textContent = `${activeEscalaConfig.nome} • Turno A (Manhã) • 14 Colaboradores • Rodízio Equilibrado`;
       if (headerBadges) {
         headerBadges.innerHTML = `
@@ -844,11 +957,52 @@
       return;
     }
 
-    // Novembro: Ambos os turnos permitidos
+    if (activeEscalaKey === '2027-01') {
+      if (optTurnoB) {
+        optTurnoB.disabled = false;
+        optTurnoB.textContent = 'Turno B • 14:00';
+      }
+      if (optTurnoD) { optTurnoD.disabled = false; optTurnoD.classList.remove('hidden'); }
+      if (optTurnoL) { optTurnoL.disabled = false; optTurnoL.classList.remove('hidden'); }
+      if (seletorTurno) seletorTurno.value = activeTurno;
+
+      const dadosTurno = getActiveTurnoDados();
+      if (activeTurno === 'A') {
+        if (subEl) subEl.textContent = `${activeEscalaConfig.nome} • Turno A (Manhã) • ${dadosTurno.length} Colaboradores • Rodízio Equilibrado`;
+        if (headerBadges) {
+          headerBadges.innerHTML = `
+            <span class="badge bg-red-500/15 text-red-400 border border-red-500/25">FORTE +3 (G6/G8)</span>
+            <span class="badge bg-orange-500/15 text-orange-400 border border-orange-500/25">RENDIÇÃO +2 (R1/R2)</span>
+            <span class="badge bg-amber-500/15 text-amber-300 border border-amber-500/25">MÉDIA +1 (G2/G5)</span>
+            <span class="badge bg-sky-500/15 text-sky-400 border border-sky-500/25">FRACA 0 (G1/G4/G10/G13)</span>
+            <span class="badge bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">G11 APOIO</span>
+            <span class="badge bg-purple-500/15 text-purple-300 border border-purple-500/30">QUINZENA G6/G8 ATIVA</span>
+          `;
+        }
+      } else {
+        const meta = getTurnoJanMeta(activeTurno);
+        if (subEl) subEl.textContent = `${activeEscalaConfig.nome} • ${meta.titulo} • ${dadosTurno.length} ${meta.itemLabel} • Escala Oficial`;
+        if (headerBadges) {
+          headerBadges.innerHTML = `
+            <span class="badge bg-amber-500/20 text-amber-300 font-bold">${meta.badge}</span>
+            <span class="badge bg-emerald-500/20 text-emerald-400">${dadosTurno.length} ${meta.itemLabel}</span>
+            <span class="badge bg-blue-500/20 text-blue-300 font-bold">Presença & Folgas Oficiais</span>
+          `;
+        }
+      }
+      selectedColab = dadosTurno[0].nome;
+      return;
+    }
+
+    // Novembro: Turno A e Turno B (Modo Teste)
+    if (activeTurno !== 'A' && activeTurno !== 'B') activeTurno = 'A';
+    if (seletorTurno) seletorTurno.value = activeTurno;
     if (optTurnoB) {
       optTurnoB.disabled = false;
       optTurnoB.textContent = '☀️ Turno B (Tarde)';
     }
+    if (optTurnoD) { optTurnoD.disabled = true; optTurnoD.classList.add('hidden'); }
+    if (optTurnoL) { optTurnoL.disabled = true; optTurnoL.classList.add('hidden'); }
 
     if (activeTurno === 'B') {
       if (subEl) subEl.textContent = `${activeEscalaConfig.nome} • Turno B (Tarde) • 12 Colaboradores • 🧪 Modo Teste de Máquinas`;
@@ -876,14 +1030,18 @@
   }
 
   function trocarTurno(turno) {
-    if (activeEscalaKey === '2026-12' && turno === 'B') {
+    if (activeEscalaKey === '2026-12' && turno !== 'A') {
       alert('Para Dezembro de 2026, apenas a escala do Turno A está disponível.');
       const seletorTurno = document.getElementById('seletorTurno');
       if (seletorTurno) seletorTurno.value = 'A';
       activeTurno = 'A';
       return;
     }
-    activeTurno = turno;
+    if (activeEscalaKey === '2026-11' && turno !== 'A' && turno !== 'B') {
+      activeTurno = 'A';
+    } else {
+      activeTurno = turno;
+    }
     atualizarHeaderTurno();
     render();
     if (currentView === 'colab') renderColabView();
@@ -902,8 +1060,8 @@
       selectedDay = 1;
     }
 
-    // Se for Dezembro, força Turno A (apenas Turno A disponível)
-    if (activeEscalaKey === '2026-12') {
+    // Se for Dezembro, força Turno A; se for Novembro e estiver em D/L, volta para Turno A
+    if (activeEscalaKey === '2026-12' || (activeEscalaKey === '2026-11' && activeTurno !== 'A' && activeTurno !== 'B')) {
       activeTurno = 'A';
     }
 
@@ -964,7 +1122,7 @@
     const totalDias = activeEscalaConfig.dias;
     if (selectedDay > totalDias) selectedDay = 1;
     const dow = getDowCurrent(selectedDay);
-    const mesNum = activeEscalaKey === '2026-12' ? '12' : '11';
+    const mesNum = activeEscalaKey.split('-')[1] || '11';
     const badgeEl = document.getElementById('dia-selecionado-badge');
     if(badgeEl) badgeEl.textContent = `${WEEKDAY_NAMES[dow].toUpperCase()} • ${String(selectedDay).padStart(2,'0')}/${mesNum}`;
 
@@ -976,6 +1134,122 @@
       } else {
         hojePill.classList.add('hidden');
       }
+    }
+
+    if (isPresencaSimplesTurno()) {
+      const dadosTurno = getActiveTurnoDados();
+      const meta = getTurnoJanMeta(activeTurno);
+      const trabalhando = dadosTurno.filter(c => c.dias[selectedDay - 1] === '1');
+      const folga = dadosTurno.filter(c => c.dias[selectedDay - 1] === 'F');
+
+      const elBanner = document.getElementById('turno-b-banner');
+      if (elBanner) {
+        elBanner.innerHTML = `
+          <div class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-3 flex items-center justify-between text-xs text-blue-200 flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-base">${activeTurno === 'L' ? '👑' : activeTurno === 'D' ? '🌙' : '☀️'}</span>
+              <span><strong>${meta.titulo}</strong> • ${dadosTurno.length} ${meta.itemLabel}</span>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">✅ Escala Oficial Janeiro 2027</span>
+              <span class="badge bg-zinc-800 text-zinc-300">Presença & Folgas</span>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('stats').innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-center card-hover">
+          <div class="text-2xl font-bold text-white">${dadosTurno.length}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Total ${meta.itemLabel}</div></div>
+        <div class="bg-[var(--card)] border border-emerald-500/30 rounded-xl p-3 text-center card-hover">
+          <div class="text-2xl font-bold text-emerald-400">${trabalhando.length}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Em Operação</div></div>
+        <div class="bg-[var(--card)] border border-purple-500/30 rounded-xl p-3 text-center card-hover">
+          <div class="text-2xl font-bold text-purple-400">${folga.length}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Folgas do Dia</div></div>
+        <div class="bg-[var(--card)] border border-amber-500/30 rounded-xl p-3 text-center card-hover col-span-2">
+          <div class="text-lg font-bold text-amber-300">${meta.horario}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Dia ${String(selectedDay).padStart(2,'0')}/${mesNum} • ${WEEKDAY_NAMES[dow]}</div></div>`;
+
+      const elPostosA = document.getElementById('container-postos-a');
+      const elEscalaReal = document.getElementById('container-escala-real');
+      const elTurnoB = document.getElementById('container-turno-b');
+      const elEquidade = document.getElementById('container-equidade');
+      const btnFatT1 = document.getElementById('btn-puxar-faturamento-t1');
+      const resFatT1 = document.getElementById('faturamento-t1-resumo');
+      if (elPostosA) elPostosA.classList.add('hidden');
+      if (elEscalaReal) elEscalaReal.classList.add('hidden');
+      if (elTurnoB) elTurnoB.classList.remove('hidden');
+      if (elEquidade) elEquidade.classList.add('hidden');
+      if (btnFatT1) btnFatT1.classList.add('hidden');
+      if (resFatT1) resFatT1.classList.add('hidden');
+
+      const totalTrabEl = document.getElementById('turno-b-total-trab');
+      if (totalTrabEl) totalTrabEl.textContent = `${trabalhando.length} ${meta.itemLabel}`;
+
+      const elTrab = document.getElementById('turno-b-trabalhando');
+      if (elTrab) {
+        elTrab.innerHTML = trabalhando.length ? trabalhando.map(p => `
+          <div class="gru-row bg-[#18181b] border border-[var(--border)] flex items-center justify-between p-2.5 rounded-lg">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 min-w-[2.5rem] justify-center text-center font-mono text-xs font-bold">
+                1
+              </span>
+              <span class="font-semibold text-white text-xs sm:text-sm truncate">${p.nome}</span>
+            </div>
+            <span class="badge bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">
+              ${meta.workLabel}
+            </span>
+          </div>
+        `).join('') : '<p class="text-xs text-zinc-500 italic p-2">Ninguém escalado hoje</p>';
+      }
+
+      const totalFolgaEl = document.getElementById('turno-b-total-folga');
+      if (totalFolgaEl) totalFolgaEl.textContent = `${folga.length} Folgas`;
+
+      const elFolga = document.getElementById('turno-b-folga');
+      if (elFolga) {
+        elFolga.innerHTML = folga.length ? folga.map(p => `
+          <div class="gru-row bg-zinc-900/60 border border-zinc-800 flex items-center justify-between p-2 rounded-lg">
+            <div class="flex items-center gap-2">
+              <span class="badge bg-zinc-800 text-zinc-500 font-mono text-xs px-2">F</span>
+              <span class="font-medium text-zinc-400 text-xs sm:text-sm">${p.nome}</span>
+            </div>
+            <span class="badge bg-zinc-800 text-zinc-400 text-[10px]">FOLGA</span>
+          </div>
+        `).join('') : '<p class="text-xs text-zinc-500 italic p-2">Nenhuma folga programada hoje</p>';
+      }
+
+      const elLidLista = document.getElementById('turno-b-lideranca-lista');
+      const elLidCard = document.getElementById('turno-b-lideranca-card');
+      if (elLidLista && elLidCard) {
+        elLidCard.classList.remove('hidden');
+        elLidLista.innerHTML = LIDERES_JAN.map(l => {
+          const isFolga = l.dias[selectedDay - 1] === 'F';
+          return `
+            <div class="flex items-center justify-between p-1.5 rounded bg-zinc-900/70 border border-zinc-800">
+              <span class="font-semibold ${isFolga ? 'text-zinc-500' : 'text-zinc-200'}">${l.nome}</span>
+              <span class="badge ${isFolga ? 'bg-zinc-800 text-zinc-500' : 'bg-emerald-500/20 text-emerald-400'} text-[10px]">
+                ${isFolga ? 'FOLGA' : 'PLANTÃO'}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const statusTopoEl = document.getElementById('status-operacional-topo');
+      if (statusTopoEl) {
+        statusTopoEl.innerHTML = `<span class="badge bg-blue-500/15 text-blue-300 border border-blue-500/30 font-mono-code">● ${meta.badge} • ${trabalhando.length}/${dadosTurno.length} ATIVOS</span>`;
+      }
+
+      const f = FRASES[(selectedDay - 1) % FRASES.length];
+      if (f) {
+        document.getElementById('frase-texto').textContent = '\u201c' + f.frase + '\u201d';
+        document.getElementById('frase-autor').textContent = '— ' + f.autor;
+        document.getElementById('frase-fonte').textContent  = f.fonte;
+      }
+      return;
     }
 
     if (activeTurno === 'B') {
@@ -1833,7 +2107,7 @@
   function initColabSelect() {
     const sel = document.getElementById('colabSelect');
     if(!sel) return;
-    const dados = (activeTurno === 'B') ? TURNO_B_NOV : activeEscalaConfig.dados;
+    const dados = getActiveTurnoDados();
     sel.innerHTML = dados.map(c => 
       `<option value="${c.nome}" ${c.nome === selectedColab ? 'selected' : ''}>👤 ${c.nome}</option>`
     ).join('');
@@ -1846,12 +2120,73 @@
 
   function renderColabDetail(nome) {
     selectedColab = nome;
-    const dados = (activeTurno === 'B') ? TURNO_B_NOV : activeEscalaConfig.dados;
+    const dados = getActiveTurnoDados();
     const colab = dados.find(c => c.nome === nome) || dados[0];
     if(!colab) return;
     selectedColab = colab.nome;
     const currentRes = getActiveRes();
     const totalDias = activeEscalaConfig.dias;
+
+    const colabSub = document.getElementById('colab-subtitulo');
+    if (colabSub) colabSub.textContent = `Selecione seu nome para ver todos os seus postos e folgas de ${activeEscalaConfig.nome}`;
+    const colabCalTit = document.getElementById('colab-calendario-titulo');
+    if (colabCalTit) colabCalTit.textContent = `🗓️ Calendário Completo de ${activeEscalaConfig.nome}`;
+
+    if (isPresencaSimplesTurno()) {
+      const meta = getTurnoJanMeta(activeTurno);
+      let trabCount = 0;
+      let folgaCount = 0;
+      let domTrab = 0;
+      let domFolga = 0;
+      const simpleDays = [];
+      for (let d = 1; d <= totalDias; d++) {
+        const dow = getDowCurrent(d);
+        const isWork = colab.dias[d - 1] === '1';
+        if (isWork) {
+          trabCount++;
+          if (dow === 6) domTrab++;
+          simpleDays.push({ dia: d, dow, label: activeTurno === 'L' ? '👔 Plantão' : '💼 Trabalho', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 font-bold' });
+        } else {
+          folgaCount++;
+          if (dow === 6) domFolga++;
+          simpleDays.push({ dia: d, dow, label: '😴 Folga', badgeClass: 'bg-zinc-800 text-zinc-400 border-zinc-700' });
+        }
+      }
+      document.getElementById('colab-metricas').innerHTML = `
+        <div class="bg-[#18181b] border border-[var(--border)] rounded-xl p-3 text-center">
+          <div class="text-xl sm:text-2xl font-black text-emerald-400">${trabCount}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Dias Trabalhados</div>
+        </div>
+        <div class="bg-[#18181b] border border-[var(--border)] rounded-xl p-3 text-center">
+          <div class="text-xl sm:text-2xl font-black text-purple-400">${folgaCount}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Dias de Folga</div>
+        </div>
+        <div class="bg-[#18181b] border border-orange-500/30 rounded-xl p-3 text-center">
+          <div class="text-xl sm:text-2xl font-black text-orange-400">${domTrab}T / ${domFolga}F</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Domingos</div>
+        </div>
+        <div class="bg-[#18181b] border border-blue-500/30 rounded-xl p-3 text-center">
+          <div class="text-sm font-black text-blue-300 mt-1">${meta.badge}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">${activeEscalaConfig.nome}</div>
+        </div>
+      `;
+      const gridEl = document.getElementById('colab-month-grid');
+      gridEl.innerHTML = simpleDays.map(item => {
+        const isWknd = item.dow === 5 || item.dow === 6;
+        return `
+          <div class="bg-[#18181b] border border-[var(--border)] rounded-xl p-2.5 flex flex-col justify-between gap-2 card-hover">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-black text-sm ${isWknd ? 'text-orange-400' : 'text-white'}">Dia ${item.dia}</span>
+              <span class="text-[10px] text-[var(--muted-foreground)]">${WEEKDAY_NAMES[item.dow]}</span>
+            </div>
+            <div class="badge border ${item.badgeClass} justify-center py-1 text-[11px] truncate w-full text-center">
+              ${item.label}
+            </div>
+          </div>
+        `;
+      }).join('');
+      return;
+    }
 
     let trabCount = 0;
     let folgaCount = 0;
@@ -2036,15 +2371,17 @@
     const tr = document.getElementById('matriz-thead-tr');
     if (!tr) return;
     const totalDias = activeEscalaConfig.dias;
-    const col2Label = (activeTurno === 'B') ? 'Dias' : 'Pts';
+    const matrizSub = document.getElementById('matriz-subtitulo');
+    if (matrizSub) matrizSub.textContent = `Visualize de uma só vez a alocação completa de toda a equipe para os ${totalDias} dias de ${activeEscalaConfig.nome}`;
+    const col2Label = (activeTurno === 'B' || isPresencaSimplesTurno()) ? 'Trab/Fol' : 'Pts';
     let ths = `
       <th class="p-2.5 font-bold sticky-col min-w-[170px] border-r border-[var(--border)]">Colaborador</th>
-      <th class="p-2 text-center font-bold min-w-[50px] border-r border-[var(--border)]">${col2Label}</th>
+      <th class="p-2 text-center font-bold min-w-[64px] border-r border-[var(--border)]">${col2Label}</th>
     `;
     for(let d=1; d<=totalDias; d++) {
       const dow = getDowCurrent(d);
       const isWknd = dow === 5 || dow === 6;
-      const isFotoTurnoB = (activeTurno === 'B' && d >= 7 && d <= 12);
+      const isFotoTurnoB = (activeEscalaKey === '2026-11' && activeTurno === 'B' && d >= 7 && d <= 12);
       ths += `
         <th class="p-1.5 text-center min-w-[42px] border-r border-[var(--border)]/50 ${isFotoTurnoB ? 'bg-amber-500/20 text-amber-300 font-bold border-b-2 border-amber-400' : isWknd ? 'bg-orange-500/10 text-orange-400 font-bold' : ''}" title="${isFotoTurnoB ? 'Dia ' + d + ' - Validado da Imagem de Teste' : ''}">
           <div>${d}${isFotoTurnoB ? '*' : ''}</div>
@@ -2061,6 +2398,33 @@
     if(!tbody) return;
     const totalDias = activeEscalaConfig.dias;
     const currentRes = getActiveRes();
+
+    if (isPresencaSimplesTurno()) {
+      const dadosTurno = getActiveTurnoDados();
+      tbody.innerHTML = dadosTurno.map(colab => {
+        const nome = colab.nome;
+        const trabDays = colab.dias.filter(x => x === '1').length;
+        const folgaDays = colab.dias.filter(x => x === 'F').length;
+        const cells = [];
+        for (let d = 1; d <= totalDias; d++) {
+          const isWork = colab.dias[d - 1] === '1';
+          cells.push(isWork
+            ? `<td class="p-1 text-center border-r border-[var(--border)]/30" title="${nome} - Dia ${d}: Trabalho"><span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] px-1.5 py-0.5 font-mono font-bold">1</span></td>`
+            : `<td class="p-1 text-center border-r border-[var(--border)]/30" title="${nome} - Dia ${d}: Folga"><span class="badge bg-zinc-800/80 text-zinc-500 font-normal text-[9px] px-1.5">F</span></td>`
+          );
+        }
+        return `
+          <tr class="hover:bg-[#27272a]/40 transition-colors colab-row" data-name="${nome.toLowerCase()}">
+            <td class="p-2 font-bold text-white sticky-col border-r border-[var(--border)] text-xs truncate max-w-[170px]" title="${nome}">${nome}</td>
+            <td class="p-2 text-center font-bold border-r border-[var(--border)] text-[11px] font-mono">
+              <span class="text-emerald-400">${trabDays}</span>/<span class="text-purple-400">${folgaDays}F</span>
+            </td>
+            ${cells.join('')}
+          </tr>
+        `;
+      }).join('');
+      return;
+    }
 
     if (activeTurno === 'B') {
       tbody.innerHTML = TURNO_B_POSTOS.map(colab => {
@@ -2158,7 +2522,7 @@
   }
 
   function switchTab(tab) {
-    ['novembro', 'vendas'].forEach(t => {
+    ['novembro', 'meninas', 'vendas'].forEach(t => {
       const c = document.getElementById(`tab-content-${t}`);
       const b = document.getElementById(`tab-btn-${t}`);
       if (c) c.classList.add('hidden');
@@ -2168,6 +2532,9 @@
     const ab = document.getElementById(`tab-btn-${tab}`);
     if (ac) ac.classList.remove('hidden');
     if (ab) ab.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer bg-blue-600 text-white shadow-sm';
+    if (tab === 'meninas' && typeof renderMeninas === 'function') {
+      renderMeninas();
+    }
     if (tab === 'vendas' && typeof renderDashboardVendas === 'function') {
       renderDashboardVendas();
     }
@@ -2186,6 +2553,497 @@
   </script>
 
   <script>if (typeof renderDashboardVendas === 'function') { renderDashboardVendas(); }</script>
+  </main>
+
+  <!-- ABA ESCALA DAS MENINAS -->
+  <main id="tab-content-meninas" class="space-y-4 hidden">
+    <div class="max-w-5xl mx-auto space-y-4">
+
+      <!-- HEADER ESCALA DAS MENINAS -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex items-start sm:items-center justify-between flex-wrap gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">Escala das Meninas</h1>
+              <select id="seletorMesMeninas" onchange="trocarMesMeninas(this.value)" class="bg-[#141923] border border-pink-500/40 rounded-lg px-2.5 py-1 text-xs font-bold text-white focus:outline-none focus:border-pink-500 cursor-pointer">
+                <option value="2027-01" selected>Janeiro 2027 (Oficial)</option>
+                <option value="2026-12">Dezembro 2026 (Oficial)</option>
+              </select>
+            </div>
+            <p id="meninasSubtitulo" class="text-[var(--muted-foreground)] text-xs sm:text-sm mt-1">Janeiro 2027 • 4 Colaboradoras • Domingo 2x1 • Conferência Oficial de Folgas</p>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap text-xs">
+            <span class="badge bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">1 = TRABALHA</span>
+            <span class="badge bg-purple-500/15 text-purple-300 border border-purple-500/25">F = FOLGA</span>
+            <span class="badge bg-pink-500/15 text-pink-300 border border-pink-500/25">F+F = DOBRADINHA</span>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between flex-wrap gap-3">
+          <div class="flex items-center gap-1 bg-[#141923] p-1 rounded-xl border border-[var(--border)]">
+            <button id="meninas-view-btn-dia" onclick="switchMeninasView('dia')" class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all bg-blue-600 text-white shadow-sm cursor-pointer">
+              <span>Visão Diária</span>
+            </button>
+            <button id="meninas-view-btn-colab" onclick="switchMeninasView('colab')" class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all text-[#94a3b8] hover:text-white hover:bg-[#1e2530] cursor-pointer">
+              <span>Por Colaboradora</span>
+            </button>
+            <button id="meninas-view-btn-matriz" onclick="switchMeninasView('matriz')" class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all text-[#94a3b8] hover:text-white hover:bg-[#1e2530] cursor-pointer">
+              <span>Tabela do Mês</span>
+            </button>
+          </div>
+          <div id="meninas-status-topo" class="flex items-center gap-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- 1. VISÃO DIÁRIA MENINAS -->
+      <div id="meninas-view-dia" class="space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 shadow-sm">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="mudarDiaMeninas(-1)" class="w-8 h-8 rounded-lg bg-[#141923] border border-[var(--border)] hover:border-pink-500/50 text-white font-bold flex items-center justify-center transition cursor-pointer" title="Dia anterior">‹</button>
+              <div class="px-3 py-1.5 rounded-lg bg-[#141923] border border-[var(--border)] flex items-center gap-2">
+                <span id="meninas-dia-badge" class="font-mono-code text-xs sm:text-sm font-bold text-white"></span>
+                <span id="meninas-hoje-pill" class="hidden badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px]">HOJE</span>
+              </div>
+              <button type="button" onclick="mudarDiaMeninas(1)" class="w-8 h-8 rounded-lg bg-[#141923] border border-[var(--border)] hover:border-pink-500/50 text-white font-bold flex items-center justify-center transition cursor-pointer" title="Próximo dia">›</button>
+            </div>
+            <button type="button" onclick="toggleCalendarioMeninas()" class="px-3 py-1.5 rounded-lg bg-[#141923] border border-[var(--border)] hover:border-pink-500/40 text-xs font-semibold text-[#94a3b8] hover:text-white transition cursor-pointer flex items-center gap-1.5">
+              <span>Calendário do Mês</span>
+              <span id="meninas-calendario-seta" class="font-mono-code text-[10px]">▾</span>
+            </button>
+          </div>
+          <div id="meninas-calendario-wrapper" class="hidden mt-3 pt-3 border-t border-[var(--border)]/60">
+            <div id="meninasDayGrid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-15 gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- STATS DO DIA MENINAS -->
+        <div id="meninas-stats" class="grid grid-cols-2 md:grid-cols-4 gap-2.5"></div>
+
+        <!-- TRABALHANDO x FOLGAS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-[var(--border)]/60">
+              <h2 class="font-bold text-base tracking-tight text-emerald-400 uppercase flex items-center gap-2">
+                <span>✅</span> Escaladas Hoje
+              </h2>
+              <span id="meninas-trab-badge" class="badge bg-emerald-500/20 text-emerald-300 text-xs font-bold"></span>
+            </div>
+            <div id="meninas-trab-lista" class="space-y-2"></div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-[var(--border)]/60">
+              <h2 class="font-bold text-base tracking-tight text-purple-300 uppercase flex items-center gap-2">
+                <span>😴</span> Folgas do Dia
+              </h2>
+              <span id="meninas-folga-badge" class="badge bg-purple-500/20 text-purple-300 text-xs font-bold"></span>
+            </div>
+            <div id="meninas-folga-lista" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. POR COLABORADORA MENINAS -->
+      <div id="meninas-view-colab" class="space-y-4 hidden">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                <span>👩</span> <span>Escala Individual — Meninas</span>
+              </h2>
+              <p id="meninas-colab-sub" class="text-xs text-[var(--muted-foreground)]">Conferência completa de dias trabalhados e folgas no mês</p>
+            </div>
+            <div class="w-full sm:w-64">
+              <select id="meninasColabSelect" onchange="renderMeninasColabDetail(this.value)" class="w-full bg-[#18181b] border border-[#27272a] rounded-xl px-3.5 py-2 text-sm font-bold text-white focus:outline-none focus:border-pink-500 cursor-pointer"></select>
+            </div>
+          </div>
+          <div id="meninas-colab-metricas" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2"></div>
+          <div class="pt-3 border-t border-[var(--border)]">
+            <h3 id="meninas-colab-cal-titulo" class="text-sm font-semibold text-[var(--muted-foreground)] mb-3">🗓️ Calendário Completo</h3>
+            <div id="meninas-colab-grid" class="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-10 gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. TABELA DO MÊS MENINAS -->
+      <div id="meninas-view-matriz" class="space-y-4 hidden">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                <span>📊</span> <span>Tabela Geral do Mês — Escala das Meninas</span>
+              </h2>
+              <p id="meninas-matriz-sub" class="text-xs text-[var(--muted-foreground)]">Todas as folgas e dias trabalhados conferidos com a planilha oficial</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-[var(--border)] bg-[#18181b]">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr id="meninas-matriz-thead-tr" class="bg-[#121215] text-[var(--muted-foreground)] border-b border-[var(--border)]"></tr>
+              </thead>
+              <tbody id="meninas-matriz-tbody" class="divide-y divide-[var(--border)]/40"></tbody>
+              <tfoot id="meninas-matriz-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <script>
+    const MESES_MENINAS = {
+      '2027-01': { nome: 'Janeiro 2027', dias: 31, offset: 4, dados: MENINAS_JAN_2027 },
+      '2026-12': { nome: 'Dezembro 2026', dias: 31, offset: 1, dados: MENINAS_DEZ_2026 }
+    };
+
+    let meninasMesKey = '2027-01';
+    let meninasSelectedDay = 1;
+    let meninasView = 'dia';
+    let meninasSelectedColab = MENINAS_JAN_2027[0].nome;
+
+    function getMeninasConfig() {
+      return MESES_MENINAS[meninasMesKey] || MESES_MENINAS['2027-01'];
+    }
+
+    function getMeninasDow(d) {
+      return (getMeninasConfig().offset + d - 1) % 7;
+    }
+
+    function trocarMesMeninas(chave) {
+      if (!MESES_MENINAS[chave]) return;
+      meninasMesKey = chave;
+      const cfg = getMeninasConfig();
+      const hoje = new Date();
+      const chaveHoje = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}`;
+      if (chave === chaveHoje) {
+        meninasSelectedDay = Math.min(Math.max(hoje.getDate(), 1), cfg.dias);
+      } else {
+        meninasSelectedDay = 1;
+      }
+      meninasSelectedColab = cfg.dados[0].nome;
+      renderMeninas();
+    }
+
+    function mudarDiaMeninas(delta) {
+      const cfg = getMeninasConfig();
+      meninasSelectedDay = Math.min(Math.max(meninasSelectedDay + delta, 1), cfg.dias);
+      renderMeninas();
+    }
+
+    function toggleCalendarioMeninas() {
+      const wrap = document.getElementById('meninas-calendario-wrapper');
+      const seta = document.getElementById('meninas-calendario-seta');
+      if (!wrap) return;
+      const hidden = wrap.classList.toggle('hidden');
+      if (seta) seta.textContent = hidden ? '▾' : '▴';
+    }
+
+    function switchMeninasView(view) {
+      meninasView = view;
+      ['dia', 'colab', 'matriz'].forEach(v => {
+        const el = document.getElementById(`meninas-view-${v}`);
+        const btn = document.getElementById(`meninas-view-btn-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+        if (btn) {
+          btn.className = (v === view)
+            ? 'px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all bg-blue-600 text-white shadow-sm cursor-pointer'
+            : 'px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all text-[#94a3b8] hover:text-white hover:bg-[#1e2530] cursor-pointer';
+        }
+      });
+      if (view === 'colab') renderMeninasColabView();
+      if (view === 'matriz') renderMeninasMatrizView();
+    }
+
+    function renderMeninasGrid() {
+      const grid = document.getElementById('meninasDayGrid');
+      if (!grid) return;
+      const cfg = getMeninasConfig();
+      grid.innerHTML = '';
+      for (let d = 1; d <= cfg.dias; d++) {
+        const dow = getMeninasDow(d);
+        const isWknd = dow === 5 || dow === 6;
+        const sel = d === meninasSelectedDay;
+        const btn = document.createElement('button');
+        btn.className = `rounded-xl p-2 text-center text-xs font-medium border cursor-pointer transition-all ${
+          sel ? 'bg-pink-600 text-white border-pink-500 shadow-md scale-105 z-10'
+              : isWknd ? 'bg-orange-500/10 border-orange-500/20 hover:bg-orange-500/20 text-orange-200'
+                       : 'bg-[#18181b] border-[#27272a] hover:bg-[#27272a]'}`;
+        btn.innerHTML = `<div class="font-bold text-sm sm:text-base">${d}</div><div class="text-[10px] opacity-75">${WEEKDAY_NAMES[dow]}</div>`;
+        btn.onclick = () => { meninasSelectedDay = d; renderMeninas(); };
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderMeninas() {
+      const cfg = getMeninasConfig();
+      if (meninasSelectedDay > cfg.dias) meninasSelectedDay = 1;
+      renderMeninasGrid();
+
+      const subEl = document.getElementById('meninasSubtitulo');
+      if (subEl) subEl.textContent = `${cfg.nome} • ${cfg.dados.length} Colaboradoras • Domingo 2x1 • Conferência Oficial de Folgas`;
+
+      const dow = getMeninasDow(meninasSelectedDay);
+      const mesNum = meninasMesKey.split('-')[1] || '01';
+      const badgeEl = document.getElementById('meninas-dia-badge');
+      if (badgeEl) badgeEl.textContent = `${WEEKDAY_NAMES[dow].toUpperCase()} • ${String(meninasSelectedDay).padStart(2, '0')}/${mesNum}`;
+
+      const hojePill = document.getElementById('meninas-hoje-pill');
+      if (hojePill) {
+        const hoje = new Date();
+        const chaveHoje = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}`;
+        if (meninasMesKey === chaveHoje && meninasSelectedDay === hoje.getDate()) {
+          hojePill.classList.remove('hidden');
+        } else {
+          hojePill.classList.add('hidden');
+        }
+      }
+
+      const trabalhando = cfg.dados.filter(c => c.dias[meninasSelectedDay - 1] === '1');
+      const folgando = cfg.dados.filter(c => c.dias[meninasSelectedDay - 1] === 'F');
+
+      const statusTopo = document.getElementById('meninas-status-topo');
+      if (statusTopo) {
+        statusTopo.innerHTML = `<span class="badge bg-pink-500/15 text-pink-300 border border-pink-500/30 font-mono-code">● ${trabalhando.length} ATIVAS • ${folgando.length} FOLGA(S)</span>`;
+      }
+
+      const statsEl = document.getElementById('meninas-stats');
+      if (statsEl) {
+        statsEl.innerHTML = `
+          <div class="bg-[var(--card)] border border-emerald-500/30 rounded-xl p-3 text-center card-hover">
+            <div class="text-2xl font-extrabold font-mono-code text-emerald-400">${trabalhando.length}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Trabalhando Hoje</div>
+          </div>
+          <div class="bg-[var(--card)] border border-purple-500/30 rounded-xl p-3 text-center card-hover">
+            <div class="text-2xl font-extrabold font-mono-code text-purple-400">${folgando.length}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Folgas do Dia</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-center card-hover">
+            <div class="text-2xl font-extrabold font-mono-code text-white">${cfg.dados.length}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Equipe Total</div>
+          </div>
+          <div class="bg-[var(--card)] border border-pink-500/30 rounded-xl p-3 text-center card-hover">
+            <div class="text-lg font-extrabold font-mono-code text-pink-300 mt-0.5">${WEEKDAY_NAMES[dow].toUpperCase()} • ${String(meninasSelectedDay).padStart(2, '0')}/${mesNum}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${cfg.nome}</div>
+          </div>
+        `;
+      }
+
+      const trabBadge = document.getElementById('meninas-trab-badge');
+      if (trabBadge) trabBadge.textContent = `${trabalhando.length} Escaladas`;
+      const trabLista = document.getElementById('meninas-trab-lista');
+      if (trabLista) {
+        trabLista.innerHTML = trabalhando.length ? trabalhando.map(c => {
+          const totalTrab = c.dias.filter(x => x === '1').length;
+          return `
+            <div class="gru-row bg-[#141923] border border-[#1e2530] border-l-4 border-l-emerald-500 justify-between">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="badge bg-emerald-500/20 text-emerald-300 font-mono-code text-xs">1</span>
+                <span class="font-bold text-sm text-white truncate">${c.nome}</span>
+              </div>
+              <span class="text-[11px] font-mono-code text-[var(--muted-foreground)]">${totalTrab}d mês</span>
+            </div>
+          `;
+        }).join('') : '<p class="text-xs text-zinc-500 italic p-2">Nenhuma colaboradora escalada hoje</p>';
+      }
+
+      const folgaBadge = document.getElementById('meninas-folga-badge');
+      if (folgaBadge) folgaBadge.textContent = `${folgando.length} Folgas`;
+      const folgaLista = document.getElementById('meninas-folga-lista');
+      if (folgaLista) {
+        folgaLista.innerHTML = folgando.length ? folgando.map(c => {
+          const idx = meninasSelectedDay - 1;
+          const isDobra = (idx > 0 && c.dias[idx - 1] === 'F') || (idx < cfg.dias - 1 && c.dias[idx + 1] === 'F');
+          const totalFolgas = c.dias.filter(x => x === 'F').length;
+          return `
+            <div class="gru-row bg-[#141923] border border-[#1e2530] border-l-4 border-l-purple-500 justify-between">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="badge bg-purple-500/20 text-purple-300 font-mono-code text-xs">F</span>
+                <span class="font-bold text-sm text-slate-200 truncate">${c.nome}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${isDobra ? '<span class="badge bg-pink-500/20 text-pink-300 border border-pink-500/30 text-[10px]">DOBRADINHA</span>' : ''}
+                ${dow === 6 ? '<span class="badge bg-orange-500/20 text-orange-300 text-[10px]">DOM</span>' : ''}
+                <span class="text-[11px] font-mono-code text-[var(--muted-foreground)]">${totalFolgas}F mês</span>
+              </div>
+            </div>
+          `;
+        }).join('') : '<p class="text-xs text-zinc-500 italic p-2">Todas trabalhando hoje</p>';
+      }
+
+      if (meninasView === 'colab') renderMeninasColabView();
+      if (meninasView === 'matriz') renderMeninasMatrizView();
+    }
+
+    function renderMeninasColabView() {
+      const cfg = getMeninasConfig();
+      const sel = document.getElementById('meninasColabSelect');
+      if (sel) {
+        if (!cfg.dados.some(c => c.nome === meninasSelectedColab)) {
+          meninasSelectedColab = cfg.dados[0].nome;
+        }
+        sel.innerHTML = cfg.dados.map(c =>
+          `<option value="${c.nome}" ${c.nome === meninasSelectedColab ? 'selected' : ''}>👩 ${c.nome}</option>`
+        ).join('');
+      }
+      renderMeninasColabDetail(meninasSelectedColab);
+    }
+
+    function renderMeninasColabDetail(nome) {
+      const cfg = getMeninasConfig();
+      const colab = cfg.dados.find(c => c.nome === nome) || cfg.dados[0];
+      if (!colab) return;
+      meninasSelectedColab = colab.nome;
+
+      const subEl = document.getElementById('meninas-colab-sub');
+      if (subEl) subEl.textContent = `Conferência completa de dias trabalhados e folgas em ${cfg.nome}`;
+      const calTit = document.getElementById('meninas-colab-cal-titulo');
+      if (calTit) calTit.textContent = `🗓️ Calendário Completo — ${cfg.nome}`;
+
+      let trab = 0, folgas = 0, domTrab = 0, domFolga = 0, dobradinhas = 0;
+      const cards = [];
+
+      for (let d = 1; d <= cfg.dias; d++) {
+        const dow = getMeninasDow(d);
+        const isWork = colab.dias[d - 1] === '1';
+        const isWknd = dow === 5 || dow === 6;
+        const idx = d - 1;
+        const isDobra = !isWork && ((idx > 0 && colab.dias[idx - 1] === 'F') || (idx < cfg.dias - 1 && colab.dias[idx + 1] === 'F'));
+        if (idx < cfg.dias - 1 && colab.dias[idx] === 'F' && colab.dias[idx + 1] === 'F') {
+          dobradinhas++;
+        }
+        if (isWork) {
+          trab++;
+          if (dow === 6) domTrab++;
+        } else {
+          folgas++;
+          if (dow === 6) domFolga++;
+        }
+        cards.push(`
+          <div class="bg-[#18181b] border ${!isWork && isDobra ? 'border-pink-500/40' : 'border-[var(--border)]'} rounded-xl p-2.5 flex flex-col justify-between gap-2 card-hover">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-black text-sm ${isWknd ? 'text-orange-400' : 'text-white'}">Dia ${d}</span>
+              <span class="text-[10px] text-[var(--muted-foreground)]">${WEEKDAY_NAMES[dow]}</span>
+            </div>
+            <div class="badge border ${isWork ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 font-bold' : isDobra ? 'bg-pink-500/20 text-pink-300 border-pink-500/40 font-bold' : 'bg-zinc-800 text-zinc-400 border-zinc-700'} justify-center py-1 text-[11px] truncate w-full text-center">
+              ${isWork ? '✅ Trabalho' : (isDobra ? '😴 Folga (F+F)' : '😴 Folga')}
+            </div>
+          </div>
+        `);
+      }
+
+      const metEl = document.getElementById('meninas-colab-metricas');
+      if (metEl) {
+        metEl.innerHTML = `
+          <div class="bg-[#18181b] border border-emerald-500/30 rounded-xl p-3 text-center">
+            <div class="text-xl sm:text-2xl font-black text-emerald-400">${trab}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Dias Trabalhados</div>
+          </div>
+          <div class="bg-[#18181b] border border-purple-500/30 rounded-xl p-3 text-center">
+            <div class="text-xl sm:text-2xl font-black text-purple-400">${folgas}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Dias de Folga</div>
+          </div>
+          <div class="bg-[#18181b] border border-orange-500/30 rounded-xl p-3 text-center">
+            <div class="text-xl sm:text-2xl font-black text-orange-400">${domTrab}T / ${domFolga}F</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Domingos</div>
+          </div>
+          <div class="bg-[#18181b] border border-pink-500/30 rounded-xl p-3 text-center">
+            <div class="text-xl sm:text-2xl font-black text-pink-400">${dobradinhas}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Dobradinhas (F+F)</div>
+          </div>
+        `;
+      }
+
+      const gridEl = document.getElementById('meninas-colab-grid');
+      if (gridEl) gridEl.innerHTML = cards.join('');
+    }
+
+    function renderMeninasMatrizView() {
+      const cfg = getMeninasConfig();
+      const subEl = document.getElementById('meninas-matriz-sub');
+      if (subEl) subEl.textContent = `${cfg.nome} • Todas as folgas e dias trabalhados conferidos com a planilha oficial`;
+
+      const tr = document.getElementById('meninas-matriz-thead-tr');
+      if (tr) {
+        let ths = `
+          <th class="p-2.5 font-bold sticky-col min-w-[150px] border-r border-[var(--border)]">Colaboradora</th>
+          <th class="p-2 text-center font-bold min-w-[54px] border-r border-[var(--border)]">Trab</th>
+          <th class="p-2 text-center font-bold min-w-[54px] border-r border-[var(--border)]">Folga</th>
+        `;
+        for (let d = 1; d <= cfg.dias; d++) {
+          const dow = getMeninasDow(d);
+          const isDom = dow === 6;
+          const isSab = dow === 5;
+          ths += `
+            <th class="p-1.5 text-center min-w-[40px] border-r border-[var(--border)]/50 ${isDom ? 'bg-red-500/15 text-red-300 font-bold' : isSab ? 'bg-orange-500/10 text-orange-300 font-bold' : ''}">
+              <div>${d}</div>
+              <div class="text-[9px] font-normal opacity-75">${WEEKDAY_NAMES[dow]}</div>
+            </th>
+          `;
+        }
+        tr.innerHTML = ths;
+      }
+
+      const tbody = document.getElementById('meninas-matriz-tbody');
+      if (tbody) {
+        tbody.innerHTML = cfg.dados.map(colab => {
+          const trab = colab.dias.filter(x => x === '1').length;
+          const folg = colab.dias.filter(x => x === 'F').length;
+          const cells = [];
+          for (let d = 1; d <= cfg.dias; d++) {
+            const dow = getMeninasDow(d);
+            const isWork = colab.dias[d - 1] === '1';
+            const isDom = dow === 6;
+            cells.push(isWork
+              ? `<td class="p-1 text-center border-r border-[var(--border)]/30 ${isDom ? 'bg-red-500/5' : ''}"><span class="badge bg-emerald-500/20 text-emerald-300 text-[10px] px-1.5 font-mono font-bold">1</span></td>`
+              : `<td class="p-1 text-center border-r border-[var(--border)]/30 ${isDom ? 'bg-red-500/10' : ''}"><span class="badge bg-purple-500/25 text-purple-300 text-[10px] px-1.5 font-mono font-bold">F</span></td>`
+            );
+          }
+          return `
+            <tr class="hover:bg-[#27272a]/40 transition-colors">
+              <td class="p-2 font-bold text-white sticky-col border-r border-[var(--border)] text-xs">${colab.nome}</td>
+              <td class="p-2 text-center font-bold text-emerald-400 border-r border-[var(--border)] font-mono">${trab}</td>
+              <td class="p-2 text-center font-bold text-purple-400 border-r border-[var(--border)] font-mono">${folg}</td>
+              ${cells.join('')}
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const tfoot = document.getElementById('meninas-matriz-tfoot');
+      if (tfoot) {
+        let totalTrab = 0, totalFolg = 0;
+        cfg.dados.forEach(c => {
+          totalTrab += c.dias.filter(x => x === '1').length;
+          totalFolg += c.dias.filter(x => x === 'F').length;
+        });
+        const qtaCells = [];
+        for (let d = 1; d <= cfg.dias; d++) {
+          const active = cfg.dados.filter(c => c.dias[d - 1] === '1').length;
+          qtaCells.push(`<td class="p-1.5 text-center border-r border-[var(--border)]/30 font-mono font-bold ${active <= 2 ? 'text-amber-300' : 'text-emerald-400'}">${active}</td>`);
+        }
+        tfoot.innerHTML = `
+          <tr class="bg-[#121215] border-t border-[var(--border)] text-xs">
+            <td class="p-2 font-bold text-slate-300 sticky-col border-r border-[var(--border)]">QTA. ATIVA</td>
+            <td class="p-2 text-center font-bold text-emerald-400 border-r border-[var(--border)] font-mono">${totalTrab}</td>
+            <td class="p-2 text-center font-bold text-purple-400 border-r border-[var(--border)] font-mono">${totalFolg}</td>
+            ${qtaCells.join('')}
+          </tr>
+        `;
+      }
+    }
+
+    (function initMeninas() {
+      const hoje = new Date();
+      const chaveHoje = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}`;
+      if (chaveHoje === '2027-01') {
+        meninasSelectedDay = Math.min(Math.max(hoje.getDate(), 1), 31);
+      } else {
+        meninasSelectedDay = 1;
+      }
+      renderMeninas();
+    })();
+    </script>
   </main>
 
   <!-- ABA VENDAS (Ativa & Dinâmica) -->
