@@ -1,35 +1,35 @@
 📊 *RELATÓRIO OPERACIONAL GRU - ONEBOSS*
-📅 *Data:* 27/12/2026 (8 dias de operação)
+📅 *Data:* 27/12/2026 (26 dias de operação)
 ━━━━━━━━━━━━━━━━━━━━━
 
 *🌅 TURNO A (Manhã)*
-💰 Fat: R$ 179.451,00 | 🧳 Malas: 1219
-🥇 *WILSON*: R$ 28.832,00 (162 malas)
-🥈 *RICARDO LIMA*: R$ 20.066,00 (125 malas)
-🥉 *DALTON DUARTE*: R$ 19.905,00 (107 malas)
-▫️ *DANILO PEREIRA*: R$ 17.195,00 (95 malas)
-▫️ *LUCAS TRINDADE*: R$ 16.242,00 (86 malas)
+💰 Fat: R$ 566.636,00 | 🧳 Malas: 3707
+🥇 *WILSON*: R$ 74.802,00 (439 malas)
+🥈 *DALTON DUARTE*: R$ 54.619,00 (298 malas)
+🥉 *DANILO PEREIRA*: R$ 50.503,00 (281 malas)
+▫️ *RICARDO LIMA*: R$ 48.300,00 (297 malas)
+▫️ *PEDRO HENRIQUE DA SILVA SANTOS*: R$ 44.050,00 (247 malas)
 
 *☀️ TURNO B (Tarde)*
-💰 Fat: R$ 276.145,00 | 🧳 Malas: 1748
-🥇 *JOSE MACEDO*: R$ 33.021,00 (201 malas)
-🥈 *VITOR VIANA*: R$ 30.558,00 (184 malas)
-🥉 *DIEGO PEREIRA*: R$ 27.016,00 (158 malas)
-▫️ *RAFAEL MESSIAS*: R$ 23.970,00 (128 malas)
-▫️ *GABRIEL GONCALVES*: R$ 21.544,00 (143 malas)
+💰 Fat: R$ 978.383,00 | 🧳 Malas: 6255
+🥇 *JOSE MACEDO*: R$ 86.015,00 (508 malas)
+🥈 *WALKER SANTOS*: R$ 80.356,00 (523 malas)
+🥉 *GABRIEL GONCALVES*: R$ 80.149,00 (522 malas)
+▫️ *RAFAEL MESSIAS*: R$ 78.704,00 (456 malas)
+▫️ *DIEGO PEREIRA*: R$ 77.815,00 (456 malas)
 
 *🌙 TURNO D (Madrugada)*
-💰 Fat: R$ 51.858,00 | 🧳 Malas: 301
-🥇 *GABRIEL DONADELLO*: R$ 8.788,00 (59 malas)
-🥈 *ELTON GIMENES*: R$ 7.163,00 (39 malas)
-🥉 *WELLINGTON FERREIRAD2*: R$ 5.915,00 (31 malas)
-▫️ *ISRAEL LUCASD2*: R$ 4.896,00 (25 malas)
-▫️ *ELTON GIMENESD2*: R$ 4.232,00 (25 malas)
+💰 Fat: R$ 164.597,00 | 🧳 Malas: 939
+🥇 *GABRIEL DONADELLO*: R$ 22.391,00 (138 malas)
+🥈 *ELTON GIMENES*: R$ 21.093,00 (111 malas)
+🥉 *ISRAEL LUCAS*: R$ 18.718,00 (103 malas)
+▫️ *GABRIEL DONADELLOD2*: R$ 16.653,00 (90 malas)
+▫️ *ISRAEL LUCASD2*: R$ 15.834,00 (88 malas)
 
 ━━━━━━━━━━━━━━━━━━━━━
 🎯 *TOTAL GERAL ACUMULADO*
-💵 *Faturamento Total:* R$ 507.454,00
-🧳 *Total de Malas:* 3268
-💳 *Lançamentos:* 3588
+💵 *Faturamento Total:* R$ 1.709.616,00
+🧳 *Total de Malas:* 10901
+💳 *Lançamentos:* 11855
 
 🚀 *Equipe Protecbag GRU*
