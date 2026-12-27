@@ -394,8 +394,9 @@
     return Math.abs(h);
   }
 
-  function runMonth(turnoData,totalDias,getDow){
+  function runMonth(turnoData,totalDias,getDow,options={}){
     const isDez = (totalDias === 31);
+    const priorizarBase4 = Boolean(options && options.priorizarBase4);
     const score={};
     turnoData.forEach(e=>score[e.nome]=0);
     const allDays=[];
@@ -472,9 +473,11 @@
           return ((nameHash(a) + day * 7) % 23) - ((nameHash(b) + day * 7) % 23);
         });
 
-        // 3. Ordem dos postos em Dezembro:
-        // R1 (+2), R2 (+2), G02 (+1 Média), G05 (+1 Média), G01 (0 Fraca), G04 (0 Fraca), G10 (0 Fraca), G13 (0 Fraca), G11 (0 Apoio)
-        const postosRestantesDez = ["R1", "R2", "GRU-02", "GRU-05", "GRU-01", "GRU-04", "GRU-10", "GRU-13", "GRU-11"];
+        // 3. Ordem dos postos restantes:
+        // Em Janeiro 2027 (priorizarBase4): garante G05 e G02 antes de R1 e R2 para manter 4 máquinas abertas (6, 8, 5, 2) mesmo com efetivo reduzido
+        const postosRestantesDez = priorizarBase4
+          ? ["GRU-05", "GRU-02", "R1", "R2", "GRU-01", "GRU-04", "GRU-10", "GRU-13", "GRU-11"]
+          : ["R1", "R2", "GRU-02", "GRU-05", "GRU-01", "GRU-04", "GRU-10", "GRU-13", "GRU-11"];
 
         remaining.forEach((personName, idx) => {
           if (idx < postosRestantesDez.length) {
@@ -523,7 +526,7 @@
 
   const resNov = runMonth(TURNO_A_NOV, 30, (d) => (NOV_OFFSET + d - 1) % 7);
   const resDez = runMonth(TURNO_A_DEZ, 31, (d) => (1 + d - 1) % 7);
-  const resJan = runMonth(TURNO_A_JAN, 31, (d) => (4 + d - 1) % 7);
+  const resJan = runMonth(TURNO_A_JAN, 31, (d) => (4 + d - 1) % 7, { priorizarBase4: true });
 
   function getActiveRes() {
     if (activeEscalaKey === '2027-01') return resJan;
