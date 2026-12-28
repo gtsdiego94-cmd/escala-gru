@@ -1,35 +1,35 @@
 📊 *RELATÓRIO OPERACIONAL GRU - ONEBOSS*
-📅 *Data:* 28/12/2026 (28 dias de operação)
+📅 *Data:* 28/12/2026 (5 dias de operação)
 ━━━━━━━━━━━━━━━━━━━━━
 
 *🌅 TURNO A (Manhã)*
-💰 Fat: R$ 599.611,00 | 🧳 Malas: 3893
-🥇 *WILSON*: R$ 79.647,00 (466 malas)
-🥈 *DALTON DUARTE*: R$ 54.917,00 (300 malas)
-🥉 *DANILO PEREIRA*: R$ 52.990,00 (294 malas)
-▫️ *RICARDO LIMA*: R$ 52.013,00 (314 malas)
-▫️ *PEDRO HENRIQUE DA SILVA SANTOS*: R$ 46.965,00 (262 malas)
+💰 Fat: R$ 98.896,00 | 🧳 Malas: 610
+🥇 *WILSON*: R$ 15.076,00 (79 malas)
+🥈 *EDUARDO LIMA*: R$ 12.225,00 (70 malas)
+🥉 *DANILO PEREIRA*: R$ 11.157,00 (63 malas)
+▫️ *VICTOR COSTA DOMENE DOS SANTOS*: R$ 10.176,00 (63 malas)
+▫️ *LUCAS TRINDADE*: R$ 8.237,00 (42 malas)
 
 *☀️ TURNO B (Tarde)*
-💰 Fat: R$ 1.015.844,00 | 🧳 Malas: 6509
-🥇 *JOSE MACEDO*: R$ 92.246,00 (545 malas)
-🥈 *RAFAEL MESSIAS*: R$ 80.654,00 (466 malas)
-🥉 *WALKER SANTOS*: R$ 80.356,00 (523 malas)
-▫️ *GABRIEL GONCALVES*: R$ 80.149,00 (522 malas)
-▫️ *DIEGO PEREIRA*: R$ 77.815,00 (456 malas)
+💰 Fat: R$ 135.936,00 | 🧳 Malas: 799
+🥇 *VITOR VIANA*: R$ 21.822,00 (130 malas)
+🥈 *RAFAEL MESSIAS*: R$ 20.146,00 (104 malas)
+🥉 *JOSE CARLOS GUILHERME*: R$ 14.543,00 (78 malas)
+▫️ *JOSE MACEDO*: R$ 12.805,00 (79 malas)
+▫️ *KAIQUE MENDES*: R$ 12.607,00 (77 malas)
 
 *🌙 TURNO D (Madrugada)*
-💰 Fat: R$ 172.344,00 | 🧳 Malas: 982
-🥇 *GABRIEL DONADELLO*: R$ 24.945,00 (154 malas)
-🥈 *ELTON GIMENES*: R$ 21.093,00 (111 malas)
-🥉 *ISRAEL LUCAS*: R$ 18.718,00 (103 malas)
-▫️ *WILLY SILVA*: R$ 17.124,00 (97 malas)
-▫️ *GABRIEL DONADELLOD2*: R$ 16.932,00 (91 malas)
+💰 Fat: R$ 32.219,00 | 🧳 Malas: 177
+🥇 *GABRIEL DONADELLO*: R$ 5.131,00 (34 malas)
+🥈 *ELTON GIMENES*: R$ 4.856,00 (24 malas)
+🥉 *WILLY SILVAD2*: R$ 4.455,00 (22 malas)
+▫️ *ISRAEL LUCASD2*: R$ 4.100,00 (21 malas)
+▫️ *ELTON GIMENESD2*: R$ 2.806,00 (15 malas)
 
 ━━━━━━━━━━━━━━━━━━━━━
 🎯 *TOTAL GERAL ACUMULADO*
-💵 *Faturamento Total:* R$ 1.787.799,00
-🧳 *Total de Malas:* 11384
-💳 *Lançamentos:* 12409
+💵 *Faturamento Total:* R$ 267.051,00
+🧳 *Total de Malas:* 1586
+💳 *Lançamentos:* 1794
 
 🚀 *Equipe Protecbag GRU*
