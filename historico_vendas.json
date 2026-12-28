@@ -4,23 +4,23 @@
     "mesNome": "Dezembro",
     "ano": 2026,
     "periodo": "Dezembro / 2026",
-    "faturamentoTotal": 1776222,
-    "totalMalas": 11326,
-    "totalLinhas": 12339,
-    "diasOperacao": 27,
+    "faturamentoTotal": 1787799,
+    "totalMalas": 11384,
+    "totalLinhas": 12409,
+    "diasOperacao": 28,
     "totalDiasMes": 31,
     "turnos": {
       "A": {
-        "fat": 589486.0,
-        "malas": 3843
+        "fat": 599611.0,
+        "malas": 3893
       },
       "B": {
         "fat": 1015844.0,
         "malas": 6509
       },
       "D": {
-        "fat": 170892.0,
-        "malas": 974
+        "fat": 172344.0,
+        "malas": 982
       }
     },
     "colabs": [
@@ -58,19 +58,19 @@
       },
       {
         "pos": 5,
+        "nome": "wilson",
+        "turno": "A",
+        "fat": 79647,
+        "malas": 466,
+        "media": 170.92
+      },
+      {
+        "pos": 6,
         "nome": "Diego Pereira",
         "turno": "B",
         "fat": 77815,
         "malas": 456,
         "media": 170.65
-      },
-      {
-        "pos": 6,
-        "nome": "wilson",
-        "turno": "A",
-        "fat": 77767,
-        "malas": 456,
-        "media": 170.54
       },
       {
         "pos": 7,
@@ -148,9 +148,9 @@
         "pos": 16,
         "nome": "Dalton Duarte",
         "turno": "A",
-        "fat": 54619,
-        "malas": 298,
-        "media": 183.29
+        "fat": 54917,
+        "malas": 300,
+        "media": 183.06
       },
       {
         "pos": 17,
@@ -164,20 +164,36 @@
         "pos": 18,
         "nome": "ricardo lima",
         "turno": "A",
-        "fat": 50312,
-        "malas": 305,
-        "media": 164.96
+        "fat": 52013,
+        "malas": 314,
+        "media": 165.65
       },
       {
         "pos": 19,
         "nome": "Pedro Henrique da Silva Santos",
         "turno": "A",
-        "fat": 45811,
-        "malas": 256,
-        "media": 178.95
+        "fat": 46965,
+        "malas": 262,
+        "media": 179.26
       },
       {
         "pos": 20,
+        "nome": "rodrigo silva",
+        "turno": "A",
+        "fat": 42779,
+        "malas": 255,
+        "media": 167.76
+      },
+      {
+        "pos": 21,
+        "nome": "lucas trindade",
+        "turno": "A",
+        "fat": 42223,
+        "malas": 244,
+        "media": 173.05
+      },
+      {
+        "pos": 22,
         "nome": "Victor Costa Domene dos Santos",
         "turno": "A",
         "fat": 41428,
@@ -185,28 +201,12 @@
         "media": 173.34
       },
       {
-        "pos": 21,
-        "nome": "rodrigo silva",
-        "turno": "A",
-        "fat": 40887,
-        "malas": 247,
-        "media": 165.53
-      },
-      {
-        "pos": 22,
+        "pos": 23,
         "nome": "kauan geraldo",
         "turno": "A",
         "fat": 40727,
         "malas": 301,
         "media": 135.31
-      },
-      {
-        "pos": 23,
-        "nome": "lucas trindade",
-        "turno": "A",
-        "fat": 39949,
-        "malas": 233,
-        "media": 171.45
       },
       {
         "pos": 24,
@@ -220,9 +220,9 @@
         "pos": 25,
         "nome": "joao ferreira",
         "turno": "A",
-        "fat": 36527,
-        "malas": 262,
-        "media": 139.42
+        "fat": 36935,
+        "malas": 264,
+        "media": 139.91
       },
       {
         "pos": 26,
@@ -268,9 +268,9 @@
         "pos": 31,
         "nome": "matheus senhorinho",
         "turno": "A",
-        "fat": 19398,
-        "malas": 110,
-        "media": 176.35
+        "fat": 19916,
+        "malas": 112,
+        "media": 177.82
       },
       {
         "pos": 32,
@@ -292,9 +292,9 @@
         "pos": 34,
         "nome": "gabriel donadellod2",
         "turno": "D",
-        "fat": 16733,
-        "malas": 90,
-        "media": 185.92
+        "fat": 16932,
+        "malas": 91,
+        "media": 186.07
       },
       {
         "pos": 35,
@@ -324,9 +324,9 @@
         "pos": 38,
         "nome": "willy silvad2",
         "turno": "D",
-        "fat": 11986,
-        "malas": 62,
-        "media": 193.32
+        "fat": 13239,
+        "malas": 69,
+        "media": 191.87
       },
       {
         "pos": 39,
@@ -386,7 +386,7 @@
       }
     ],
     "dataTurno": "28/12/2026",
-    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-28 07-14-48.xlsx",
-    "atualizadoEm": "28/12/2026 07:15"
+    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-28 09-31-50.xlsx",
+    "atualizadoEm": "28/12/2026 09:31"
   }
 }
