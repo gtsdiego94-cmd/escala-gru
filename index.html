@@ -160,15 +160,26 @@
         desc: 'Folga regulamentar'
       };
     }
-    if (code.startsWith('AP')) {
+    if (code === 'SEM_MAQUINA') {
+      return {
+        code,
+        tipo: 'apoio',
+        badgeClass: 'bg-zinc-700/60 text-zinc-200 border-zinc-600 font-bold',
+        tagClass: 'bg-zinc-700 text-zinc-200 font-bold',
+        label: '⏸️ Sem máquina',
+        shortLabel: 'S/M',
+        desc: 'Sem máquina'
+      };
+    }
+    if (code === 'APOIO' || code.startsWith('AP')) {
       return {
         code,
         tipo: 'apoio',
         badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 font-bold',
         tagClass: 'bg-emerald-500/30 text-emerald-300 font-bold',
-        label: `🛠️ ${code}`,
-        shortLabel: code,
-        desc: 'Apoio / Rendição'
+        label: code === 'APOIO' ? '🛠️ Apoio s/ rend.' : `🛠️ ${code}`,
+        shortLabel: code === 'APOIO' ? 'APOIO' : code,
+        desc: code === 'APOIO' ? 'Apoio sem rendição' : 'Apoio / Rendição'
       };
     }
     if (code.includes('/R') || code.includes('/r')) {
@@ -180,6 +191,118 @@
         label: `🔄 ${code}`,
         shortLabel: code,
         desc: 'Máquina + Rendição'
+      };
+    }
+    if (/^R[1-5]$/.test(code)) {
+      return {
+        code,
+        tipo: 'rendicao',
+        badgeClass: 'bg-orange-500/20 text-orange-300 border-orange-500/40 font-bold',
+        tagClass: 'bg-orange-500/30 text-orange-300 font-bold',
+        label: `🔄 ${code}`,
+        shortLabel: code,
+        desc: `Rendição ${code}`
+      };
+    }
+    if (code === 'G6') {
+      return {
+        code,
+        tipo: 'maquina',
+        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 font-bold',
+        tagClass: 'bg-emerald-500/30 text-emerald-300 font-bold',
+        label: '🟢 G.6',
+        shortLabel: 'G.6',
+        desc: 'G6 • Forte'
+      };
+    }
+    if (code === 'G8') {
+      return {
+        code,
+        tipo: 'maquina',
+        badgeClass: 'bg-blue-500/20 text-blue-300 border-blue-500/40 font-bold',
+        tagClass: 'bg-blue-500/30 text-blue-300 font-bold',
+        label: '🔵 G.8',
+        shortLabel: 'G.8',
+        desc: 'G8 • Forte'
+      };
+    }
+    if (code === 'G2T') {
+      const isJan = typeof activeEscalaKey !== 'undefined' && activeEscalaKey >= '2027-01';
+      return {
+        code,
+        tipo: 'terminal',
+        badgeClass: 'bg-red-500/20 text-red-300 border-red-500/40 font-bold',
+        tagClass: 'bg-red-500/30 text-red-300 font-bold',
+        label: isJan ? '⚡ G.2' : '⚡ G2T',
+        shortLabel: isJan ? '⚡G.2' : 'G2T',
+        desc: isJan ? 'G2 • Forte (c/ Taag)' : 'Posto Tarde/Terminal'
+      };
+    }
+    if (code === 'G2') {
+      const isJan = typeof activeEscalaKey !== 'undefined' && activeEscalaKey >= '2027-01';
+      return {
+        code,
+        tipo: 'maquina',
+        badgeClass: isJan ? 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40 font-bold' : 'bg-blue-500/20 text-blue-300 border-blue-500/40 font-bold',
+        tagClass: isJan ? 'bg-yellow-500/30 text-yellow-300 font-bold' : 'bg-blue-500/30 text-blue-300 font-bold',
+        label: isJan ? '🟡 G.2' : '💼 G2',
+        shortLabel: isJan ? '🟡G.2' : 'G2',
+        desc: isJan ? 'G2 • Fraco (Sem Taag)' : 'Máquina Fixa'
+      };
+    }
+    if (code === 'G5') {
+      return {
+        code,
+        tipo: 'maquina',
+        badgeClass: 'bg-purple-500/20 text-purple-300 border-purple-500/40 font-bold',
+        tagClass: 'bg-purple-500/30 text-purple-300 font-bold',
+        label: '🟣 G.5',
+        shortLabel: 'G.5',
+        desc: 'G5 • Média'
+      };
+    }
+    if (code === 'G10') {
+      return {
+        code,
+        tipo: 'maquina',
+        badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40 font-bold',
+        tagClass: 'bg-amber-500/30 text-amber-300 font-bold',
+        label: '🟠 G.10',
+        shortLabel: 'G.10',
+        desc: 'G10 • Fraca'
+      };
+    }
+    if (code === 'G11') {
+      return {
+        code,
+        tipo: 'apoio',
+        badgeClass: 'bg-zinc-200/15 text-zinc-100 border-zinc-400/40 font-bold',
+        tagClass: 'bg-zinc-200/20 text-zinc-100 font-bold',
+        label: '⚪ G.11',
+        shortLabel: 'G.11',
+        desc: 'G11 • Apoio'
+      };
+    }
+    if (code === 'G1') {
+      return {
+        code,
+        tipo: 'maquina',
+        badgeClass: 'bg-teal-500/20 text-teal-300 border-teal-500/40 font-bold',
+        tagClass: 'bg-teal-500/30 text-teal-300 font-bold',
+        label: '🌿 G.1',
+        shortLabel: 'G.1',
+        desc: 'G1 • Fraca'
+      };
+    }
+    if (code === 'G4' || code === 'G13') {
+      return {
+        code,
+        tipo: 'maquina',
+        badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-500/40 font-bold',
+        tagClass: 'bg-sky-500/30 text-sky-300 font-bold',
+        label: `🧊 ${code.replace('G', 'G.')}`,
+        shortLabel: code.replace('G', 'G.'),
+        desc: code === 'G4' ? 'G4 • Sem Taag' : 'G13 • Fraca'
       };
     }
     if (code.includes('T')) {
@@ -241,21 +364,21 @@
   ];
 
   const TURNO_B_JAN = [
-    {nome:"GUILHERME",         dias:["F","1","F","F","1","1","1","1","1","1","F","1","1","1","F","1","1","F","F","1","1","1","1","F","1","F","1","1","1","1","1"]},
-    {nome:"KAIQUE MENDES",     dias:["1","F","F","1","1","F","1","1","1","1","F","1","F","1","1","1","1","F","1","F","1","1","1","F","1","1","F","1","1","1","1"]},
-    {nome:"HENRIQUE PEDRO",    dias:["F","F","F","1","1","1","F","1","1","1","1","F","1","F","1","1","1","1","F","1","F","1","1","F","1","1","1","F","1","1","1"]},
-    {nome:"MIHAEL",            dias:["F","1","1","F","1","1","1","F","1","1","1","1","F","1","F","1","F","1","1","1","1","F","1","1","F","1","1","1","F","1","1"]},
-    {nome:"ERIC BRITO",        dias:["F","1","1","F","1","1","1","1","F","1","1","1","1","F","1","F","F","1","1","1","1","1","F","1","F","1","1","1","1","F","1"]},
-    {nome:"GABRIEL GONCALVES", dias:["F","F","1","1","F","F","1","1","1","F","1","1","1","1","F","1","F","1","1","F","1","1","1","1","1","F","F","1","1","1","1"]},
-    {nome:"RONNY OLIVEIRA",    dias:["F","1","1","1","1","1","F","F","1","1","1","F","1","1","1","F","F","1","1","1","F","1","1","1","F","1","1","F","1","1","1"]},
-    {nome:"WESLEY MATHEUS",    dias:["1","F","1","F","1","1","1","1","F","F","1","1","F","1","1","1","1","F","1","1","1","F","1","1","1","F","1","1","F","1","F"]},
-    {nome:"WALKER",            dias:["F","1","1","1","F","F","1","1","1","1","F","1","1","F","1","1","F","1","1","1","1","1","F","F","1","1","1","1","1","F","F"]},
-    {nome:"RAFAEL MESSIAS",    dias:["F","1","1","1","1","1","F","F","1","F","1","1","1","1","F","1","1","1","F","F","1","1","1","1","F","1","1","F","1","1","F"]},
-    {nome:"JOSE CARLOS",       dias:["1","1","1","F","1","1","1","1","F","F","1","1","1","1","1","F","1","1","1","1","F","F","1","1","1","F","1","1","F","1","F"]},
-    {nome:"VITOR VIANA",       dias:["1","F","F","1","F","1","1","1","1","1","F","F","1","1","1","1","1","F","1","1","1","1","F","F","1","1","1","1","1","F","1"]},
-    {nome:"RAFAEL BARBOSA",    dias:["1","F","1","1","1","F","F","1","1","F","1","1","F","1","1","1","1","1","F","F","1","1","1","1","F","1","F","1","1","1","F"]},
-    {nome:"DIEGO SANTOS",      dias:["F","1","1","F","1","1","1","F","1","1","1","1","1","F","F","1","F","1","1","1","F","1","1","1","1","F","1","F","1","1","1"]},
-    {nome:"DAVI BRITO",        dias:["F","F","F","1","1","1","1","1","F","1","1","F","1","1","1","F","1","1","1","1","1","F","F","F","1","1","1","1","F","1","1"]},
+    {nome:"GUILHERME",         dias:["F","1","F","F","1","1","1","1","1","1","F","1","1","1","F","1","1","F","F","1","1","1","1","F","1","F","1","1","1","1","1"], postos:["F","G11","F","F","R4","R4","G1","G2T","G11","G5","F","G1","R2","G1","F","R1","G6","F","F","R1","G10","G8","G8","F","G6","F","G10","G2","R3","R2","R3"]},
+    {nome:"KAIQUE MENDES",     dias:["1","F","F","1","1","F","1","1","1","1","F","1","F","1","1","1","1","F","1","F","1","1","1","F","1","1","F","1","1","1","1"], postos:["G6","F","F","R2","G5","F","G8","R1","R4","R2","F","R3","F","R3","G2T","G1","G8","F","G2","F","G6","G5","G10","F","G5","G11","F","G11","G10","G8","R1"]},
+    {nome:"HENRIQUE PEDRO",    dias:["F","F","F","1","1","1","F","1","1","1","1","F","1","F","1","1","1","1","F","1","F","1","1","F","1","1","1","F","1","1","1"], postos:["F","F","F","G2T","R1","G11","F","R4","G6","R1","G8","F","G5","F","G6","G10","G1","G1","F","R2","F","G11","R3","F","R3","G10","G8","F","G2T","G5","R2"]},
+    {nome:"MIHAEL",            dias:["F","1","1","F","1","1","1","F","1","1","1","1","F","1","F","1","F","1","1","1","1","F","1","1","F","1","1","1","F","1","1"], postos:["F","G5","G5","F","G8","G10","G11","F","G10","G11","G2T","G6","F","R2","F","G8","F","R2","R1","G1","R3","F","G6","G11","F","R3","R4","G8","F","R1","G2T"]},
+    {nome:"ERIC BRITO",        dias:["F","1","1","F","1","1","1","1","F","1","1","1","1","F","1","F","F","1","1","1","1","1","F","1","F","1","1","1","1","F","1"], postos:["F","G8","R1","F","R5","G5","R4","R3","F","G6","G11","G5","R1","F","G8","F","F","G10","G11","G2T","R4","R2","F","G6","F","G5","R2","G5","G1","F","G10"]},
+    {nome:"GABRIEL GONCALVES", dias:["F","F","1","1","F","F","1","1","1","F","1","1","1","1","F","1","F","1","1","F","1","1","1","1","1","F","F","1","1","1","1"], postos:["F","F","G8","G6","F","F","R3","G5","G2","F","G10","G2","R4","R1","F","G11","F","R3","G8","F","R1","G10","G2","R2","R2","F","F","G10","G11","G1","G6"]},
+    {nome:"RONNY OLIVEIRA",    dias:["F","1","1","1","1","1","F","F","1","1","1","F","1","1","1","F","F","1","1","1","F","1","1","1","F","1","1","F","1","1","1"], postos:["F","G6","G10","R1","R2","G1","F","F","R2","G2T","G1","F","G11","G10","G11","F","F","G11","G5","G6","F","G6","R1","G2T","F","G8","R3","F","R4","R3","G8"]},
+    {nome:"WESLEY MATHEUS",    dias:["1","F","1","F","1","1","1","1","F","F","1","1","F","1","1","1","1","F","1","1","1","F","1","1","1","F","1","1","F","1","F"], postos:["G8","F","G11","F","R3","G8","G6","R2","F","F","G6","G10","F","G2","G1","G6","G10","F","R4","G5","G11","F","R2","G1","G8","F","R1","R1","F","R4","F"]},
+    {nome:"WALKER",            dias:["F","1","1","1","F","F","1","1","1","1","F","1","1","F","1","1","F","1","1","1","1","1","F","F","1","1","1","1","1","F","F"], postos:["F","G2","R3","G11","F","F","R1","G10","G1","G8","F","R4","G2T","F","G10","R2","F","G8","G6","R4","G5","R1","F","F","G1","G2","G11","G6","R2","F","F"]},
+    {nome:"RAFAEL MESSIAS",    dias:["F","1","1","1","1","1","F","F","1","F","1","1","1","1","F","1","1","1","F","F","1","1","1","1","F","1","1","F","1","1","F"], postos:["F","R1","R2","G10","G11","R3","F","F","G8","F","G5","G8","G6","G6","F","G5","G2T","R1","F","F","G2","R4","R4","G10","F","G6","G1","F","R1","G11","F"]},
+    {nome:"JOSE CARLOS",       dias:["1","1","1","F","1","1","1","1","F","F","1","1","1","1","1","F","1","1","1","1","F","F","1","1","1","F","1","1","F","1","F"], postos:["G2T","G10","G6","F","G1","G2T","G5","G8","F","F","R3","R1","R3","G8","R2","F","G5","R4","G10","G11","F","F","G1","R1","G11","F","G6","G1","F","R5","F"]},
+    {nome:"VITOR VIANA",       dias:["1","F","F","1","F","1","1","1","1","1","F","F","1","1","1","1","1","F","1","1","1","1","F","F","1","1","1","1","1","F","1"], postos:["G10","F","F","G5","F","G6","R2","G11","G5","G10","F","F","G1","R4","R1","R3","R1","F","R3","G8","G8","G2T","F","F","G10","G1","R5","R2","G6","F","G11"]},
+    {nome:"RAFAEL BARBOSA",    dias:["1","F","1","1","1","F","F","1","1","F","1","1","F","1","1","1","1","1","F","F","1","1","1","1","F","1","F","1","1","1","F"], postos:["G5","F","G1","G1","G2","F","F","G1","R3","F","R2","R2","F","G5","G5","G2","R2","G5","F","F","G1","R3","G5","G5","F","R2","F","R3","G5","G2","F"], destaque:true},
+    {nome:"DIEGO SANTOS",      dias:["F","1","1","F","1","1","1","F","1","1","1","1","1","F","F","1","F","1","1","1","F","1","1","1","1","F","1","F","1","1","1"], postos:["F","G1","G2T","F","G6","R2","G10","F","R1","R3","R4","G11","G10","F","F","R4","F","G2T","G1","R3","F","G1","G11","G8","R1","F","G5","F","G8","G6","G1"]},
+    {nome:"DAVI BRITO",        dias:["F","F","F","1","1","1","1","1","F","1","1","F","1","1","1","F","1","1","1","1","1","F","F","F","1","1","1","1","F","1","1"], postos:["F","F","F","G8","G10","R1","G2","G6","F","G1","R1","F","G8","G11","R3","F","G11","G6","R2","G10","R2","F","F","F","G2T","R1","G2T","R4","F","G10","G5"]},
   ];
 
   const LIDERES_JAN = [
@@ -545,7 +668,7 @@
             <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">Escala Operacional GRU</h1>
             <select id="seletorTurno" onchange="trocarTurno(this.value)" class="bg-[#141923] border border-amber-500/40 rounded-lg px-2.5 py-1 text-xs font-bold text-white focus:outline-none focus:border-amber-500 cursor-pointer">
               <option value="A" selected>Turno A • 05:00</option>
-              <option value="B">Turno B • 14:00</option>
+              <option value="B">Turno B • 13:20</option>
               <option value="D" class="hidden" disabled>Turno D • 22:00</option>
               <option value="L" class="hidden" disabled>Líderes • Plantão</option>
             </select>
@@ -651,63 +774,9 @@
         </div>
       </div>
 
-      <!-- ESCALA REAL DO DIA (PÓS-05:00 - TURNO A) -->
-      <div id="container-escala-real" class="bg-[var(--card)] border border-amber-500/30 rounded-xl p-4 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border)]/50">
-          <div>
-            <h2 class="font-bold text-lg text-amber-300 flex items-center gap-2">
-              <span>⏱️</span> Escala Real do Dia <span class="text-xs font-normal text-[var(--muted-foreground)]">(Pós-05:00)</span>
-            </h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-              A Escala Oficial acima não é alterada. Registre aqui apenas atrasos após as 05:00 — prioridade de troca: <span class="text-amber-300 font-medium">G4 → R2 → R1 → G13 → G11 → G10 → G1</span> (quem atrasa vai para o fim da fila).
-            </p>
-          </div>
-          <span id="escala-real-status" class="badge bg-zinc-800 text-zinc-300 text-xs font-semibold whitespace-nowrap self-start sm:self-center"></span>
-        </div>
-
-        <!-- Formulário de Registro de Atraso -->
-        <div class="bg-[#18181b]/70 border border-[var(--border)]/60 rounded-xl p-3 space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-            <div class="sm:col-span-6">
-              <label for="atraso-colaborador" class="block text-[11px] font-semibold text-[var(--muted-foreground)] mb-1">Colaborador que atrasou</label>
-              <select id="atraso-colaborador" onchange="atualizarPreviewAtraso()" class="w-full bg-[#09090b] border border-[var(--border)] rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500"></select>
-            </div>
-            <div class="sm:col-span-3">
-              <label for="atraso-horario" class="block text-[11px] font-semibold text-[var(--muted-foreground)] mb-1">Horário de chegada</label>
-              <input type="time" id="atraso-horario" value="05:15" class="w-full bg-[#09090b] border border-[var(--border)] rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
-            </div>
-            <div class="sm:col-span-3 flex gap-2">
-              <button type="button" onclick="registrarAtraso()" class="w-full bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs sm:text-sm px-3 py-2.5 rounded-lg transition cursor-pointer">
-                Registrar Atraso
-              </button>
-            </div>
-          </div>
-
-          <div id="atraso-preview" class="text-xs text-zinc-300 bg-black/30 border border-white/5 rounded-lg px-3 py-2"></div>
-
-          <div id="atraso-acoes-extras" class="hidden flex flex-wrap gap-2 pt-1">
-            <button type="button" onclick="desfazerUltimoAtraso()" class="text-xs px-2.5 py-1.5 rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition cursor-pointer">
-              ↩️ Desfazer último
-            </button>
-            <button type="button" onclick="limparAtrasosDia()" class="text-xs px-2.5 py-1.5 rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/10 transition cursor-pointer">
-              🗑️ Limpar registros do dia
-            </button>
-          </div>
-        </div>
-
-        <!-- Histórico de movimentações do dia -->
-        <div id="escala-real-log" class="space-y-1.5"></div>
-
-        <!-- Grade da Escala Real após 05:00 -->
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-2">Posições Reais Após as 05:00</h3>
-          <div id="escala-real-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
-        </div>
-      </div>
-
-      <!-- CONTAINER TURNO B (MODO TESTE DE MÁQUINAS) -->
+      <!-- CONTAINER TURNO B -->
       <div id="container-turno-b" class="hidden space-y-4">
-        <!-- Banner de Modo Teste -->
+        <!-- Banner de Turno B -->
         <div id="turno-b-banner"></div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -749,6 +818,92 @@
               <div id="turno-b-lideranca-lista" class="space-y-1.5 text-xs"></div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- ESCALA REAL DO DIA (ATRASOS & PRIORIDADE) -->
+      <div id="container-escala-real" class="bg-[var(--card)] border border-amber-500/30 rounded-xl p-4 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border)]/50">
+          <div>
+            <h2 class="font-bold text-lg text-amber-300 flex items-center gap-2">
+              <span>⏱️</span> Escala Real do Dia <span id="escala-real-subhorario" class="text-xs font-normal text-[var(--muted-foreground)]">(Pós-05:00)</span>
+            </h2>
+            <p id="escala-real-desc" class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              A Escala Oficial acima não é alterada. Registre aqui apenas atrasos após as 05:00 — prioridade de troca: <span class="text-amber-300 font-medium">G4 → R2 → R1 → G13 → G11 → G10 → G1</span> (quem atrasa vai para o fim da fila).
+            </p>
+          </div>
+          <span id="escala-real-status" class="badge bg-zinc-800 text-zinc-300 text-xs font-semibold whitespace-nowrap self-start sm:self-center"></span>
+        </div>
+
+        <!-- Regra de Atrasos e Fila de Prioridade (Turno B) -->
+        <div id="escala-real-regra-b" class="hidden bg-red-500/10 border border-red-500/30 rounded-xl p-3 space-y-2.5 text-xs">
+          <div class="flex items-start justify-between gap-2 flex-wrap">
+            <div class="space-y-1">
+              <div class="font-bold text-red-300 flex items-center gap-1.5">
+                <span>⚠️</span> Regra Oficial de Atrasos — Turno B
+              </div>
+              <p class="text-zinc-200 leading-relaxed">
+                Tolerância máxima de <strong class="text-amber-300">15 minutos (até 13:35)</strong>. Após as <strong class="text-red-300">13:35</strong>, o colaborador estará sujeito a <strong class="text-red-300">advertência</strong> e, <em>dependendo do caso</em>, <strong class="text-red-300">não será autorizado a entrada para trabalhar</strong>.
+              </p>
+            </div>
+            <span class="badge bg-amber-500/20 text-amber-200 border border-amber-500/40 font-mono font-bold">Início 13:20 • Tol. 13:35</span>
+          </div>
+          <div class="pt-2 border-t border-red-500/20">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1.5">Preferência em Caso de Atraso (Ordem 1 → 10)</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="badge bg-zinc-800 text-zinc-200 border border-zinc-700">1. Sem máquina</span>
+              <span class="badge bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">2. Apoio s/ rendição</span>
+              <span class="badge bg-sky-500/15 text-sky-300 border border-sky-500/30">3. G13</span>
+              <span class="badge bg-sky-500/15 text-sky-300 border border-sky-500/30">4. G4 Sem Taag</span>
+              <span class="badge bg-orange-500/15 text-orange-300 border border-orange-500/30">5. R4</span>
+              <span class="badge bg-orange-500/15 text-orange-300 border border-orange-500/30">6. R3</span>
+              <span class="badge bg-teal-500/15 text-teal-300 border border-teal-500/30">7. G1</span>
+              <span class="badge bg-orange-500/15 text-orange-300 border border-orange-500/30">8. R2</span>
+              <span class="badge bg-yellow-500/15 text-yellow-300 border border-yellow-500/30">9. G2 Sem Taag</span>
+              <span class="badge bg-zinc-200/15 text-zinc-100 border border-zinc-400/30">10. G11</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulário de Registro de Atraso -->
+        <div class="bg-[#18181b]/70 border border-[var(--border)]/60 rounded-xl p-3 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+            <div class="sm:col-span-6">
+              <label for="atraso-colaborador" class="block text-[11px] font-semibold text-[var(--muted-foreground)] mb-1">Colaborador que atrasou</label>
+              <select id="atraso-colaborador" onchange="atualizarPreviewAtraso()" class="w-full bg-[#09090b] border border-[var(--border)] rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500"></select>
+            </div>
+            <div class="sm:col-span-3">
+              <label for="atraso-horario" class="block text-[11px] font-semibold text-[var(--muted-foreground)] mb-1">Horário de chegada</label>
+              <input type="time" id="atraso-horario" value="05:15" oninput="atualizarPreviewAtraso()" onchange="atualizarPreviewAtraso()" class="w-full bg-[#09090b] border border-[var(--border)] rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+            </div>
+            <div class="sm:col-span-3 flex gap-2">
+              <button type="button" onclick="registrarAtraso()" class="w-full bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs sm:text-sm px-3 py-2.5 rounded-lg transition cursor-pointer">
+                Registrar Atraso
+              </button>
+            </div>
+          </div>
+
+          <div id="atraso-tolerancia-box" class="hidden flex items-center justify-between flex-wrap gap-2 text-xs rounded-lg px-3 py-2 border"></div>
+
+          <div id="atraso-preview" class="text-xs text-zinc-300 bg-black/30 border border-white/5 rounded-lg px-3 py-2"></div>
+
+          <div id="atraso-acoes-extras" class="hidden flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="desfazerUltimoAtraso()" class="text-xs px-2.5 py-1.5 rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition cursor-pointer">
+              ↩️ Desfazer último
+            </button>
+            <button type="button" onclick="limparAtrasosDia()" class="text-xs px-2.5 py-1.5 rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/10 transition cursor-pointer">
+              🗑️ Limpar registros do dia
+            </button>
+          </div>
+        </div>
+
+        <!-- Histórico de movimentações do dia -->
+        <div id="escala-real-log" class="space-y-1.5"></div>
+
+        <!-- Grade da Escala Real -->
+        <div>
+          <h3 id="escala-real-grid-titulo" class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-2">Posições Reais Após as 05:00</h3>
+          <div id="escala-real-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
         </div>
       </div>
 
@@ -915,11 +1070,11 @@
   }
 
   function isPresencaSimplesTurno() {
-    return activeEscalaKey === '2027-01' && (activeTurno === 'B' || activeTurno === 'D' || activeTurno === 'L');
+    return activeEscalaKey === '2027-01' && (activeTurno === 'D' || activeTurno === 'L');
   }
 
   function getTurnoJanMeta(turno) {
-    if (turno === 'B') return { titulo: 'Turno B • Tarde (14:00 - 22:00)', badge: '☀️ Turno B (Tarde)', horario: '☀️ Tarde (14:00 - 22:00)', itemLabel: 'Operadores', workLabel: 'TRABALHANDO', shortWork: '1' };
+    if (turno === 'B') return { titulo: 'Turno B • Tarde (Início 13:20 • Tol. 13:35)', badge: '☀️ Turno B (13:20)', horario: '☀️ Tarde (Início 13:20 • Tol. 13:35)', itemLabel: 'Operadores', workLabel: 'TRABALHANDO', shortWork: '1' };
     if (turno === 'D') return { titulo: 'Turno D • Noite (22:00 - 05:00)', badge: '🌙 Turno D (Noite)', horario: '🌙 Noite (22:00 - 05:00)', itemLabel: 'Operadores', workLabel: 'TRABALHANDO', shortWork: '1' };
     return { titulo: 'Líderes • Plantão', badge: '👑 Líderes', horario: '👔 Plantão Liderança', itemLabel: 'Líderes', workLabel: 'PLANTÃO', shortWork: '1' };
   }
@@ -936,12 +1091,12 @@
     const optTurnoL = getOpt('L');
 
     if (activeEscalaKey === '2026-12') {
-      // Em Dezembro: APENAS Turno A disponível
+      // Em Dezembro: Turno A ativo; selecionar Turno B abre Janeiro 2027 automaticamente
       activeTurno = 'A';
       if (seletorTurno) seletorTurno.value = 'A';
       if (optTurnoB) {
-        optTurnoB.disabled = true;
-        optTurnoB.textContent = '☀️ Turno B (Indisponível em Dezembro)';
+        optTurnoB.disabled = false;
+        optTurnoB.textContent = 'Turno B • 13:20 (Jan/27)';
       }
       if (optTurnoD) { optTurnoD.disabled = true; optTurnoD.classList.add('hidden'); }
       if (optTurnoL) { optTurnoL.disabled = true; optTurnoL.classList.add('hidden'); }
@@ -963,7 +1118,7 @@
     if (activeEscalaKey === '2027-01') {
       if (optTurnoB) {
         optTurnoB.disabled = false;
-        optTurnoB.textContent = 'Turno B • 14:00';
+        optTurnoB.textContent = 'Turno B • 13:20';
       }
       if (optTurnoD) { optTurnoD.disabled = false; optTurnoD.classList.remove('hidden'); }
       if (optTurnoL) { optTurnoL.disabled = false; optTurnoL.classList.remove('hidden'); }
@@ -980,6 +1135,17 @@
             <span class="badge bg-sky-500/15 text-sky-400 border border-sky-500/25">FRACA 0 (G1/G4/G10/G13)</span>
             <span class="badge bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">G11 APOIO</span>
             <span class="badge bg-purple-500/15 text-purple-300 border border-purple-500/30">QUINZENA G6/G8 ATIVA</span>
+          `;
+        }
+      } else if (activeTurno === 'B') {
+        const meta = getTurnoJanMeta('B');
+        if (subEl) subEl.textContent = `${activeEscalaConfig.nome} • ${meta.titulo} • ${dadosTurno.length} Operadores • Máquinas & Prioridade de Atraso`;
+        if (headerBadges) {
+          headerBadges.innerHTML = `
+            <span class="badge bg-amber-500/20 text-amber-300 font-bold">${meta.badge}</span>
+            <span class="badge bg-emerald-500/20 text-emerald-400">${dadosTurno.length} Operadores</span>
+            <span class="badge bg-blue-500/20 text-blue-300 font-bold">Máquinas & Rendições</span>
+            <span class="badge bg-red-500/15 text-red-300 border border-red-500/25 font-bold">Tol. 15 min (até 13:35)</span>
           `;
         }
       } else {
@@ -1033,14 +1199,22 @@
   }
 
   function trocarTurno(turno) {
-    if (activeEscalaKey === '2026-12' && turno !== 'A') {
-      alert('Para Dezembro de 2026, apenas a escala do Turno A está disponível.');
+    if (activeEscalaKey === '2026-12' && turno === 'B') {
+      activeEscalaKey = '2027-01';
+      activeEscalaConfig = MESES_ESCALA['2027-01'];
+      selectedDay = 1;
+      const selMes = document.getElementById('seletorMesEscala');
+      if (selMes) selMes.value = '2027-01';
+      const topPeriodo = document.getElementById('nav-top-periodo');
+      if (topPeriodo) topPeriodo.textContent = activeEscalaConfig.nome;
+      activeTurno = 'B';
+    } else if (activeEscalaKey === '2026-12' && turno !== 'A') {
+      alert('Para Dezembro de 2026, apenas Turno A está disponível (Turno B abre Janeiro 2027).');
       const seletorTurno = document.getElementById('seletorTurno');
       if (seletorTurno) seletorTurno.value = 'A';
       activeTurno = 'A';
       return;
-    }
-    if (activeEscalaKey === '2026-11' && turno !== 'A' && turno !== 'B') {
+    } else if (activeEscalaKey === '2026-11' && turno !== 'A' && turno !== 'B') {
       activeTurno = 'A';
     } else {
       activeTurno = turno;
@@ -1256,9 +1430,11 @@
     }
 
     if (activeTurno === 'B') {
-      const isFotoValidated = selectedDay >= 7 && selectedDay <= 12;
-      
-      const alocacoesDia = TURNO_B_POSTOS.map(colab => {
+      const isJan2027 = activeEscalaKey === '2027-01';
+      const fonteTurnoB = isJan2027 ? TURNO_B_JAN : TURNO_B_POSTOS;
+      const isFotoValidated = !isJan2027 && selectedDay >= 7 && selectedDay <= 12;
+
+      const alocacoesDia = fonteTurnoB.map(colab => {
         const codigo = colab.postos[selectedDay - 1] || 'F';
         return {
           nome: colab.nome,
@@ -1273,25 +1449,40 @@
       // Banner de status do Turno B
       const elBanner = document.getElementById('turno-b-banner');
       if (elBanner) {
-        elBanner.innerHTML = `
-          <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 flex items-center justify-between text-xs text-amber-200 flex-wrap gap-2">
-            <div class="flex items-center gap-2">
-              <span class="text-base">🧪</span>
-              <span><strong>Turno B (Tarde) — MODO TESTE DE MÁQUINAS</strong> • 12 Colaboradores</span>
+        if (isJan2027) {
+          elBanner.innerHTML = `
+            <div class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-3 flex items-center justify-between text-xs text-blue-200 flex-wrap gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-base">☀️</span>
+                <span><strong>Turno B (Tarde) — Escala Oficial Janeiro 2027</strong> • ${fonteTurnoB.length} Operadores</span>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">✅ Escala Oficial Desbloqueada</span>
+                <span class="badge bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">⏱️ Início 13:20 • Tol. 13:35</span>
+              </div>
             </div>
-            <div class="flex items-center gap-2 flex-wrap">
-              ${isFotoValidated 
-                ? '<span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">📸 Validado com Imagem de Teste (Dias 7 a 12)</span>' 
-                : '<span class="badge bg-amber-500/20 text-amber-300">Planilha Turno B</span>'}
-              <span class="badge bg-zinc-800 text-zinc-400">Postos em Teste</span>
+          `;
+        } else {
+          elBanner.innerHTML = `
+            <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 flex items-center justify-between text-xs text-amber-200 flex-wrap gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-base">🧪</span>
+                <span><strong>Turno B (Tarde) — MODO TESTE DE MÁQUINAS</strong> • 12 Colaboradores</span>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                ${isFotoValidated 
+                  ? '<span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">📸 Validado com Imagem de Teste (Dias 7 a 12)</span>' 
+                  : '<span class="badge bg-amber-500/20 text-amber-300">Planilha Turno B</span>'}
+                <span class="badge bg-zinc-800 text-zinc-400">Postos em Teste</span>
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        }
       }
 
       document.getElementById('stats').innerHTML = `
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-center card-hover">
-          <div class="text-2xl font-bold text-white">12</div>
+          <div class="text-2xl font-bold text-white">${fonteTurnoB.length}</div>
           <div class="text-xs text-[var(--muted-foreground)]">Total Colaboradores</div></div>
         <div class="bg-[var(--card)] border border-emerald-500/30 rounded-xl p-3 text-center card-hover">
           <div class="text-2xl font-bold text-emerald-400">${trabalhando.length}</div>
@@ -1300,8 +1491,8 @@
           <div class="text-2xl font-bold text-purple-400">${folga.length}</div>
           <div class="text-xs text-[var(--muted-foreground)]">Folgas do Dia</div></div>
         <div class="bg-[var(--card)] border border-amber-500/30 rounded-xl p-3 text-center card-hover col-span-2">
-          <div class="text-lg font-bold text-amber-300">☀️ Tarde (14:00 - 22:00)</div>
-          <div class="text-xs text-[var(--muted-foreground)]">Dia ${selectedDay}/${mesNum} • ${WEEKDAY_NAMES[dow]} ${isFotoValidated ? '• 🧪 Validado da Foto' : ''}</div></div>`;
+          <div class="text-lg font-bold text-amber-300">${isJan2027 ? '☀️ Tarde (Início 13:20 • Tol. 13:35)' : '☀️ Tarde (14:00 - 22:00)'}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Dia ${String(selectedDay).padStart(2,'0')}/${mesNum} • ${WEEKDAY_NAMES[dow]} ${isFotoValidated ? '• 🧪 Validado da Foto' : ''}</div></div>`;
 
       const elPostosA = document.getElementById('container-postos-a');
       const elEscalaReal = document.getElementById('container-escala-real');
@@ -1310,7 +1501,7 @@
       const btnFatT1 = document.getElementById('btn-puxar-faturamento-t1');
       const resFatT1 = document.getElementById('faturamento-t1-resumo');
       if (elPostosA) elPostosA.classList.add('hidden');
-      if (elEscalaReal) elEscalaReal.classList.add('hidden');
+      if (elEscalaReal) elEscalaReal.classList.toggle('hidden', !isJan2027);
       if (elTurnoB) elTurnoB.classList.remove('hidden');
       if (elEquidade) elEquidade.classList.add('hidden');
       if (btnFatT1) btnFatT1.classList.add('hidden');
@@ -1354,28 +1545,56 @@
 
       const elLidLista = document.getElementById('turno-b-lideranca-lista');
       const elLidCard = document.getElementById('turno-b-lideranca-card');
-      const lidHoje = TURNO_B_LIDERANCA_FOTO[selectedDay];
       if (elLidLista && elLidCard) {
-        if (lidHoje && lidHoje.length) {
+        if (isJan2027) {
           elLidCard.classList.remove('hidden');
-          elLidLista.innerHTML = lidHoje.map(l => {
-            const isFolga = l.status === 'FOLGA';
+          elLidLista.innerHTML = LIDERES_JAN.map(l => {
+            const isFolga = l.dias[selectedDay - 1] === 'F';
             return `
               <div class="flex items-center justify-between p-1.5 rounded bg-zinc-900/70 border border-zinc-800">
                 <span class="font-semibold ${isFolga ? 'text-zinc-500' : 'text-zinc-200'}">${l.nome}</span>
                 <span class="badge ${isFolga ? 'bg-zinc-800 text-zinc-500' : 'bg-emerald-500/20 text-emerald-400'} text-[10px]">
-                  ${l.status}
+                  ${isFolga ? 'FOLGA' : 'PLANTÃO'}
                 </span>
               </div>
             `;
           }).join('');
         } else {
-          elLidLista.innerHTML = `
-            <div class="text-[11px] text-zinc-500 italic p-1">
-              Plantão sob supervisão geral de GRU
-            </div>
-          `;
+          const lidHoje = TURNO_B_LIDERANCA_FOTO[selectedDay];
+          if (lidHoje && lidHoje.length) {
+            elLidCard.classList.remove('hidden');
+            elLidLista.innerHTML = lidHoje.map(l => {
+              const isFolga = l.status === 'FOLGA';
+              return `
+                <div class="flex items-center justify-between p-1.5 rounded bg-zinc-900/70 border border-zinc-800">
+                  <span class="font-semibold ${isFolga ? 'text-zinc-500' : 'text-zinc-200'}">${l.nome}</span>
+                  <span class="badge ${isFolga ? 'bg-zinc-800 text-zinc-500' : 'bg-emerald-500/20 text-emerald-400'} text-[10px]">
+                    ${l.status}
+                  </span>
+                </div>
+              `;
+            }).join('');
+          } else {
+            elLidLista.innerHTML = `
+              <div class="text-[11px] text-zinc-500 italic p-1">
+                Plantão sob supervisão geral de GRU
+              </div>
+            `;
+          }
         }
+      }
+
+      if (isJan2027) {
+        const atrasosHojeB = carregarAtrasosDia(activeEscalaKey, selectedDay, 'B');
+        const statusTopoEl = document.getElementById('status-operacional-topo');
+        if (statusTopoEl) {
+          if (atrasosHojeB.length === 0) {
+            statusTopoEl.innerHTML = `<span class="badge bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 font-mono-code">● OPERAÇÃO NORMAL • 13:20</span>`;
+          } else {
+            statusTopoEl.innerHTML = `<button type="button" onclick="irParaEscalaReal()" class="badge bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition cursor-pointer font-mono-code">● ${atrasosHojeB.length} ALTERAÇÃO PÓS-13:20 • VER ↓</button>`;
+          }
+        }
+        renderEscalaRealTurnoB(alocacoesDia, dow);
       }
 
       const f = FRASES[(selectedDay - 1) % FRASES.length];
@@ -1801,8 +2020,11 @@
     }
   }
 
-  // ===== ESCALA REAL DO DIA (PÓS-05:00 - TURNO A) =====
+  // ===== ESCALA REAL DO DIA (TURNO A PÓS-05:00 & TURNO B PÓS-13:20) =====
   const FILA_PRIORIDADE_ATRASO = ["GRU-04", "R2", "R1", "GRU-13", "GRU-11", "GRU-10", "GRU-01"];
+  const FILA_PRIORIDADE_ATRASO_B = ["SEM_MAQUINA", "APOIO", "G13", "G4", "R4", "R3", "G1", "R2", "G2", "G11"];
+  const TURNO_B_INICIO = "13:20";
+  const TURNO_B_TOLERANCIA_LIMITE = "13:35";
 
   function formatarNomePosto(codigo) {
     if (!codigo) return '—';
@@ -1811,14 +2033,27 @@
     return codigo;
   }
 
-  function getEscalaRealKey(mesKey, dia) {
-    return `escala_real_${mesKey}_${String(dia).padStart(2, '0')}`;
+  function formatarNomePostoTurnoB(codigo) {
+    if (!codigo) return '—';
+    if (codigo === 'SEM_MAQUINA') return 'Sem máquina';
+    if (codigo === 'APOIO') return 'Apoio s/ rend.';
+    if (codigo === 'G2T') return 'G.2 ⚡ (Forte)';
+    if (codigo === 'G2') return 'G.2 🟡 (Sem Taag)';
+    if (codigo === 'G4') return 'G.4 (Sem Taag)';
+    if (codigo === 'BARRADO') return 'Não autorizado';
+    if (/^G\d+$/.test(codigo)) return 'G.' + codigo.slice(1);
+    return codigo;
   }
 
-  function carregarAtrasosDia(mesKey, dia) {
+  function getEscalaRealKey(mesKey, dia, turno = 'A') {
+    const prefix = turno === 'B' ? 'escala_real_B_' : 'escala_real_';
+    return `${prefix}${mesKey}_${String(dia).padStart(2, '0')}`;
+  }
+
+  function carregarAtrasosDia(mesKey, dia, turno = 'A') {
     try {
       if (typeof localStorage === 'undefined') return [];
-      const raw = localStorage.getItem(getEscalaRealKey(mesKey, dia));
+      const raw = localStorage.getItem(getEscalaRealKey(mesKey, dia, turno));
       const parsed = raw ? JSON.parse(raw) : [];
       return Array.isArray(parsed) ? parsed : [];
     } catch (e) {
@@ -1826,13 +2061,13 @@
     }
   }
 
-  function salvarAtrasosDia(mesKey, dia, registros) {
+  function salvarAtrasosDia(mesKey, dia, registros, turno = 'A') {
     try {
       if (typeof localStorage === 'undefined') return;
       if (!registros || registros.length === 0) {
-        localStorage.removeItem(getEscalaRealKey(mesKey, dia));
+        localStorage.removeItem(getEscalaRealKey(mesKey, dia, turno));
       } else {
-        localStorage.setItem(getEscalaRealKey(mesKey, dia), JSON.stringify(registros));
+        localStorage.setItem(getEscalaRealKey(mesKey, dia, turno), JSON.stringify(registros));
       }
     } catch (e) {
       // ignora erro de armazenamento
@@ -1931,10 +2166,158 @@
     return { postoParaColab, postoOficial, colabParaPosto, atrasadosMap, promovidosMap, logs };
   }
 
-  function atualizarPreviewAtraso() {
+  function calcularEscalaRealTurnoB(alocacoesDia, registros) {
+    const postoParaColab = {};
+    const postoOficial = {};
+    const colabParaPosto = {};
+
+    (alocacoesDia || []).forEach(item => {
+      if (!item || !item.codigo || item.codigo === 'F') return;
+      postoParaColab[item.codigo] = item.nome;
+      postoOficial[item.codigo] = item.nome;
+      colabParaPosto[item.nome] = item.codigo;
+    });
+
+    const atrasadosMap = {};
+    const promovidosMap = {};
+    const barradosList = [];
+    const logs = [];
+    const idxR4 = FILA_PRIORIDADE_ATRASO_B.indexOf('R4');
+
+    (registros || []).forEach(reg => {
+      const nome = reg.nome;
+      const horario = reg.horario || '13:25';
+      const foraTolerancia = horario > TURNO_B_TOLERANCIA_LIMITE;
+      const naoAutorizado = Boolean(reg.naoAutorizado && foraTolerancia);
+      const postoAtualAtrasado = colabParaPosto[nome];
+      if (!postoAtualAtrasado) return;
+
+      atrasadosMap[nome] = { horario, foraTolerancia, naoAutorizado };
+
+      if (postoAtualAtrasado === 'SEM_MAQUINA' || postoAtualAtrasado === 'APOIO') {
+        if (naoAutorizado) {
+          delete postoParaColab[postoAtualAtrasado];
+          colabParaPosto[nome] = 'BARRADO';
+          barradosList.push({ nome, horario, postoOrigem: postoAtualAtrasado, postoVago: postoAtualAtrasado });
+        }
+        logs.push({
+          nome,
+          horario,
+          foraTolerancia,
+          naoAutorizado,
+          postoOrigem: postoAtualAtrasado,
+          postoDestino: naoAutorizado ? 'BARRADO' : postoAtualAtrasado,
+          substituto: null,
+          trocou: false
+        });
+        return;
+      }
+
+      const idxAtrasado = FILA_PRIORIDADE_ATRASO_B.indexOf(postoAtualAtrasado);
+      let postoDoador = null;
+
+      for (let i = 0; i < FILA_PRIORIDADE_ATRASO_B.length; i++) {
+        const candidato = FILA_PRIORIDADE_ATRASO_B[i];
+        if (candidato === postoAtualAtrasado) continue;
+        if (idxAtrasado !== -1 && i <= idxAtrasado) continue;
+        // R5 é mais dispensável que R4: só puxa quem está antes de R4 (Sem máquina, Apoio, G13, G4)
+        if (postoAtualAtrasado === 'R5' && idxR4 !== -1 && i >= idxR4) continue;
+        const ocupante = postoParaColab[candidato];
+        if (ocupante && !atrasadosMap[ocupante]) {
+          postoDoador = candidato;
+          break;
+        }
+      }
+
+      if (postoDoador) {
+        const substituto = postoParaColab[postoDoador];
+        postoParaColab[postoAtualAtrasado] = substituto;
+        colabParaPosto[substituto] = postoAtualAtrasado;
+        promovidosMap[substituto] = { de: postoDoador, para: postoAtualAtrasado };
+
+        if (naoAutorizado) {
+          delete postoParaColab[postoDoador];
+          colabParaPosto[nome] = 'BARRADO';
+          barradosList.push({ nome, horario, postoOrigem: postoAtualAtrasado, postoVago: postoDoador });
+        } else {
+          postoParaColab[postoDoador] = nome;
+          colabParaPosto[nome] = postoDoador;
+        }
+
+        logs.push({
+          nome,
+          horario,
+          foraTolerancia,
+          naoAutorizado,
+          postoOrigem: postoAtualAtrasado,
+          postoDestino: naoAutorizado ? 'BARRADO' : postoDoador,
+          postoVago: naoAutorizado ? postoDoador : null,
+          substituto,
+          trocou: true
+        });
+      } else {
+        if (naoAutorizado) {
+          delete postoParaColab[postoAtualAtrasado];
+          colabParaPosto[nome] = 'BARRADO';
+          barradosList.push({ nome, horario, postoOrigem: postoAtualAtrasado, postoVago: postoAtualAtrasado });
+        }
+        logs.push({
+          nome,
+          horario,
+          foraTolerancia,
+          naoAutorizado,
+          postoOrigem: postoAtualAtrasado,
+          postoDestino: naoAutorizado ? 'BARRADO' : postoAtualAtrasado,
+          postoVago: naoAutorizado ? postoAtualAtrasado : null,
+          substituto: null,
+          trocou: false
+        });
+      }
+    });
+
+    return { postoParaColab, postoOficial, colabParaPosto, atrasadosMap, promovidosMap, barradosList, logs };
+  }
+
+  function atualizarToleranciaUI(horario) {
+    const box = document.getElementById('atraso-tolerancia-box');
+    if (!box) return;
+    if (!(activeTurno === 'B' && activeEscalaKey === '2027-01')) {
+      box.classList.add('hidden');
+      box.innerHTML = '';
+      return;
+    }
+
+    const foraTolerancia = (horario || '13:25') > TURNO_B_TOLERANCIA_LIMITE;
+    const prevNaoAut = Boolean(document.getElementById('atraso-nao-autorizado')?.checked);
+    box.classList.remove('hidden');
+
+    if (!foraTolerancia) {
+      box.className = 'flex items-center justify-between flex-wrap gap-2 text-xs rounded-lg px-3 py-2 border border-emerald-500/30 bg-emerald-500/10 text-emerald-300';
+      box.innerHTML = `
+        <span>✅ <strong>${horario || '13:25'}</strong> — Dentro da tolerância de 15 min (até 13:35). Aplica prioridade de troca.</span>
+        <span class="badge bg-emerald-500/20 text-emerald-200 text-[10px]">Tol. 13:35</span>
+      `;
+    } else {
+      box.className = 'flex items-center justify-between flex-wrap gap-2 text-xs rounded-lg px-3 py-2 border border-red-500/40 bg-red-500/10 text-red-200';
+      box.innerHTML = `
+        <span>⚠️ <strong>${horario}</strong> — Fora da tolerância (&gt; 13:35). Sujeito a <strong>advertência</strong> e possível não autorização.</span>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer bg-black/40 border border-red-500/40 rounded-md px-2 py-1 text-[11px] font-semibold text-red-200">
+          <input type="checkbox" id="atraso-nao-autorizado" ${prevNaoAut ? 'checked' : ''} onchange="atualizarPreviewAtraso(true)" class="accent-red-500 cursor-pointer">
+          <span>🚫 Não autorizar entrada</span>
+        </label>
+      `;
+    }
+  }
+
+  function atualizarPreviewAtraso(skipTolRebuild) {
     const sel = document.getElementById('atraso-colaborador');
     const previewEl = document.getElementById('atraso-preview');
     if (!sel || !previewEl) return;
+
+    const horarioInput = document.getElementById('atraso-horario');
+    const isTurnoBJan = activeTurno === 'B' && activeEscalaKey === '2027-01';
+    const horario = horarioInput ? (horarioInput.value || (isTurnoBJan ? '13:25' : '05:15')) : (isTurnoBJan ? '13:25' : '05:15');
+    if (!skipTolRebuild) atualizarToleranciaUI(horario);
 
     const nome = sel.value;
     if (!nome) {
@@ -1942,11 +2325,35 @@
       return;
     }
 
+    if (isTurnoBJan) {
+      const alocacoesDia = TURNO_B_JAN.map(c => ({ nome: c.nome, codigo: c.postos[selectedDay - 1] || 'F' }));
+      const registros = carregarAtrasosDia(activeEscalaKey, selectedDay, 'B');
+      const naoAutorizado = horario > TURNO_B_TOLERANCIA_LIMITE && Boolean(document.getElementById('atraso-nao-autorizado')?.checked);
+      const simulado = calcularEscalaRealTurnoB(alocacoesDia, [...registros, { nome, horario, naoAutorizado }]);
+      const ultimoLog = simulado.logs[simulado.logs.length - 1];
+      if (!ultimoLog) {
+        previewEl.textContent = '';
+        return;
+      }
+      if (ultimoLog.naoAutorizado) {
+        if (ultimoLog.trocou) {
+          previewEl.innerHTML = `🚫 <span class="text-red-300 font-semibold">Prévia (Entrada não autorizada):</span> <strong>${ultimoLog.substituto}</strong> (${formatarNomePostoTurnoB(ultimoLog.postoVago)}) assume <strong>${formatarNomePostoTurnoB(ultimoLog.postoOrigem)}</strong>; <strong>${ultimoLog.nome}</strong> não autorizado (${formatarNomePostoTurnoB(ultimoLog.postoVago)} fica vago).`;
+        } else {
+          previewEl.innerHTML = `🚫 <span class="text-red-300 font-semibold">Prévia (Entrada não autorizada):</span> <strong>${ultimoLog.nome}</strong> barrado após 13:35; <strong>${formatarNomePostoTurnoB(ultimoLog.postoOrigem)}</strong> fica sem operador.`;
+        }
+      } else if (ultimoLog.trocou) {
+        const avisoAdv = ultimoLog.foraTolerancia ? ' <span class="text-red-300 font-bold">(⚠️ Advertência &gt;13:35)</span>' : '';
+        previewEl.innerHTML = `💡 <span class="text-amber-300 font-semibold">Prévia da cascata (Turno B):</span> <strong>${ultimoLog.substituto}</strong> (${formatarNomePostoTurnoB(ultimoLog.postoDestino)}) assume <strong>${formatarNomePostoTurnoB(ultimoLog.postoOrigem)}</strong> → <strong>${ultimoLog.nome}</strong> vai para <strong>${formatarNomePostoTurnoB(ultimoLog.postoDestino)}</strong>.${avisoAdv}`;
+      } else {
+        const avisoAdv = ultimoLog.foraTolerancia ? ' <span class="text-red-300 font-bold">(⚠️ Advertência &gt;13:35)</span>' : '';
+        previewEl.innerHTML = `💡 <span class="text-zinc-300 font-semibold">Prévia:</span> <strong>${ultimoLog.nome}</strong> permanece em <strong>${formatarNomePostoTurnoB(ultimoLog.postoOrigem)}</strong> (fim da fila / sem substituto abaixo).${avisoAdv}`;
+      }
+      return;
+    }
+
     const currentRes = getActiveRes();
     const day = currentRes.allDays[selectedDay - 1];
-    const registros = carregarAtrasosDia(activeEscalaKey, selectedDay);
-    const horarioInput = document.getElementById('atraso-horario');
-    const horario = horarioInput ? horarioInput.value || '05:15' : '05:15';
+    const registros = carregarAtrasosDia(activeEscalaKey, selectedDay, 'A');
 
     const simulado = calcularEscalaReal(day, [...registros, { nome, horario }]);
     const ultimoLog = simulado.logs[simulado.logs.length - 1];
@@ -1963,32 +2370,179 @@
   }
 
   function registrarAtraso() {
-    if (activeTurno !== 'A') return;
+    const isTurnoBJan = activeTurno === 'B' && activeEscalaKey === '2027-01';
+    if (activeTurno !== 'A' && !isTurnoBJan) return;
     const sel = document.getElementById('atraso-colaborador');
     const horarioInput = document.getElementById('atraso-horario');
     if (!sel || !sel.value) return;
 
     const nome = sel.value;
-    const horario = (horarioInput && horarioInput.value) ? horarioInput.value : '05:15';
-    const registros = carregarAtrasosDia(activeEscalaKey, selectedDay);
+    const turnoKey = isTurnoBJan ? 'B' : 'A';
+    const horario = (horarioInput && horarioInput.value) ? horarioInput.value : (isTurnoBJan ? '13:25' : '05:15');
+    const registros = carregarAtrasosDia(activeEscalaKey, selectedDay, turnoKey);
     if (registros.some(r => r.nome === nome)) return;
 
-    registros.push({ nome, horario });
-    salvarAtrasosDia(activeEscalaKey, selectedDay, registros);
+    const novoReg = { nome, horario };
+    if (isTurnoBJan && horario > TURNO_B_TOLERANCIA_LIMITE) {
+      novoReg.naoAutorizado = Boolean(document.getElementById('atraso-nao-autorizado')?.checked);
+    }
+
+    registros.push(novoReg);
+    salvarAtrasosDia(activeEscalaKey, selectedDay, registros, turnoKey);
     render();
   }
 
   function desfazerUltimoAtraso() {
-    const registros = carregarAtrasosDia(activeEscalaKey, selectedDay);
+    const turnoKey = (activeTurno === 'B' && activeEscalaKey === '2027-01') ? 'B' : 'A';
+    const registros = carregarAtrasosDia(activeEscalaKey, selectedDay, turnoKey);
     if (!registros.length) return;
     registros.pop();
-    salvarAtrasosDia(activeEscalaKey, selectedDay, registros);
+    salvarAtrasosDia(activeEscalaKey, selectedDay, registros, turnoKey);
     render();
   }
 
   function limparAtrasosDia() {
-    salvarAtrasosDia(activeEscalaKey, selectedDay, []);
+    const turnoKey = (activeTurno === 'B' && activeEscalaKey === '2027-01') ? 'B' : 'A';
+    salvarAtrasosDia(activeEscalaKey, selectedDay, [], turnoKey);
     render();
+  }
+
+  function renderEscalaRealTurnoB(alocacoesDia, dow) {
+    const statusEl = document.getElementById('escala-real-status');
+    const sel = document.getElementById('atraso-colaborador');
+    const acoesEl = document.getElementById('atraso-acoes-extras');
+    const logEl = document.getElementById('escala-real-log');
+    const gridEl = document.getElementById('escala-real-grid');
+    const regraBEl = document.getElementById('escala-real-regra-b');
+    const subHorEl = document.getElementById('escala-real-subhorario');
+    const descEl = document.getElementById('escala-real-desc');
+    const gridTitEl = document.getElementById('escala-real-grid-titulo');
+    const horarioInput = document.getElementById('atraso-horario');
+    if (!statusEl || !sel || !logEl || !gridEl) return;
+
+    if (regraBEl) regraBEl.classList.remove('hidden');
+    if (subHorEl) subHorEl.textContent = '(Pós-13:20 • Turno B)';
+    if (descEl) {
+      descEl.innerHTML = 'A Escala Oficial acima não é alterada. Registre aqui atrasos no Turno B (início 13:20, tolerância 15 min até <span class="text-amber-300 font-medium">13:35</span>) seguindo a preferência oficial 1 → 10.';
+    }
+    if (gridTitEl) gridTitEl.textContent = 'Posições Reais Após as 13:20 (Turno B)';
+    if (horarioInput && (!horarioInput.value || horarioInput.value < '10:00')) {
+      horarioInput.value = '13:25';
+    }
+
+    const registros = carregarAtrasosDia(activeEscalaKey, selectedDay, 'B');
+    const calc = calcularEscalaRealTurnoB(alocacoesDia, registros);
+
+    if (registros.length === 0) {
+      statusEl.className = 'badge bg-emerald-500/15 text-emerald-400 text-xs font-semibold whitespace-nowrap self-start sm:self-center';
+      statusEl.textContent = '✅ Sem atrasos registrados';
+    } else {
+      statusEl.className = 'badge bg-amber-500/20 text-amber-300 text-xs font-semibold whitespace-nowrap self-start sm:self-center';
+      statusEl.textContent = `⚠️ ${registros.length} atraso${registros.length > 1 ? 's' : ''} registrado${registros.length > 1 ? 's' : ''}`;
+    }
+
+    if (acoesEl) {
+      if (registros.length > 0) acoesEl.classList.remove('hidden');
+      else acoesEl.classList.add('hidden');
+    }
+
+    const ordemSelectB = ["G6", "G8", "G2T", "G5", "G10", "R1", "R5", "G11", "G2", "R2", "G1", "R3", "R4", "G4", "G13", "APOIO", "SEM_MAQUINA"];
+    const opcoes = [];
+    ordemSelectB.forEach(p => {
+      const pessoa = calc.postoParaColab[p];
+      if (pessoa && !calc.atrasadosMap[pessoa]) {
+        opcoes.push({ nome: pessoa, posto: p });
+      }
+    });
+
+    sel.innerHTML = opcoes.length
+      ? opcoes.map(o => `<option value="${o.nome}">${o.nome} (${formatarNomePostoTurnoB(o.posto)})</option>`).join('')
+      : '<option value="">Nenhum colaborador disponível</option>';
+
+    atualizarPreviewAtraso();
+
+    if (calc.logs.length === 0) {
+      logEl.innerHTML = '';
+    } else {
+      logEl.innerHTML = `
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-300/90 mb-1">Registro de Movimentações Pós-13:20</div>
+        ${calc.logs.map((l, idx) => {
+          const boxClass = l.naoAutorizado
+            ? 'bg-red-500/15 border-red-500/40'
+            : (l.foraTolerancia ? 'bg-orange-500/15 border-orange-500/35' : 'bg-amber-500/10 border-amber-500/25');
+          const timeBadgeClass = l.foraTolerancia ? 'bg-red-500/30 text-red-200' : 'bg-amber-500/25 text-amber-200';
+          let msg = '';
+          if (l.naoAutorizado) {
+            msg = l.trocou
+              ? `<strong>${l.nome}</strong> não autorizado (&gt;13:35) na <strong>${formatarNomePostoTurnoB(l.postoOrigem)}</strong> → <strong>${l.substituto}</strong> assumiu <strong>${formatarNomePostoTurnoB(l.postoOrigem)}</strong> (<strong>${formatarNomePostoTurnoB(l.postoVago)}</strong> vago).`
+              : `<strong>${l.nome}</strong> não autorizado (&gt;13:35) — <strong>${formatarNomePostoTurnoB(l.postoOrigem)}</strong> sem operador.`;
+          } else if (l.trocou) {
+            msg = `<strong>${l.nome}</strong> atrasou na <strong>${formatarNomePostoTurnoB(l.postoOrigem)}</strong> → <strong>${l.substituto}</strong> assumiu <strong>${formatarNomePostoTurnoB(l.postoOrigem)}</strong> e <strong>${l.nome}</strong> assumiu <strong>${formatarNomePostoTurnoB(l.postoDestino)}</strong>.${l.foraTolerancia ? ' <span class="badge bg-red-500/20 text-red-300 text-[10px]">⚠️ Advertência (&gt;13:35)</span>' : ''}`;
+          } else {
+            msg = `<strong>${l.nome}</strong> atrasou e permaneceu em <strong>${formatarNomePostoTurnoB(l.postoOrigem)}</strong> (fim da fila).${l.foraTolerancia ? ' <span class="badge bg-red-500/20 text-red-300 text-[10px]">⚠️ Advertência (&gt;13:35)</span>' : ''}`;
+          }
+          return `
+            <div class="flex items-center gap-2 text-xs ${boxClass} border rounded-lg px-3 py-2">
+              <span class="badge ${timeBadgeClass} font-mono">${l.horario}</span>
+              <div class="flex-1 text-zinc-200">${msg}</div>
+              <span class="text-[10px] text-zinc-500">#${idx + 1}</span>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    const postosExibicaoB = ["G6", "G8", "G2T", "G5", "G10", "G11", "G2", "G1", "G4", "G13", "R1", "R2", "R3", "R4", "R5", "APOIO", "SEM_MAQUINA"];
+    const cards = postosExibicaoB.map(p => {
+      const oficial = calc.postoOficial[p];
+      const real = calc.postoParaColab[p];
+      if (!oficial && !real) return '';
+
+      const infoPosto = getTurnoBPostoInfo(p);
+      const mudou = oficial !== real;
+      const atrasoInfo = real && calc.atrasadosMap[real];
+      const promovidoAqui = real && calc.promovidosMap[real];
+
+      let borderClass = 'border-[var(--border)] bg-[#18181b]/60';
+      let tagHtml = '<span class="text-[10px] text-zinc-500">Sem alteração</span>';
+
+      if (!real) {
+        borderClass = 'border-red-500/40 bg-red-500/10';
+        tagHtml = `<span class="badge bg-red-500/20 text-red-300 text-[10px]">⚠️ Vago (era ${oficial})</span>`;
+      } else if (atrasoInfo) {
+        borderClass = atrasoInfo.foraTolerancia ? 'border-red-500/50 bg-red-500/15' : 'border-red-500/40 bg-red-500/10';
+        const origem = calc.logs.find(l => l.nome === real)?.postoOrigem;
+        const advTag = atrasoInfo.foraTolerancia ? ' • Adv.' : '';
+        tagHtml = `<span class="badge bg-red-500/20 text-red-300 text-[10px]">⏰ Atrasou ${atrasoInfo.horario}${advTag}${mudou && origem ? ` (era ${formatarNomePostoTurnoB(origem)})` : ''}</span>`;
+      } else if (promovidoAqui) {
+        borderClass = 'border-amber-500/40 bg-amber-500/10';
+        tagHtml = `<span class="badge bg-amber-500/20 text-amber-300 text-[10px]">🔄 Subiu de ${formatarNomePostoTurnoB(promovidoAqui.de)}</span>`;
+      }
+
+      return `
+        <div class="rounded-lg border ${borderClass} px-3 py-2 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="badge ${infoPosto.badgeClass} text-[11px] font-mono min-w-[3.2rem] justify-center">${infoPosto.shortLabel}</span>
+            <span class="font-medium text-sm ${real ? 'text-white' : 'text-red-300 italic'} truncate">${real || 'Vago'}</span>
+          </div>
+          ${tagHtml}
+        </div>
+      `;
+    }).filter(Boolean);
+
+    (calc.barradosList || []).forEach(b => {
+      cards.push(`
+        <div class="rounded-lg border border-red-500/50 bg-red-500/15 px-3 py-2 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="badge bg-red-500/30 text-red-200 border border-red-500/50 text-[11px] font-mono">🚫 BARRADO</span>
+            <span class="font-medium text-sm text-red-200 truncate">${b.nome}</span>
+          </div>
+          <span class="badge bg-red-500/20 text-red-300 text-[10px]">${b.horario} • Não autorizado (era ${formatarNomePostoTurnoB(b.postoOrigem)})</span>
+        </div>
+      `);
+    });
+
+    gridEl.innerHTML = cards.join('');
   }
 
   function renderEscalaReal(day, dow) {
@@ -1997,9 +2551,26 @@
     const acoesEl = document.getElementById('atraso-acoes-extras');
     const logEl = document.getElementById('escala-real-log');
     const gridEl = document.getElementById('escala-real-grid');
+    const regraBEl = document.getElementById('escala-real-regra-b');
+    const tolBoxEl = document.getElementById('atraso-tolerancia-box');
+    const subHorEl = document.getElementById('escala-real-subhorario');
+    const descEl = document.getElementById('escala-real-desc');
+    const gridTitEl = document.getElementById('escala-real-grid-titulo');
+    const horarioInput = document.getElementById('atraso-horario');
     if (!statusEl || !sel || !logEl || !gridEl) return;
 
-    const registros = carregarAtrasosDia(activeEscalaKey, selectedDay);
+    if (regraBEl) regraBEl.classList.add('hidden');
+    if (tolBoxEl) tolBoxEl.classList.add('hidden');
+    if (subHorEl) subHorEl.textContent = '(Pós-05:00)';
+    if (descEl) {
+      descEl.innerHTML = 'A Escala Oficial acima não é alterada. Registre aqui apenas atrasos após as 05:00 — prioridade de troca: <span class="text-amber-300 font-medium">G4 → R2 → R1 → G13 → G11 → G10 → G1</span> (quem atrasa vai para o fim da fila).';
+    }
+    if (gridTitEl) gridTitEl.textContent = 'Posições Reais Após as 05:00';
+    if (horarioInput && horarioInput.value && horarioInput.value >= '10:00') {
+      horarioInput.value = '05:15';
+    }
+
+    const registros = carregarAtrasosDia(activeEscalaKey, selectedDay, 'A');
     const calc = calcularEscalaReal(day, registros);
 
     if (registros.length === 0) {
@@ -2257,7 +2828,9 @@
     }
 
     if (activeTurno === 'B') {
-      const colabPostos = TURNO_B_POSTOS.find(c => c.nome === nome) || TURNO_B_POSTOS[0];
+      const isJan2027 = activeEscalaKey === '2027-01';
+      const fonteTurnoB = isJan2027 ? TURNO_B_JAN : TURNO_B_POSTOS;
+      const colabPostos = fonteTurnoB.find(c => c.nome === nome) || fonteTurnoB[0];
       let fixedCount = 0;
       let rendApoioCount = 0;
       const bDaysInfo = [];
@@ -2268,7 +2841,7 @@
         const dow = getDowCurrent(d);
         const code = colabPostos ? (colabPostos.postos[d-1] || 'F') : (colab.dias[d-1] === 'F' ? 'F' : '1');
         const info = getTurnoBPostoInfo(code);
-        const isFoto = d >= 7 && d <= 12;
+        const isFoto = !isJan2027 && d >= 7 && d <= 12;
         
         if (code === 'F') {
           bFolgaCount++;
@@ -2277,7 +2850,7 @@
           });
         } else {
           bTrabCount++;
-          if (info.tipo === 'maquina') fixedCount++;
+          if (info.tipo === 'maquina' || info.tipo === 'terminal') fixedCount++;
           else rendApoioCount++;
           
           bDaysInfo.push({
@@ -2430,14 +3003,16 @@
     }
 
     if (activeTurno === 'B') {
-      tbody.innerHTML = TURNO_B_POSTOS.map(colab => {
+      const isJan2027 = activeEscalaKey === '2027-01';
+      const fonteTurnoB = isJan2027 ? TURNO_B_JAN : TURNO_B_POSTOS;
+      tbody.innerHTML = fonteTurnoB.map(colab => {
         const nome = colab.nome;
         const trabDays = colab.postos.filter(x => x !== "F").length;
         const cells = [];
         for(let d=1; d<=totalDias; d++) {
           const code = colab.postos[d-1] || 'F';
           const info = getTurnoBPostoInfo(code);
-          const isFoto = d >= 7 && d <= 12;
+          const isFoto = !isJan2027 && d >= 7 && d <= 12;
           
           cells.push(`
             <td class="p-1 text-center border-r border-[var(--border)]/30 ${isFoto ? 'bg-amber-500/5' : ''}" title="${nome} - Dia ${d}: ${info.label}">
