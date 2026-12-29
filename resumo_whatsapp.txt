@@ -1,14 +1,14 @@
 📊 *RELATÓRIO OPERACIONAL GRU - ONEBOSS*
-📅 *Data:* 29/12/2026 (28 dias de operação)
+📅 *Data:* 29/12/2026 (29 dias de operação)
 ━━━━━━━━━━━━━━━━━━━━━
 
 *🌅 TURNO A (Manhã)*
-💰 Fat: R$ 619.325,00 | 🧳 Malas: 4014
-🥇 *WILSON*: R$ 80.920,00 (474 malas)
-🥈 *RICARDO LIMA*: R$ 58.466,00 (353 malas)
-🥉 *DALTON DUARTE*: R$ 54.917,00 (300 malas)
-▫️ *DANILO PEREIRA*: R$ 52.990,00 (294 malas)
-▫️ *PEDRO HENRIQUE DA SILVA SANTOS*: R$ 48.279,00 (268 malas)
+💰 Fat: R$ 635.736,00 | 🧳 Malas: 4099
+🥇 *WILSON*: R$ 81.967,00 (481 malas)
+🥈 *RICARDO LIMA*: R$ 60.686,00 (363 malas)
+🥉 *DANILO PEREIRA*: R$ 58.979,00 (325 malas)
+▫️ *DALTON DUARTE*: R$ 57.395,00 (312 malas)
+▫️ *RODRIGO SILVA*: R$ 49.913,00 (293 malas)
 
 *☀️ TURNO B (Tarde)*
 💰 Fat: R$ 1.054.177,00 | 🧳 Malas: 6757
@@ -19,17 +19,17 @@
 ▫️ *WALKER SANTOS*: R$ 80.356,00 (523 malas)
 
 *🌙 TURNO D (Madrugada)*
-💰 Fat: R$ 174.982,00 | 🧳 Malas: 999
+💰 Fat: R$ 179.220,00 | 🧳 Malas: 1021
 🥇 *GABRIEL DONADELLO*: R$ 26.787,00 (166 malas)
 🥈 *ELTON GIMENES*: R$ 21.093,00 (111 malas)
 🥉 *ISRAEL LUCAS*: R$ 18.718,00 (103 malas)
+▫️ *GABRIEL DONADELLOD2*: R$ 18.385,00 (98 malas)
 ▫️ *WILLY SILVA*: R$ 17.124,00 (97 malas)
-▫️ *GABRIEL DONADELLOD2*: R$ 16.932,00 (91 malas)
 
 ━━━━━━━━━━━━━━━━━━━━━
 🎯 *TOTAL GERAL ACUMULADO*
-💵 *Faturamento Total:* R$ 1.848.484,00
-🧳 *Total de Malas:* 11770
-💳 *Lançamentos:* 12831
+💵 *Faturamento Total:* R$ 1.869.133,00
+🧳 *Total de Malas:* 11877
+💳 *Lançamentos:* 12956
 
 🚀 *Equipe Protecbag GRU*
