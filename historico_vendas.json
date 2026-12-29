@@ -4,15 +4,15 @@
     "mesNome": "Dezembro",
     "ano": 2026,
     "periodo": "Dezembro / 2026",
-    "faturamentoTotal": 1869133,
-    "totalMalas": 11877,
-    "totalLinhas": 12956,
+    "faturamentoTotal": 1871351,
+    "totalMalas": 11893,
+    "totalLinhas": 12972,
     "diasOperacao": 29,
     "totalDiasMes": 31,
     "turnos": {
       "A": {
-        "fat": 635736.0,
-        "malas": 4099
+        "fat": 637954.0,
+        "malas": 4115
       },
       "B": {
         "fat": 1054177.0,
@@ -138,19 +138,19 @@
       },
       {
         "pos": 15,
+        "nome": "danilo pereira",
+        "turno": "A",
+        "fat": 60421,
+        "malas": 333,
+        "media": 181.44
+      },
+      {
+        "pos": 16,
         "nome": "kaique mendes",
         "turno": "B",
         "fat": 60158,
         "malas": 355,
         "media": 169.46
-      },
-      {
-        "pos": 16,
-        "nome": "danilo pereira",
-        "turno": "A",
-        "fat": 58979,
-        "malas": 325,
-        "media": 181.47
       },
       {
         "pos": 17,
@@ -164,9 +164,9 @@
         "pos": 18,
         "nome": "Dalton Duarte",
         "turno": "A",
-        "fat": 57395,
-        "malas": 312,
-        "media": 183.96
+        "fat": 57574,
+        "malas": 313,
+        "media": 183.94
       },
       {
         "pos": 19,
@@ -188,9 +188,9 @@
         "pos": 21,
         "nome": "lucas trindade",
         "turno": "A",
-        "fat": 45643,
-        "malas": 264,
-        "media": 172.89
+        "fat": 45842,
+        "malas": 265,
+        "media": 172.99
       },
       {
         "pos": 22,
@@ -204,9 +204,9 @@
         "pos": 23,
         "nome": "kauan geraldo",
         "turno": "A",
-        "fat": 40926,
-        "malas": 302,
-        "media": 135.52
+        "fat": 41324,
+        "malas": 308,
+        "media": 134.17
       },
       {
         "pos": 24,
@@ -386,8 +386,8 @@
       }
     ],
     "dataTurno": "29/12/2026",
-    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-29 12-30-34.xlsx",
-    "atualizadoEm": "29/12/2026 12:31"
+    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-29 13-04-29.xlsx",
+    "atualizadoEm": "29/12/2026 13:04"
   },
   "2025-12": {
     "chaveMes": "2025-12",
