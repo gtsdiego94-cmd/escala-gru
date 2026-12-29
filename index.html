@@ -605,6 +605,11 @@
         remaining.forEach((personName, idx) => {
           if (idx < postosRestantesDez.length) {
             const pos = postosRestantesDez[idx];
+            if (pos === "GRU-04" || pos === "GRU-13") {
+              dayResult.apoio.push(personName);
+              lastPos[personName] = "APOIO";
+              return;
+            }
             if (pos === "R1") dayResult.r1 = personName;
             else if (pos === "R2") dayResult.r2 = personName;
             else dayResult.postos[pos] = personName;
@@ -634,6 +639,10 @@
         avail.forEach((person,i)=>{
           if(i<positionOrder.length){
             const pos=positionOrder[i];
+            if (pos === "GRU-04" || pos === "GRU-13") {
+              dayResult.apoio.push(person.nome);
+              return;
+            }
             if(pos==="R1") dayResult.r1=person.nome;
             else if(pos==="R2") dayResult.r2=person.nome;
             else dayResult.postos[pos]=person.nome;
@@ -768,7 +777,7 @@
             <div id="apoio"></div>
             <div class="mt-3 pt-3 border-t border-[var(--border)]/40 flex items-center justify-between gap-2 text-[11px] text-[#64748b]">
               <span class="font-semibold uppercase tracking-wider">Desativadas:</span>
-              <span class="font-mono-code">G3 • G7 • G9 • G12</span>
+              <span class="font-mono-code">G3 • G4 • G7 • G9 • G12 • G13</span>
             </div>
           </div>
         </div>
@@ -829,7 +838,7 @@
               <span>⏱️</span> Escala Real do Dia <span id="escala-real-subhorario" class="text-xs font-normal text-[var(--muted-foreground)]">(Pós-05:00)</span>
             </h2>
             <p id="escala-real-desc" class="text-xs text-[var(--muted-foreground)] mt-0.5">
-              A Escala Oficial acima não é alterada. Registre aqui apenas atrasos após as 05:00 — prioridade de troca: <span class="text-amber-300 font-medium">G4 → R2 → R1 → G13 → G11 → G10 → G1</span> (quem atrasa vai para o fim da fila).
+              A Escala Oficial acima não é alterada. Registre aqui apenas atrasos após as 05:00 — prioridade de troca: <span class="text-amber-300 font-medium">R2 → R1 → G11 → G10 → G1</span> (quem atrasa vai para o fim da fila; G4 e G13 desativadas seguem no Apoio).
             </p>
           </div>
           <span id="escala-real-status" class="badge bg-zinc-800 text-zinc-300 text-xs font-semibold whitespace-nowrap self-start sm:self-center"></span>
@@ -1001,7 +1010,7 @@
           <span class="badge bg-red-500/20 text-red-400">G06/G08/G02 Forte</span>
           <span class="badge bg-orange-500/20 text-orange-400">R1/R2 Rendição</span>
           <span class="badge bg-yellow-500/20 text-yellow-400">G05/G10 Média</span>
-          <span class="badge bg-blue-500/20 text-blue-400">G01/G04/G13 Fraca</span>
+          <span class="badge bg-blue-500/20 text-blue-400">G01/G10 Fraca</span>
           <span class="badge bg-emerald-500/20 text-emerald-400">G11 Apoio</span>
           <span class="badge bg-green-500/20 text-green-400">AP Apoio Volante</span>
           <span class="badge bg-zinc-800 text-zinc-400">FOLGA</span>
@@ -1106,7 +1115,7 @@
           <span class="badge bg-red-500/15 text-red-400 border border-red-500/25">FORTE +3 (G6/G8)</span>
           <span class="badge bg-orange-500/15 text-orange-400 border border-orange-500/25">RENDIÇÃO +2 (R1/R2)</span>
           <span class="badge bg-amber-500/15 text-amber-300 border border-amber-500/25">MÉDIA +1 (G2/G5)</span>
-          <span class="badge bg-sky-500/15 text-sky-400 border border-sky-500/25">FRACA 0 (G1/G4/G10/G13)</span>
+          <span class="badge bg-sky-500/15 text-sky-400 border border-sky-500/25">FRACA 0 (G1/G10)</span>
           <span class="badge bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">G11 APOIO</span>
           <span class="badge bg-purple-500/15 text-purple-300 border border-purple-500/30">QUINZENA G6/G8 ATIVA</span>
         `;
@@ -1132,7 +1141,7 @@
             <span class="badge bg-red-500/15 text-red-400 border border-red-500/25">FORTE +3 (G6/G8)</span>
             <span class="badge bg-orange-500/15 text-orange-400 border border-orange-500/25">RENDIÇÃO +2 (R1/R2)</span>
             <span class="badge bg-amber-500/15 text-amber-300 border border-amber-500/25">MÉDIA +1 (G2/G5)</span>
-            <span class="badge bg-sky-500/15 text-sky-400 border border-sky-500/25">FRACA 0 (G1/G4/G10/G13)</span>
+            <span class="badge bg-sky-500/15 text-sky-400 border border-sky-500/25">FRACA 0 (G1/G10)</span>
             <span class="badge bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">G11 APOIO</span>
             <span class="badge bg-purple-500/15 text-purple-300 border border-purple-500/30">QUINZENA G6/G8 ATIVA</span>
           `;
@@ -1656,7 +1665,7 @@
         <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Plantão</div>
         <div class="text-xl font-extrabold font-mono-code text-blue-400 mt-1">${WEEKDAY_NAMES[dow].toUpperCase()} • ${String(selectedDay).padStart(2,'0')}/${mesNum}</div></div>`;
 
-    const gruOrder = ["GRU-01","GRU-02","GRU-04","GRU-05","GRU-06","GRU-08","GRU-10","GRU-11","GRU-13"];
+    const gruOrder = ["GRU-01","GRU-02","GRU-05","GRU-06","GRU-08","GRU-10","GRU-11"];
     document.getElementById('postos').innerHTML = gruOrder.map(gru => {
       const cat = getGruCat(gru,dow);
       const s = CAT_STYLE[cat] || CAT_STYLE.fraca;
@@ -2021,7 +2030,7 @@
   }
 
   // ===== ESCALA REAL DO DIA (TURNO A PÓS-05:00 & TURNO B PÓS-13:20) =====
-  const FILA_PRIORIDADE_ATRASO = ["GRU-04", "R2", "R1", "GRU-13", "GRU-11", "GRU-10", "GRU-01"];
+  const FILA_PRIORIDADE_ATRASO = ["R2", "R1", "GRU-11", "GRU-10", "GRU-01"];
   const FILA_PRIORIDADE_ATRASO_B = ["SEM_MAQUINA", "APOIO", "G13", "G4", "R4", "R3", "G1", "R2", "G2", "G11"];
   const TURNO_B_INICIO = "13:20";
   const TURNO_B_TOLERANCIA_LIMITE = "13:35";
@@ -2077,7 +2086,7 @@
   function calcularEscalaReal(day, registros) {
     const postoParaColab = {};
     const postoOficial = {};
-    const postosLista = ["GRU-01","GRU-02","GRU-04","GRU-05","GRU-06","GRU-08","GRU-10","GRU-11","GRU-13"];
+    const postosLista = ["GRU-01","GRU-02","GRU-05","GRU-06","GRU-08","GRU-10","GRU-11"];
 
     postosLista.forEach(gru => {
       if (day.postos[gru]) {
@@ -2563,7 +2572,7 @@
     if (tolBoxEl) tolBoxEl.classList.add('hidden');
     if (subHorEl) subHorEl.textContent = '(Pós-05:00)';
     if (descEl) {
-      descEl.innerHTML = 'A Escala Oficial acima não é alterada. Registre aqui apenas atrasos após as 05:00 — prioridade de troca: <span class="text-amber-300 font-medium">G4 → R2 → R1 → G13 → G11 → G10 → G1</span> (quem atrasa vai para o fim da fila).';
+      descEl.innerHTML = 'A Escala Oficial acima não é alterada. Registre aqui apenas atrasos após as 05:00 — prioridade de troca: <span class="text-amber-300 font-medium">R2 → R1 → G11 → G10 → G1</span> (quem atrasa vai para o fim da fila; G4 e G13 desativadas seguem no Apoio).';
     }
     if (gridTitEl) gridTitEl.textContent = 'Posições Reais Após as 05:00';
     if (horarioInput && horarioInput.value && horarioInput.value >= '10:00') {
@@ -2588,7 +2597,7 @@
 
     // Popula dropdown com colaboradores escalados hoje que ainda não atrasaram
     const opcoes = [];
-    const postosOrdemSelect = ["GRU-06","GRU-08","GRU-02","GRU-05","R1","R2","GRU-01","GRU-04","GRU-10","GRU-11","GRU-13"];
+    const postosOrdemSelect = ["GRU-06","GRU-08","GRU-02","GRU-05","R1","R2","GRU-01","GRU-10","GRU-11"];
     postosOrdemSelect.forEach(p => {
       const pessoa = calc.postoParaColab[p];
       if (pessoa && !calc.atrasadosMap[pessoa]) {
@@ -2629,7 +2638,7 @@
     }
 
     // Renderiza grade real de postos pós-05:00
-    const postosExibicao = ["GRU-06","GRU-08","GRU-02","GRU-05","R1","R2","GRU-01","GRU-04","GRU-10","GRU-11","GRU-13"];
+    const postosExibicao = ["GRU-06","GRU-08","GRU-02","GRU-05","R1","R2","GRU-01","GRU-10","GRU-11"];
     const cards = postosExibicao.map(p => {
       if (p === "GRU-11" && !day.gru11Ativa) return '';
       const oficial = calc.postoOficial[p];
