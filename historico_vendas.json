@@ -4,15 +4,15 @@
     "mesNome": "Dezembro",
     "ano": 2026,
     "periodo": "Dezembro / 2026",
-    "faturamentoTotal": 1922931,
-    "totalMalas": 12238,
-    "totalLinhas": 13364,
+    "faturamentoTotal": 1924939,
+    "totalMalas": 12252,
+    "totalLinhas": 13378,
     "diasOperacao": 30,
     "totalDiasMes": 31,
     "turnos": {
       "A": {
-        "fat": 651430.0,
-        "malas": 4225
+        "fat": 653438.0,
+        "malas": 4239
       },
       "B": {
         "fat": 1086345.0,
@@ -60,9 +60,9 @@
         "pos": 5,
         "nome": "wilson",
         "turno": "A",
-        "fat": 85230,
-        "malas": 500,
-        "media": 170.46
+        "fat": 85588,
+        "malas": 503,
+        "media": 170.16
       },
       {
         "pos": 6,
@@ -132,9 +132,9 @@
         "pos": 14,
         "nome": "danilo pereira",
         "turno": "A",
-        "fat": 63135,
-        "malas": 349,
-        "media": 180.9
+        "fat": 63533,
+        "malas": 351,
+        "media": 181.01
       },
       {
         "pos": 15,
@@ -154,19 +154,19 @@
       },
       {
         "pos": 17,
+        "nome": "Dalton Duarte",
+        "turno": "A",
+        "fat": 60578,
+        "malas": 330,
+        "media": 183.57
+      },
+      {
+        "pos": 18,
         "nome": "kaique mendes",
         "turno": "B",
         "fat": 60577,
         "malas": 358,
         "media": 169.21
-      },
-      {
-        "pos": 18,
-        "nome": "Dalton Duarte",
-        "turno": "A",
-        "fat": 60190,
-        "malas": 327,
-        "media": 184.07
       },
       {
         "pos": 19,
@@ -196,9 +196,9 @@
         "pos": 22,
         "nome": "Victor Costa Domene dos Santos",
         "turno": "A",
-        "fat": 42342,
-        "malas": 245,
-        "media": 172.82
+        "fat": 42858,
+        "malas": 249,
+        "media": 172.12
       },
       {
         "pos": 23,
@@ -244,9 +244,9 @@
         "pos": 28,
         "nome": "eduardo lima",
         "turno": "A",
-        "fat": 26947,
-        "malas": 154,
-        "media": 174.98
+        "fat": 27295,
+        "malas": 156,
+        "media": 174.97
       },
       {
         "pos": 29,
@@ -386,8 +386,8 @@
       }
     ],
     "dataTurno": "30/12/2026",
-    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-30 11-22-39.xlsx",
-    "atualizadoEm": "30/12/2026 11:23"
+    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-30 11-45-01.xlsx",
+    "atualizadoEm": "30/12/2026 11:45"
   },
   "2025-12": {
     "chaveMes": "2025-12",
