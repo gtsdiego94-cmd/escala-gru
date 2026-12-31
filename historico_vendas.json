@@ -4,9 +4,9 @@
     "mesNome": "Dezembro",
     "ano": 2026,
     "periodo": "Dezembro / 2026",
-    "faturamentoTotal": 1993857,
-    "totalMalas": 12720,
-    "totalLinhas": 13891,
+    "faturamentoTotal": 1998606,
+    "totalMalas": 12768,
+    "totalLinhas": 13948,
     "diasOperacao": 31,
     "totalDiasMes": 31,
     "turnos": {
@@ -15,8 +15,8 @@
         "malas": 4400
       },
       "B": {
-        "fat": 1127346.0,
-        "malas": 7235
+        "fat": 1132095.0,
+        "malas": 7283
       },
       "D": {
         "fat": 192001.0,
@@ -36,20 +36,28 @@
         "pos": 2,
         "nome": "Diego Pereira",
         "turno": "B",
-        "fat": 92224,
-        "malas": 538,
-        "media": 171.42
+        "fat": 92442,
+        "malas": 540,
+        "media": 171.19
       },
       {
         "pos": 3,
         "nome": "rafael messias",
         "turno": "B",
-        "fat": 91916,
-        "malas": 525,
-        "media": 175.08
+        "fat": 92115,
+        "malas": 526,
+        "media": 175.12
       },
       {
         "pos": 4,
+        "nome": "Walker Santos",
+        "turno": "B",
+        "fat": 90493,
+        "malas": 602,
+        "media": 150.32
+      },
+      {
+        "pos": 5,
         "nome": "gabriel goncalves",
         "turno": "B",
         "fat": 89707,
@@ -57,7 +65,7 @@
         "media": 150.26
       },
       {
-        "pos": 5,
+        "pos": 6,
         "nome": "wilson",
         "turno": "A",
         "fat": 87160,
@@ -65,20 +73,12 @@
         "media": 170.57
       },
       {
-        "pos": 6,
-        "nome": "Walker Santos",
-        "turno": "B",
-        "fat": 87098,
-        "malas": 585,
-        "media": 148.89
-      },
-      {
         "pos": 7,
         "nome": "vitor viana",
         "turno": "B",
-        "fat": 86232,
-        "malas": 521,
-        "media": 165.51
+        "fat": 86959,
+        "malas": 527,
+        "media": 165.01
       },
       {
         "pos": 8,
@@ -124,9 +124,9 @@
         "pos": 13,
         "nome": "mihael henrique",
         "turno": "B",
-        "fat": 70959,
+        "fat": 71089,
         "malas": 500,
-        "media": 141.92
+        "media": 142.18
       },
       {
         "pos": 14,
@@ -252,9 +252,9 @@
         "pos": 29,
         "nome": "Rafael Lima",
         "turno": "B",
-        "fat": 23720,
+        "fat": 23800,
         "malas": 164,
-        "media": 144.63
+        "media": 145.12
       },
       {
         "pos": 30,
@@ -365,7 +365,7 @@
         "nome": "jose ramos",
         "turno": "A",
         "fat": 0,
-        "malas": 156,
+        "malas": 178,
         "media": 0.0
       },
       {
@@ -386,8 +386,8 @@
       }
     ],
     "dataTurno": "31/12/2026",
-    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-31 17-52-24.xlsx",
-    "atualizadoEm": "31/12/2026 17:52"
+    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-31 18-51-15.xlsx",
+    "atualizadoEm": "31/12/2026 18:51"
   },
   "2025-12": {
     "chaveMes": "2025-12",
