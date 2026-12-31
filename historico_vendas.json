@@ -4,9 +4,9 @@
     "mesNome": "Dezembro",
     "ano": 2026,
     "periodo": "Dezembro / 2026",
-    "faturamentoTotal": 1989281,
-    "totalMalas": 12691,
-    "totalLinhas": 13861,
+    "faturamentoTotal": 1993857,
+    "totalMalas": 12720,
+    "totalLinhas": 13891,
     "diasOperacao": 31,
     "totalDiasMes": 31,
     "turnos": {
@@ -15,8 +15,8 @@
         "malas": 4400
       },
       "B": {
-        "fat": 1122770.0,
-        "malas": 7206
+        "fat": 1127346.0,
+        "malas": 7235
       },
       "D": {
         "fat": 192001.0,
@@ -34,19 +34,19 @@
       },
       {
         "pos": 2,
-        "nome": "rafael messias",
+        "nome": "Diego Pereira",
         "turno": "B",
-        "fat": 91618,
-        "malas": 522,
-        "media": 175.51
+        "fat": 92224,
+        "malas": 538,
+        "media": 171.42
       },
       {
         "pos": 3,
-        "nome": "Diego Pereira",
+        "nome": "rafael messias",
         "turno": "B",
-        "fat": 91130,
-        "malas": 532,
-        "media": 171.3
+        "fat": 91916,
+        "malas": 525,
+        "media": 175.08
       },
       {
         "pos": 4,
@@ -66,19 +66,19 @@
       },
       {
         "pos": 6,
-        "nome": "vitor viana",
+        "nome": "Walker Santos",
         "turno": "B",
-        "fat": 85316,
-        "malas": 514,
-        "media": 165.98
+        "fat": 87098,
+        "malas": 585,
+        "media": 148.89
       },
       {
         "pos": 7,
-        "nome": "Walker Santos",
+        "nome": "vitor viana",
         "turno": "B",
-        "fat": 85029,
-        "malas": 574,
-        "media": 148.13
+        "fat": 86232,
+        "malas": 521,
+        "media": 165.51
       },
       {
         "pos": 8,
@@ -92,9 +92,9 @@
         "pos": 9,
         "nome": "Jose Carlos Guilherme",
         "turno": "B",
-        "fat": 74725,
-        "malas": 437,
-        "media": 171.0
+        "fat": 74924,
+        "malas": 439,
+        "media": 170.67
       },
       {
         "pos": 10,
@@ -386,8 +386,8 @@
       }
     ],
     "dataTurno": "31/12/2026",
-    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-31 16-49-29.xlsx",
-    "atualizadoEm": "31/12/2026 16:50"
+    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-31 17-52-24.xlsx",
+    "atualizadoEm": "31/12/2026 17:52"
   },
   "2025-12": {
     "chaveMes": "2025-12",
