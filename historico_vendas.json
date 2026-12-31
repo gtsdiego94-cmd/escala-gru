@@ -4,9 +4,9 @@
     "mesNome": "Dezembro",
     "ano": 2026,
     "periodo": "Dezembro / 2026",
-    "faturamentoTotal": 1981817,
-    "totalMalas": 12634,
-    "totalLinhas": 13802,
+    "faturamentoTotal": 1983091,
+    "totalMalas": 12642,
+    "totalLinhas": 13810,
     "diasOperacao": 31,
     "totalDiasMes": 31,
     "turnos": {
@@ -15,8 +15,8 @@
         "malas": 4391
       },
       "B": {
-        "fat": 1115306.0,
-        "malas": 7158
+        "fat": 1116580.0,
+        "malas": 7166
       },
       "D": {
         "fat": 192001.0,
@@ -68,17 +68,17 @@
         "pos": 6,
         "nome": "Walker Santos",
         "turno": "B",
-        "fat": 83835,
-        "malas": 568,
-        "media": 147.6
+        "fat": 84830,
+        "malas": 573,
+        "media": 148.05
       },
       {
         "pos": 7,
         "nome": "vitor viana",
         "turno": "B",
-        "fat": 82440,
-        "malas": 497,
-        "media": 165.88
+        "fat": 82719,
+        "malas": 500,
+        "media": 165.44
       },
       {
         "pos": 8,
@@ -386,8 +386,8 @@
       }
     ],
     "dataTurno": "31/12/2026",
-    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-31 14-31-31.xlsx",
-    "atualizadoEm": "31/12/2026 14:32"
+    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-31 14-52-21.xlsx",
+    "atualizadoEm": "31/12/2026 14:52"
   },
   "2025-12": {
     "chaveMes": "2025-12",
