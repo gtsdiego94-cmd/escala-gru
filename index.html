@@ -41,6 +41,7 @@
   </style>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="bi_dados_mes.js"></script>
 </head>
 <body class="bg-[#07090d] text-[#f1f5f9] antialiased p-3 sm:p-5 max-w-7xl mx-auto space-y-4">
 
@@ -64,6 +65,11 @@
       </button>
       <button id="tab-btn-vendas" onclick="switchTab('vendas')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer text-[#94a3b8] hover:text-white hover:bg-[#1e2530]" title="Vendas, Metas & Ranking">
         <span>Vendas</span>
+      </button>
+      <button id="tab-btn-powerbi" onclick="switchTab('powerbi')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer text-[#94a3b8] hover:text-white hover:bg-[#1e2530]" title="Painel Power BI Interativo (Teste)">
+        <span class="text-amber-400">📊</span>
+        <span>Power BI</span>
+        <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-extrabold uppercase tracking-wider hidden md:inline">Teste</span>
       </button>
     </div>
     <div class="flex items-center gap-2 pr-1">
@@ -3109,7 +3115,7 @@
   }
 
   function switchTab(tab) {
-    ['novembro', 'meninas', 'vendas'].forEach(t => {
+    ['novembro', 'meninas', 'vendas', 'powerbi'].forEach(t => {
       const c = document.getElementById(`tab-content-${t}`);
       const b = document.getElementById(`tab-btn-${t}`);
       if (c) c.classList.add('hidden');
@@ -3124,6 +3130,9 @@
     }
     if (tab === 'vendas' && typeof renderDashboardVendas === 'function') {
       renderDashboardVendas();
+    }
+    if (tab === 'powerbi' && typeof renderPowerBI === 'function') {
+      renderPowerBI();
     }
   }
 
@@ -4027,9 +4036,9 @@
     "mesNome": "Dezembro",
     "ano": 2026,
     "periodo": "Dezembro / 2026",
-    "faturamentoTotal": 1980426,
-    "totalMalas": 12625,
-    "totalLinhas": 13791,
+    "faturamentoTotal": 1981817,
+    "totalMalas": 12634,
+    "totalLinhas": 13802,
     "diasOperacao": 31,
     "totalDiasMes": 31,
     "turnos": {
@@ -4038,8 +4047,8 @@
         "malas": 4391
       },
       "B": {
-        "fat": 1113915.0,
-        "malas": 7149
+        "fat": 1115306.0,
+        "malas": 7158
       },
       "D": {
         "fat": 192001.0,
@@ -4051,9 +4060,9 @@
         "pos": 1,
         "nome": "jose macedo",
         "turno": "B",
-        "fat": 92246,
-        "malas": 545,
-        "media": 169.26
+        "fat": 92504,
+        "malas": 547,
+        "media": 169.11
       },
       {
         "pos": 2,
@@ -4091,9 +4100,9 @@
         "pos": 6,
         "nome": "Walker Santos",
         "turno": "B",
-        "fat": 82702,
-        "malas": 561,
-        "media": 147.42
+        "fat": 83835,
+        "malas": 568,
+        "media": 147.6
       },
       {
         "pos": 7,
@@ -4409,8 +4418,8 @@
       }
     ],
     "dataTurno": "31/12/2026",
-    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-31 14-10-24.xlsx",
-    "atualizadoEm": "31/12/2026 14:10"
+    "arquivoNome": "RelatorioMovimentoCaixa 2026-12-31 14-31-31.xlsx",
+    "atualizadoEm": "31/12/2026 14:32"
   },
   "2025-12": {
     "chaveMes": "2025-12",
@@ -4835,9 +4844,9 @@
   "ano": 2026,
   "periodo": "Dezembro / 2026",
   "totalDiasMes": 31,
-  "faturamentoTotal": 1980426,
-  "totalMalas": 12625,
-  "totalLinhas": 13791,
+  "faturamentoTotal": 1981817,
+  "totalMalas": 12634,
+  "totalLinhas": 13802,
   "diasOperacao": 31,
   "turnos": {
     "A": {
@@ -4845,8 +4854,8 @@
       "malas": 4391
     },
     "B": {
-      "fat": 1113915.0,
-      "malas": 7149
+      "fat": 1115306.0,
+      "malas": 7158
     },
     "D": {
       "fat": 192001.0,
@@ -4858,9 +4867,9 @@
       "pos": 1,
       "nome": "jose macedo",
       "turno": "B",
-      "fat": 92246,
-      "malas": 545,
-      "media": 169.26
+      "fat": 92504,
+      "malas": 547,
+      "media": 169.11
     },
     {
       "pos": 2,
@@ -4898,9 +4907,9 @@
       "pos": 6,
       "nome": "Walker Santos",
       "turno": "B",
-      "fat": 82702,
-      "malas": 561,
-      "media": 147.42
+      "fat": 83835,
+      "malas": 568,
+      "media": 147.6
     },
     {
       "pos": 7,
@@ -5216,7 +5225,7 @@
     }
   ],
   "dataTurno": "31/12/2026",
-  "arquivoNome": "RelatorioMovimentoCaixa 2026-12-31 14-10-24.xlsx"
+  "arquivoNome": "RelatorioMovimentoCaixa 2026-12-31 14-31-31.xlsx"
 }; // __END_DADOS_ATUAIS__
 
     let FATURAMENTO_T1_ATUAL = {
@@ -5224,7 +5233,7 @@
   "dia": "31",
   "totalT1": 674199.0,
   "qtdColabs": 18,
-  "arquivo": "RelatorioMovimentoCaixa 2026-12-31 14-10-24.xlsx",
+  "arquivo": "RelatorioMovimentoCaixa 2026-12-31 14-31-31.xlsx",
   "porColaborador": {
     "LUCAS TRINDADE": 46796.0,
     "MATHEUS SENHORINHO": 23330.0,
@@ -6129,6 +6138,1308 @@
         });
       }, 100);
     }
+    </script>
+  </main>
+
+  <!-- ABA POWER BI (TESTE INTERATIVO) -->
+  <main id="tab-content-powerbi" class="space-y-4 hidden">
+    <div id="bi-dashboard-root" class="space-y-4">
+      <!-- HEADER POWER BI STUDIO -->
+      <div class="bg-[#0e1218] border border-amber-500/30 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded bg-[#F2C811]/20 text-[#F2C811] border border-[#F2C811]/40 text-[10px] font-black uppercase tracking-wider">Power BI • Teste</span>
+            <span class="text-xs text-[#94a3b8] font-mono-code" id="bi-dataset-info">Dezembro / 2026 • Carregando...</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white flex items-center gap-2">
+            <span>📊</span> Painel Analítico Interativo — GRU Aeroporto
+          </h1>
+          <p class="text-xs text-[#94a3b8]">
+            Clique em qualquer barra, turno, terminal, pagamento, hora ou colaborador para cruzar todos os gráficos em tempo real.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <input type="file" id="biFileInput" accept=".xlsx,.xls,.csv,.txt,.tsv,*" class="hidden" onchange="handleBIFileUpload(event)">
+          <button type="button" id="btn-bi-upload" onclick="document.getElementById('biFileInput').click()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-1.5 shadow transition cursor-pointer">
+            <span>📂</span>
+            <span>Carregar Planilha no BI</span>
+          </button>
+          <button type="button" id="btn-bi-reset" onclick="resetBiFilters()" class="px-3.5 py-2 rounded-xl bg-[#141923] border border-[#1e2530] hover:border-amber-500/50 text-zinc-300 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
+            <span>↺</span>
+            <span>Limpar Filtros</span>
+          </button>
+          <button type="button" id="btn-bi-print" onclick="exportarPrintBI()" class="px-3.5 py-2 rounded-xl bg-[#F2C811] hover:bg-yellow-300 text-zinc-950 font-extrabold text-xs flex items-center gap-1.5 shadow transition cursor-pointer">
+            <span>📸</span>
+            <span>Print BI</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SEGMENTAÇÃO DE DADOS (SLICERS) -->
+      <div class="bg-[#0e1218] border border-[#1e2530] rounded-2xl p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#F2C811] flex items-center gap-1.5">
+            <span>🎛️</span> Segmentação de Dados (Filtros Globais)
+          </span>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" onclick="setBiDayPreset(1, 31)" class="bi-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#141923] border border-[#1e2530] text-zinc-300 hover:border-amber-400/60 transition cursor-pointer">Mês Todo</button>
+            <button type="button" onclick="setBiDayPreset(1, 15)" class="bi-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#141923] border border-[#1e2530] text-zinc-300 hover:border-amber-400/60 transition cursor-pointer">1ª Quinzena</button>
+            <button type="button" onclick="setBiDayPreset(16, 31)" class="bi-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#141923] border border-[#1e2530] text-zinc-300 hover:border-amber-400/60 transition cursor-pointer">2ª Quinzena</button>
+            <button type="button" onclick="setBiDayPreset(25, 31)" class="bi-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#141923] border border-[#1e2530] text-zinc-300 hover:border-amber-400/60 transition cursor-pointer">Últimos 7d</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <!-- Período De/Até -->
+          <div class="bg-[#141923] border border-[#1e2530] rounded-xl p-2.5">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-[#94a3b8] mb-1">Período (Dias)</label>
+            <div class="flex items-center gap-1.5">
+              <select id="bi-slicer-day-start" onchange="onBiSlicerChange()" class="w-full bg-[#07090d] border border-[#1e2530] rounded-lg px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-amber-400 cursor-pointer"></select>
+              <span class="text-xs text-zinc-500">a</span>
+              <select id="bi-slicer-day-end" onchange="onBiSlicerChange()" class="w-full bg-[#07090d] border border-[#1e2530] rounded-lg px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-amber-400 cursor-pointer"></select>
+            </div>
+          </div>
+
+          <!-- Turno -->
+          <div class="bg-[#141923] border border-[#1e2530] rounded-xl p-2.5">
+            <label for="bi-slicer-turno" class="block text-[10px] font-bold uppercase tracking-wider text-[#94a3b8] mb-1">Turno</label>
+            <select id="bi-slicer-turno" onchange="onBiSlicerChange()" class="w-full bg-[#07090d] border border-[#1e2530] rounded-lg px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-amber-400 cursor-pointer">
+              <option value="TODOS">Todos os Turnos</option>
+              <option value="A">🌅 Turno A (Manhã)</option>
+              <option value="B">☀️ Turno B (Tarde)</option>
+              <option value="D">🌙 Turno D (Madrugada)</option>
+            </select>
+          </div>
+
+          <!-- Tipo -->
+          <div class="bg-[#141923] border border-[#1e2530] rounded-xl p-2.5">
+            <label for="bi-slicer-tipo" class="block text-[10px] font-bold uppercase tracking-wider text-[#94a3b8] mb-1">Categoria</label>
+            <select id="bi-slicer-tipo" onchange="onBiSlicerChange()" class="w-full bg-[#07090d] border border-[#1e2530] rounded-lg px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-amber-400 cursor-pointer">
+              <option value="TODOS">Serviços + Produtos</option>
+              <option value="Serviço">🧳 Apenas Serviços</option>
+              <option value="Produto">🛍️ Apenas Produtos</option>
+            </select>
+          </div>
+
+          <!-- Terminal -->
+          <div class="bg-[#141923] border border-[#1e2530] rounded-xl p-2.5">
+            <label for="bi-slicer-terminal" class="block text-[10px] font-bold uppercase tracking-wider text-[#94a3b8] mb-1">Terminal / Máquina</label>
+            <select id="bi-slicer-terminal" onchange="onBiSlicerChange()" class="w-full bg-[#07090d] border border-[#1e2530] rounded-lg px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-amber-400 cursor-pointer"></select>
+          </div>
+
+          <!-- Forma de Pagamento -->
+          <div class="bg-[#141923] border border-[#1e2530] rounded-xl p-2.5">
+            <label for="bi-slicer-pagamento" class="block text-[10px] font-bold uppercase tracking-wider text-[#94a3b8] mb-1">Pagamento</label>
+            <select id="bi-slicer-pagamento" onchange="onBiSlicerChange()" class="w-full bg-[#07090d] border border-[#1e2530] rounded-lg px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-amber-400 cursor-pointer"></select>
+          </div>
+
+          <!-- Colaborador -->
+          <div class="bg-[#141923] border border-[#1e2530] rounded-xl p-2.5">
+            <label for="bi-slicer-func" class="block text-[10px] font-bold uppercase tracking-wider text-[#94a3b8] mb-1">Colaborador</label>
+            <select id="bi-slicer-func" onchange="onBiSlicerChange()" class="w-full bg-[#07090d] border border-[#1e2530] rounded-lg px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-amber-400 cursor-pointer"></select>
+          </div>
+        </div>
+
+        <!-- Chips de Filtros Cruzados Ativos -->
+        <div id="bi-active-chips" class="hidden pt-2 border-t border-[#1e2530] flex items-center gap-2 flex-wrap text-xs"></div>
+      </div>
+
+      <!-- 6 CARTÕES KPI POWER BI -->
+      <div id="bi-kpi-grid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3"></div>
+
+      <!-- LINHA 1: EVOLUÇÃO DIÁRIA (8 cols) + MIX DE TURNOS (4 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-8 bg-[#0e1218] border border-[#1e2530] rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start sm:items-center justify-between gap-2 flex-wrap mb-3">
+            <div>
+              <h2 class="font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                <span>📈</span> Evolução Diária
+                <span class="text-[11px] font-normal text-[#94a3b8]">(Clique em um dia para filtrar)</span>
+              </h2>
+              <p class="text-[11px] text-[#94a3b8]" id="bi-daily-subtitle">Linha tracejada amarela: Meta Bronze diária • Linha ciano: Média do recorte</p>
+            </div>
+            <div class="flex items-center gap-1 bg-[#141923] p-1 rounded-lg border border-[#1e2530]">
+              <button type="button" id="bi-metric-fat" onclick="setBiDailyMetric('fat')" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F2C811] text-zinc-950 cursor-pointer">R$ Fat.</button>
+              <button type="button" id="bi-metric-malas" onclick="setBiDailyMetric('malas')" class="px-2.5 py-1 rounded text-[11px] font-bold text-zinc-400 hover:text-white cursor-pointer">🧳 Malas</button>
+            </div>
+          </div>
+          <div id="bi-chart-daily" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <div class="lg:col-span-4 bg-[#0e1218] border border-[#1e2530] rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+          <div class="mb-3">
+            <h2 class="font-bold text-sm sm:text-base text-white flex items-center gap-2">
+              <span>🕒</span> Participação por Turno
+            </h2>
+            <p class="text-[11px] text-[#94a3b8]">Clique na rosca ou linha para cruzar os dados</p>
+          </div>
+          <div id="bi-chart-turnos" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- LINHA 2: TERMINAIS / MÁQUINAS (6 cols) + PRODUTOS & SERVIÇOS (6 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 bg-[#0e1218] border border-[#1e2530] rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                <span>🖥️</span> Performance por Terminal (Máquina)
+              </h2>
+              <p class="text-[11px] text-[#94a3b8]">Faturamento, malas e ticket médio • Clique para filtrar</p>
+            </div>
+            <span id="bi-terminal-badge" class="badge bg-[#141923] border border-[#1e2530] text-[#94a3b8]">12 Máquinas</span>
+          </div>
+          <div id="bi-chart-terminals" class="space-y-2 max-h-[380px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[#0e1218] border border-[#1e2530] rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                <span>🛍️</span> Mix de Serviços & Produtos
+              </h2>
+              <p class="text-[11px] text-[#94a3b8]">Itens mais vendidos no recorte • Clique para filtrar</p>
+            </div>
+            <span id="bi-items-badge" class="badge bg-[#141923] border border-[#1e2530] text-[#94a3b8]">Itens</span>
+          </div>
+          <div id="bi-chart-items" class="space-y-2 max-h-[380px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- LINHA 3: MAPA DE CALOR DIA x HORA (7 cols) + PAGAMENTOS & DIA DA SEMANA (5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[#0e1218] border border-[#1e2530] rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
+            <div>
+              <h2 class="font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                <span>🔥</span> Matriz Dia da Semana × Hora (00h–23h)
+              </h2>
+              <p class="text-[11px] text-[#94a3b8]">Clique no dia da semana ou na hora para filtrar o painel</p>
+            </div>
+            <span id="bi-heatmap-peak" class="badge bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono-code"></span>
+          </div>
+          <div id="bi-chart-heatmap" class="overflow-x-auto"></div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-[#0e1218] border border-[#1e2530] rounded-2xl p-4 shadow-sm">
+            <div class="mb-2.5">
+              <h2 class="font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                <span>💳</span> Formas de Pagamento
+              </h2>
+              <p class="text-[11px] text-[#94a3b8]">Clique para cruzar por meio de pagamento</p>
+            </div>
+            <div id="bi-chart-payments" class="space-y-2"></div>
+          </div>
+
+          <div class="bg-[#0e1218] border border-[#1e2530] rounded-2xl p-4 shadow-sm">
+            <div class="mb-2.5">
+              <h2 class="font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                <span>📆</span> Ritmo por Dia da Semana
+              </h2>
+              <p class="text-[11px] text-[#94a3b8]">Média por ocorrência e acumulado • Clique para filtrar</p>
+            </div>
+            <div id="bi-chart-weekdays" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LINHA 4: MATRIZ DINÂMICA DE COLABORADORES (POWER BI TABLE) -->
+      <div class="bg-[#0e1218] border border-[#1e2530] rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-base text-white flex items-center gap-2">
+              <span>🏆</span> Matriz Analítica de Colaboradores
+            </h2>
+            <p class="text-xs text-[#94a3b8]">Ordene pelos cabeçalhos ou clique em um colaborador para isolar suas máquinas, horários e dias</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="bi-colab-search" oninput="onBiColabSearch(this.value)" placeholder="Buscar operador..." class="bg-[#141923] border border-[#1e2530] rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 w-full sm:w-56">
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-[#1e2530]">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-[#141923] text-[#94a3b8] uppercase font-bold text-[10px] tracking-wider border-b border-[#1e2530]">
+              <tr>
+                <th class="py-2.5 px-3 text-center w-12">#</th>
+                <th class="py-2.5 px-3 cursor-pointer hover:text-white select-none" onclick="sortBiColabs('nome')">Colaborador <span id="bi-sort-nome"></span></th>
+                <th class="py-2.5 px-3 text-center">Turno</th>
+                <th class="py-2.5 px-3 text-right cursor-pointer hover:text-white select-none" onclick="sortBiColabs('malas')">Malas <span id="bi-sort-malas"></span></th>
+                <th class="py-2.5 px-3 text-right cursor-pointer hover:text-white select-none" onclick="sortBiColabs('prod')">Produtos <span id="bi-sort-prod"></span></th>
+                <th class="py-2.5 px-3 text-right cursor-pointer hover:text-white select-none" onclick="sortBiColabs('media')">Ticket/Mala <span id="bi-sort-media"></span></th>
+                <th class="py-2.5 px-3 text-right cursor-pointer hover:text-white select-none" onclick="sortBiColabs('fat')">Faturamento <span id="bi-sort-fat">▼</span></th>
+                <th class="py-2.5 px-3 text-right w-28">% Share</th>
+              </tr>
+            </thead>
+            <tbody id="bi-table-colabs" class="divide-y divide-[#1e2530]/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tooltip flutuante Power BI -->
+    <div id="bi-tooltip" class="fixed z-[9999] pointer-events-none hidden bg-[#07090d]/95 border border-[#F2C811]/50 rounded-xl px-3 py-2 shadow-2xl text-xs text-white backdrop-blur-sm max-w-xs"></div>
+
+    <script>
+    (function() {
+      const BI_DAYS_PT = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+      const BI_TERM_DESATIVADAS = new Set(['GRU03', 'GRU04', 'GRU07', 'GRU09', 'GRU12', 'GRU13']);
+
+      const biState = {
+        dayStart: 1,
+        dayEnd: 31,
+        selectedDay: null,
+        selectedWeekday: null,
+        selectedHour: null,
+        turno: 'TODOS',
+        tipo: 'TODOS',
+        terminal: 'TODOS',
+        pagamento: 'TODOS',
+        item: 'TODOS',
+        func: 'TODOS',
+        dailyMetric: 'fat',
+        colabSearch: '',
+        colabSortBy: 'fat',
+        colabSortDir: 'desc'
+      };
+
+      function getBiCube() {
+        if (window.BI_DADOS_MES && Array.isArray(window.BI_DADOS_MES.rows)) {
+          return window.BI_DADOS_MES;
+        }
+        return null;
+      }
+
+      function getMesOffset(ano, mesNum) {
+        const jsDay = new Date(ano, mesNum - 1, 1).getDay(); // 0=Dom..6=Sab
+        return (jsDay + 6) % 7; // 0=Seg..6=Dom
+      }
+
+      function getDayWeekday(cube, d) {
+        const offset = getMesOffset(cube.ano || 2026, cube.mesNum || 12);
+        return (offset + d - 1) % 7;
+      }
+
+      function formatarPagamentoBI(raw) {
+        if (!raw) return 'Cortesia / S/ Pag.';
+        const map = {
+          CartaoCredito: 'Cartão Crédito',
+          CartaoDebito: 'Cartão Débito',
+          Real: 'Dinheiro (R$)',
+          PIX: 'PIX',
+          'Real+CartaoCredito': 'Dinheiro + Crédito',
+          'Real+CartaoDebito': 'Dinheiro + Débito',
+          'Real+PIX': 'Dinheiro + PIX',
+          Dolar: 'Dólar (USD)',
+          Euro: 'Euro (EUR)',
+          'CartaoDebito+CartaoCredito': 'Débito + Crédito',
+          'CartaoDebito+PIX': 'Débito + PIX',
+          'CartaoCredito+PIX': 'Crédito + PIX',
+          'Real+CartaoCredito+PIX': 'Misto (3 meios)'
+        };
+        return map[raw] || raw;
+      }
+
+      function escHtmlBI(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function showBiTooltip(evt, html) {
+        const tip = document.getElementById('bi-tooltip');
+        if (!tip) return;
+        tip.innerHTML = html;
+        tip.classList.remove('hidden');
+        const pad = 14;
+        const w = tip.offsetWidth || 200;
+        const h = tip.offsetHeight || 60;
+        let x = evt.clientX + pad;
+        let y = evt.clientY + pad;
+        if (x + w > window.innerWidth - 10) x = evt.clientX - w - pad;
+        if (y + h > window.innerHeight - 10) y = evt.clientY - h - pad;
+        tip.style.left = Math.max(8, x) + 'px';
+        tip.style.top = Math.max(8, y) + 'px';
+      }
+
+      function hideBiTooltip() {
+        const tip = document.getElementById('bi-tooltip');
+        if (tip) tip.classList.add('hidden');
+      }
+
+      function populateBiSlicers(cube) {
+        const totalDias = cube.totalDiasMes || 31;
+        const selStart = document.getElementById('bi-slicer-day-start');
+        const selEnd = document.getElementById('bi-slicer-day-end');
+        if (selStart && selEnd) {
+          let opts = '';
+          for (let d = 1; d <= totalDias; d++) {
+            opts += `<option value="${d}">${String(d).padStart(2, '0')}/${String(cube.mesNum || 12).padStart(2, '0')}</option>`;
+          }
+          selStart.innerHTML = opts;
+          selEnd.innerHTML = opts;
+          selStart.value = String(biState.dayStart);
+          selEnd.value = String(biState.dayEnd);
+        }
+
+        const selTurno = document.getElementById('bi-slicer-turno');
+        if (selTurno) selTurno.value = biState.turno;
+
+        const selTipo = document.getElementById('bi-slicer-tipo');
+        if (selTipo) selTipo.value = biState.tipo;
+
+        const selTerm = document.getElementById('bi-slicer-terminal');
+        if (selTerm) {
+          selTerm.innerHTML = '<option value="TODOS">Todos (' + cube.dims.terms.length + ')</option>' +
+            cube.dims.terms.map(t => `<option value="${escHtmlBI(t)}">${escHtmlBI(t)}${BI_TERM_DESATIVADAS.has(t) ? ' (Desat.)' : ''}</option>`).join('');
+          selTerm.value = biState.terminal;
+        }
+
+        const selPag = document.getElementById('bi-slicer-pagamento');
+        if (selPag) {
+          selPag.innerHTML = '<option value="TODOS">Todas (' + cube.dims.pags.length + ')</option>' +
+            cube.dims.pags.map(p => `<option value="${escHtmlBI(p)}">${escHtmlBI(formatarPagamentoBI(p))}</option>`).join('');
+          selPag.value = biState.pagamento;
+        }
+
+        const selFunc = document.getElementById('bi-slicer-func');
+        if (selFunc) {
+          const sortedFuncs = [...cube.dims.funcs].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+          selFunc.innerHTML = '<option value="TODOS">Todos (' + sortedFuncs.length + ')</option>' +
+            sortedFuncs.map(f => `<option value="${escHtmlBI(f)}">${escHtmlBI(f)}</option>`).join('');
+          selFunc.value = biState.func;
+        }
+      }
+
+      function filterBiRows(cube, excludeDim) {
+        const { terms, turnos, tipos, items, pags, funcs } = cube.dims;
+        const rows = cube.rows;
+        const res = [];
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const d = r[0];
+          const h = r[1];
+          if (d < biState.dayStart || d > biState.dayEnd) continue;
+          if (excludeDim !== 'selectedDay' && biState.selectedDay !== null && d !== biState.selectedDay) continue;
+          if (excludeDim !== 'selectedWeekday' && excludeDim !== 'heatmap' && biState.selectedWeekday !== null && getDayWeekday(cube, d) !== biState.selectedWeekday) continue;
+          if (excludeDim !== 'selectedHour' && excludeDim !== 'heatmap' && biState.selectedHour !== null && h !== biState.selectedHour) continue;
+          if (excludeDim !== 'turno' && biState.turno !== 'TODOS' && turnos[r[3]] !== biState.turno) continue;
+          if (excludeDim !== 'tipo' && biState.tipo !== 'TODOS' && tipos[r[4]] !== biState.tipo) continue;
+          if (excludeDim !== 'terminal' && biState.terminal !== 'TODOS' && terms[r[2]] !== biState.terminal) continue;
+          if (excludeDim !== 'pagamento' && biState.pagamento !== 'TODOS' && pags[r[6]] !== biState.pagamento) continue;
+          if (excludeDim !== 'item' && biState.item !== 'TODOS' && items[r[5]] !== biState.item) continue;
+          if (excludeDim !== 'func' && biState.func !== 'TODOS' && funcs[r[7]] !== biState.func) continue;
+          res.push(r);
+        }
+        return res;
+      }
+
+      function summarizeBiRows(rows, cube) {
+        let fat = 0, qtd = 0, malas = 0, prodVal = 0, prodQtd = 0;
+        const { tipos } = cube.dims;
+        const daysSeen = new Set();
+        const byDay = {};
+        const byHour = {};
+
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const d = r[0], h = r[1], v = r[8], n = r[9], m = r[10];
+          const isProd = tipos[r[4]] === 'Produto';
+          fat += v;
+          qtd += n;
+          malas += m;
+          if (isProd) { prodVal += v; prodQtd += n; }
+          daysSeen.add(d);
+          if (!byDay[d]) byDay[d] = { fat: 0, malas: 0, qtd: 0 };
+          byDay[d].fat += v;
+          byDay[d].malas += m;
+          byDay[d].qtd += n;
+          if (!byHour[h]) byHour[h] = { fat: 0, malas: 0 };
+          byHour[h].fat += v;
+          byHour[h].malas += m;
+        }
+
+        let peakDay = null;
+        Object.entries(byDay).forEach(([dStr, obj]) => {
+          const dNum = parseInt(dStr, 10);
+          if (!peakDay || obj.fat > peakDay.fat) peakDay = { d: dNum, ...obj };
+        });
+
+        let peakHour = null;
+        Object.entries(byHour).forEach(([hStr, obj]) => {
+          const hNum = parseInt(hStr, 10);
+          if (!peakHour || obj.fat > peakHour.fat) peakHour = { h: hNum, ...obj };
+        });
+
+        return { fat, qtd, malas, prodVal, prodQtd, activeDays: daysSeen.size, peakDay, peakHour };
+      }
+
+      function renderBiChips(cube) {
+        const box = document.getElementById('bi-active-chips');
+        const btnReset = document.getElementById('btn-bi-reset');
+        if (!box) return;
+        const chips = [];
+        const totalDias = cube.totalDiasMes || 31;
+        if (biState.dayStart !== 1 || biState.dayEnd !== totalDias) {
+          chips.push({ label: `Período: Dia ${biState.dayStart}–${biState.dayEnd}`, action: () => { biState.dayStart = 1; biState.dayEnd = totalDias; } });
+        }
+        if (biState.selectedDay !== null) chips.push({ label: `Dia: ${String(biState.selectedDay).padStart(2,'0')}/${String(cube.mesNum||12).padStart(2,'0')}`, action: () => { biState.selectedDay = null; } });
+        if (biState.selectedWeekday !== null) chips.push({ label: `Semana: ${BI_DAYS_PT[biState.selectedWeekday]}`, action: () => { biState.selectedWeekday = null; } });
+        if (biState.selectedHour !== null) chips.push({ label: `Hora: ${String(biState.selectedHour).padStart(2,'0')}h`, action: () => { biState.selectedHour = null; } });
+        if (biState.turno !== 'TODOS') chips.push({ label: `Turno ${biState.turno}`, action: () => { biState.turno = 'TODOS'; } });
+        if (biState.tipo !== 'TODOS') chips.push({ label: `Tipo: ${biState.tipo}`, action: () => { biState.tipo = 'TODOS'; } });
+        if (biState.terminal !== 'TODOS') chips.push({ label: `Terminal: ${biState.terminal}`, action: () => { biState.terminal = 'TODOS'; } });
+        if (biState.pagamento !== 'TODOS') chips.push({ label: `Pag.: ${formatarPagamentoBI(biState.pagamento)}`, action: () => { biState.pagamento = 'TODOS'; } });
+        if (biState.item !== 'TODOS') chips.push({ label: `Item: ${biState.item}`, action: () => { biState.item = 'TODOS'; } });
+        if (biState.func !== 'TODOS') chips.push({ label: `Operador: ${biState.func}`, action: () => { biState.func = 'TODOS'; } });
+
+        window._biChipClearHandlers = chips.map(c => c.action);
+        if (chips.length === 0) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          if (btnReset) btnReset.className = 'px-3.5 py-2 rounded-xl bg-[#141923] border border-[#1e2530] hover:border-amber-500/50 text-zinc-400 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer';
+          return;
+        }
+
+        if (btnReset) btnReset.className = 'px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-400/60 text-amber-200 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer';
+        box.classList.remove('hidden');
+        box.innerHTML = `<span class="text-[11px] font-bold text-amber-300">Filtros ativos (${chips.length}):</span>` +
+          chips.map((c, idx) => `
+            <button type="button" onclick="clearBiChip(${idx})" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F2C811]/15 border border-[#F2C811]/40 text-[#F2C811] font-bold text-[11px] hover:bg-[#F2C811]/25 transition cursor-pointer">
+              <span>${escHtmlBI(c.label)}</span>
+              <span class="text-xs leading-none">×</span>
+            </button>
+          `).join('');
+      }
+
+      function renderBiKPIs(cube, filteredRows) {
+        const grid = document.getElementById('bi-kpi-grid');
+        if (!grid) return;
+
+        const baseAll = summarizeBiRows(cube.rows, cube);
+        const cur = summarizeBiRows(filteredRows, cube);
+        const pctTotal = baseAll.fat > 0 ? (cur.fat / baseAll.fat) * 100 : 0;
+        const avgDay = cur.activeDays > 0 ? (cur.fat / cur.activeDays) : 0;
+        const avgMalasDay = cur.activeDays > 0 ? (cur.malas / cur.activeDays) : 0;
+        const ticket = cur.malas > 0 ? (cur.fat / cur.malas) : 0;
+        const baseTicket = baseAll.malas > 0 ? (baseAll.fat / baseAll.malas) : 0;
+        const ticketDiff = ticket - baseTicket;
+        const attachRate = cur.malas > 0 ? (cur.prodQtd / cur.malas) * 100 : 0;
+
+        const mesStr = String(cube.mesNum || 12).padStart(2, '0');
+        const peakDayTxt = cur.peakDay
+          ? `${String(cur.peakDay.d).padStart(2,'0')}/${mesStr} (${BI_DAYS_PT[getDayWeekday(cube, cur.peakDay.d)]})`
+          : '—';
+        const peakHourTxt = cur.peakHour ? `${String(cur.peakHour.h).padStart(2,'0')}:00` : '—';
+
+        grid.innerHTML = `
+          <div class="bg-[#0e1218] border border-blue-500/30 rounded-2xl p-3.5 shadow-sm">
+            <div class="flex items-center justify-between text-[11px] font-bold text-blue-300">
+              <span>Faturamento</span>
+              <span class="badge bg-blue-500/20 text-blue-200">${pctTotal.toFixed(1)}% do mês</span>
+            </div>
+            <div class="text-xl sm:text-2xl font-black text-white font-mono-code mt-1">${fmtBRL(cur.fat)}</div>
+            <div class="text-[11px] text-[#94a3b8] mt-1">Média: ${fmtBRL(avgDay)}/dia (${cur.activeDays}d)</div>
+          </div>
+
+          <div class="bg-[#0e1218] border border-emerald-500/30 rounded-2xl p-3.5 shadow-sm">
+            <div class="flex items-center justify-between text-[11px] font-bold text-emerald-300">
+              <span>Total de Malas</span>
+              <span class="badge bg-emerald-500/20 text-emerald-200">${cur.qtd.toLocaleString('pt-BR')} lçtos</span>
+            </div>
+            <div class="text-xl sm:text-2xl font-black text-emerald-400 font-mono-code mt-1">${cur.malas.toLocaleString('pt-BR')}</div>
+            <div class="text-[11px] text-[#94a3b8] mt-1">Ritmo: ${avgMalasDay.toFixed(0)} malas/dia</div>
+          </div>
+
+          <div class="bg-[#0e1218] border border-amber-500/30 rounded-2xl p-3.5 shadow-sm">
+            <div class="flex items-center justify-between text-[11px] font-bold text-amber-300">
+              <span>Ticket Médio / Mala</span>
+              <span class="badge ${ticketDiff >= 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'}">${ticketDiff >= 0 ? '+' : ''}${fmtBRL(ticketDiff)}</span>
+            </div>
+            <div class="text-xl sm:text-2xl font-black text-[#F2C811] font-mono-code mt-1">${fmtBRL(ticket)}</div>
+            <div class="text-[11px] text-[#94a3b8] mt-1">Base mês: ${fmtBRL(baseTicket)}</div>
+          </div>
+
+          <div class="bg-[#0e1218] border border-purple-500/30 rounded-2xl p-3.5 shadow-sm">
+            <div class="flex items-center justify-between text-[11px] font-bold text-purple-300">
+              <span>Produtos (Extras)</span>
+              <span class="badge bg-purple-500/20 text-purple-200">${attachRate.toFixed(1)}% attach</span>
+            </div>
+            <div class="text-xl sm:text-2xl font-black text-purple-300 font-mono-code mt-1">${fmtBRL(cur.prodVal)}</div>
+            <div class="text-[11px] text-[#94a3b8] mt-1">${cur.prodQtd.toLocaleString('pt-BR')} itens vendidos</div>
+          </div>
+
+          <div class="bg-[#0e1218] border border-cyan-500/30 rounded-2xl p-3.5 shadow-sm">
+            <div class="flex items-center justify-between text-[11px] font-bold text-cyan-300">
+              <span>Dia Pico</span>
+              <span class="badge bg-cyan-500/20 text-cyan-200">${cur.peakDay ? cur.peakDay.malas + ' malas' : '—'}</span>
+            </div>
+            <div class="text-lg sm:text-xl font-black text-white font-mono-code mt-1 truncate">${peakDayTxt}</div>
+            <div class="text-[11px] text-cyan-300 font-mono-code mt-1">${cur.peakDay ? fmtBRL(cur.peakDay.fat) : '—'}</div>
+          </div>
+
+          <div class="bg-[#0e1218] border border-orange-500/30 rounded-2xl p-3.5 shadow-sm">
+            <div class="flex items-center justify-between text-[11px] font-bold text-orange-300">
+              <span>Hora Pico</span>
+              <span class="badge bg-orange-500/20 text-orange-200">${cur.peakHour ? cur.peakHour.malas + ' malas' : '—'}</span>
+            </div>
+            <div class="text-xl sm:text-2xl font-black text-orange-300 font-mono-code mt-1">${peakHourTxt}</div>
+            <div class="text-[11px] text-[#94a3b8] mt-1">${cur.peakHour ? fmtBRL(cur.peakHour.fat) + ' acum.' : '—'}</div>
+          </div>
+        `;
+      }
+
+      function renderBiDailyChart(cube) {
+        const container = document.getElementById('bi-chart-daily');
+        if (!container) return;
+        const rows = filterBiRows(cube, 'selectedDay');
+        const totalDias = cube.totalDiasMes || 31;
+        const days = Array.from({ length: totalDias }, (_, idx) => ({ d: idx + 1, fat: 0, malas: 0, qtd: 0 }));
+
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const slot = days[r[0] - 1];
+          if (slot) {
+            slot.fat += r[8];
+            slot.malas += r[10];
+            slot.qtd += r[9];
+          }
+        }
+
+        const isFat = biState.dailyMetric === 'fat';
+        const vals = days.map(x => isFat ? x.fat : x.malas);
+        const activeSlice = days.filter(x => x.d >= biState.dayStart && x.d <= biState.dayEnd);
+        const nonZeroCount = activeSlice.filter(x => (isFat ? x.fat : x.malas) > 0).length || 1;
+        const sliceSum = activeSlice.reduce((s, x) => s + (isFat ? x.fat : x.malas), 0);
+        const mediaRecorte = sliceSum / nonZeroCount;
+        const metaDiariaBronze = META_BRONZE / totalDias;
+
+        const maxVal = Math.max(1, ...vals, isFat ? metaDiariaBronze * 1.05 : 0);
+        const W = 920, H = 250, padL = 56, padR = 16, padT = 18, padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const slotW = plotW / totalDias;
+        const barW = Math.max(10, Math.min(20, slotW * 0.68));
+        const mesStr = String(cube.mesNum || 12).padStart(2, '0');
+
+        const yFor = (v) => padT + plotH - (v / maxVal) * plotH;
+        const fmtAxis = (v) => isFat ? (v >= 1000 ? `R$${Math.round(v/1000)}k` : `R$${Math.round(v)}`) : Math.round(v).toString();
+
+        let gridLines = '';
+        for (let g = 0; g <= 4; g++) {
+          const val = (maxVal / 4) * g;
+          const y = yFor(val);
+          gridLines += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#1e2530" stroke-width="1"/>`;
+          gridLines += `<text x="${padL - 8}" y="${(y + 3).toFixed(1)}" fill="#64748b" font-size="10" text-anchor="end" font-family="JetBrains Mono, monospace">${fmtAxis(val)}</text>`;
+        }
+
+        // Reference lines
+        let refLines = '';
+        if (isFat && metaDiariaBronze <= maxVal) {
+          const ym = yFor(metaDiariaBronze);
+          refLines += `<line x1="${padL}" y1="${ym.toFixed(1)}" x2="${W - padR}" y2="${ym.toFixed(1)}" stroke="#F2C811" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+          refLines += `<text x="${W - padR - 4}" y="${(ym - 4).toFixed(1)}" fill="#F2C811" font-size="9.5" font-weight="700" text-anchor="end">Meta Bronze (${fmtAxis(metaDiariaBronze)}/dia)</text>`;
+        }
+        const yAvg = yFor(mediaRecorte);
+        refLines += `<line x1="${padL}" y1="${yAvg.toFixed(1)}" x2="${W - padR}" y2="${yAvg.toFixed(1)}" stroke="#22d3ee" stroke-width="1.3" stroke-dasharray="3 3"/>`;
+
+        let barsHtml = '';
+        const linePts = [];
+        days.forEach((day, idx) => {
+          const v = isFat ? day.fat : day.malas;
+          const cx = padL + idx * slotW + slotW / 2;
+          const x = cx - barW / 2;
+          const y = yFor(v);
+          const bh = Math.max(v > 0 ? 3 : 1, padT + plotH - y);
+          const dow = getDayWeekday(cube, day.d);
+          const isWknd = dow === 5 || dow === 6;
+          const inRange = day.d >= biState.dayStart && day.d <= biState.dayEnd;
+          const isSel = biState.selectedDay === day.d;
+          const dimmed = !inRange || (biState.selectedDay !== null && !isSel);
+
+          let fill = '#3b82f6';
+          if (isFat) {
+            fill = day.fat >= metaDiariaBronze ? '#10b981' : (isWknd ? '#6366f1' : '#3b82f6');
+          } else {
+            fill = day.malas >= mediaRecorte ? '#10b981' : '#3b82f6';
+          }
+          if (isSel) fill = '#F2C811';
+
+          const opacity = dimmed ? '0.25' : '0.95';
+          const stroke = isSel ? 'stroke="#ffffff" stroke-width="1.5"' : '';
+          linePts.push(`${cx.toFixed(1)},${y.toFixed(1)}`);
+
+          const ticket = day.malas > 0 ? day.fat / day.malas : 0;
+          const tipHtml = `<div class="font-bold text-[#F2C811] mb-1">${String(day.d).padStart(2,'0')}/${mesStr} • ${BI_DAYS_PT[dow]}</div>` +
+            `<div>Faturamento: <strong class="text-white">${fmtBRL(day.fat)}</strong></div>` +
+            `<div>Malas: <strong class="text-emerald-300">${day.malas.toLocaleString('pt-BR')}</strong> (${day.qtd} lçtos)</div>` +
+            `<div>Ticket Médio: <strong class="text-amber-300">${fmtBRL(ticket)}</strong></div>` +
+            `<div class="text-[10px] text-zinc-400 mt-1">Clique para filtrar/desfiltrar</div>`;
+
+          barsHtml += `
+            <g class="cursor-pointer" onclick="toggleBiDay(${day.d})" onmousemove="biShowTip(event, ${idx})" onmouseleave="biHideTip()">
+              <rect x="${(padL + idx * slotW).toFixed(1)}" y="${padT}" width="${slotW.toFixed(1)}" height="${plotH}" fill="transparent"/>
+              <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${fill}" opacity="${opacity}" ${stroke}/>
+              <text x="${cx.toFixed(1)}" y="${H - 16}" fill="${isSel ? '#F2C811' : (isWknd ? '#fb923c' : '#94a3b8')}" font-size="9.5" font-weight="${isSel ? '800' : '600'}" text-anchor="middle" font-family="JetBrains Mono, monospace">${day.d}</text>
+              <text x="${cx.toFixed(1)}" y="${H - 5}" fill="${isWknd ? '#9a3412' : '#475569'}" font-size="8" text-anchor="middle">${BI_DAYS_PT[dow][0]}</text>
+            </g>
+          `;
+          window._biDailyTips = window._biDailyTips || [];
+          window._biDailyTips[idx] = tipHtml;
+        });
+
+        const subEl = document.getElementById('bi-daily-subtitle');
+        if (subEl) {
+          subEl.innerHTML = isFat
+            ? `Média do recorte: <strong class="text-cyan-300">${fmtBRL(mediaRecorte)}/dia</strong> • Meta Bronze: <strong class="text-[#F2C811]">${fmtBRL(metaDiariaBronze)}/dia</strong>`
+            : `Média do recorte: <strong class="text-cyan-300">${mediaRecorte.toFixed(0)} malas/dia</strong> • Total: <strong class="text-emerald-300">${sliceSum.toLocaleString('pt-BR')} malas</strong>`;
+        }
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[600px] h-auto select-none">
+            ${gridLines}
+            ${barsHtml}
+            <polyline fill="none" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="1.2" points="${linePts.join(' ')}" pointer-events="none"/>
+            ${refLines}
+          </svg>
+        `;
+      }
+
+      window.biShowTip = function(evt, idx) {
+        if (window._biDailyTips && window._biDailyTips[idx]) {
+          showBiTooltip(evt, window._biDailyTips[idx]);
+        }
+      };
+      window.biHideTip = hideBiTooltip;
+
+      function renderBiTurnosChart(cube) {
+        const box = document.getElementById('bi-chart-turnos');
+        if (!box) return;
+        const rows = filterBiRows(cube, 'turno');
+        const { turnos } = cube.dims;
+        const agg = { A: { fat: 0, malas: 0 }, B: { fat: 0, malas: 0 }, D: { fat: 0, malas: 0 } };
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const t = turnos[r[3]];
+          if (agg[t]) { agg[t].fat += r[8]; agg[t].malas += r[10]; }
+        }
+        const totalFat = agg.A.fat + agg.B.fat + agg.D.fat || 1;
+        const meta = [
+          { id: 'A', nome: '🌅 Turno A (Manhã)', color: '#3b82f6', bg: 'bg-blue-500', text: 'text-blue-300' },
+          { id: 'B', nome: '☀️ Turno B (Tarde)', color: '#F2C811', bg: 'bg-[#F2C811]', text: 'text-[#F2C811]' },
+          { id: 'D', nome: '🌙 Turno D (Madrug.)', color: '#a855f7', bg: 'bg-purple-500', text: 'text-purple-300' }
+        ];
+
+        const R = 50, C = 2 * Math.PI * R;
+        let offset = 0;
+        const arcs = meta.map(m => {
+          const val = agg[m.id].fat;
+          const pct = val / totalFat;
+          const dash = pct * C;
+          const isSel = biState.turno === m.id;
+          const dimmed = biState.turno !== 'TODOS' && !isSel;
+          const arc = `<circle cx="65" cy="65" r="${R}" fill="transparent" stroke="${m.color}" stroke-width="${isSel ? 20 : 16}" stroke-dasharray="${dash.toFixed(2)} ${(C - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" opacity="${dimmed ? 0.25 : 0.95}" class="cursor-pointer transition-all" onclick="toggleBiTurno('${m.id}')"/>`;
+          offset += dash;
+          return arc;
+        }).join('');
+
+        const centerRaw = biState.turno !== 'TODOS' ? agg[biState.turno].fat : (agg.A.fat + agg.B.fat + agg.D.fat);
+        const centerLabel = biState.turno !== 'TODOS' ? `Turno ${biState.turno}` : 'Total Turnos';
+        const centerVal = centerRaw >= 1000000
+          ? `R$ ${(centerRaw / 1000000).toFixed(2).replace('.', ',')}M`
+          : fmtBRL(centerRaw).replace(',00', '');
+
+        const rowsHtml = meta.map(m => {
+          const d = agg[m.id];
+          const pct = (d.fat / totalFat) * 100;
+          const ticket = d.malas > 0 ? d.fat / d.malas : 0;
+          const isSel = biState.turno === m.id;
+          const dimmed = biState.turno !== 'TODOS' && !isSel;
+          return `
+            <button type="button" onclick="toggleBiTurno('${m.id}')" class="w-full text-left p-2 rounded-xl border ${isSel ? 'border-[#F2C811] bg-[#F2C811]/10' : 'border-[#1e2530] bg-[#141923] hover:border-zinc-600'} ${dimmed ? 'opacity-40' : ''} transition cursor-pointer">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="${m.text}">${m.nome}</span>
+                <span class="text-white font-mono-code">${fmtBRL(d.fat)}</span>
+              </div>
+              <div class="w-full bg-[#07090d] rounded-full h-1.5 my-1.5 overflow-hidden">
+                <div class="${m.bg} h-1.5 rounded-full" style="width:${pct.toFixed(1)}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-[#94a3b8] font-mono-code">
+                <span>${pct.toFixed(1)}% • ${d.malas.toLocaleString('pt-BR')} malas</span>
+                <span>Tkt ${fmtBRL(ticket)}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        box.innerHTML = `
+          <div class="relative flex items-center justify-center py-1">
+            <svg width="130" height="130" viewBox="0 0 130 130" class="-rotate-90">
+              <circle cx="65" cy="65" r="${R}" fill="transparent" stroke="#1e2530" stroke-width="16"/>
+              ${arcs}
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+              <div class="text-[9px] font-bold uppercase text-[#94a3b8]">${centerLabel}</div>
+              <div class="text-xs font-black text-white font-mono-code">${centerVal}</div>
+            </div>
+          </div>
+          <div class="space-y-1.5">${rowsHtml}</div>
+        `;
+      }
+
+      function renderBiTerminalsChart(cube) {
+        const box = document.getElementById('bi-chart-terminals');
+        const badge = document.getElementById('bi-terminal-badge');
+        if (!box) return;
+        const rows = filterBiRows(cube, 'terminal');
+        const { terms } = cube.dims;
+        const map = {};
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const t = terms[r[2]];
+          if (!map[t]) map[t] = { term: t, fat: 0, malas: 0, qtd: 0 };
+          map[t].fat += r[8];
+          map[t].malas += r[10];
+          map[t].qtd += r[9];
+        }
+        const list = Object.values(map).sort((a, b) => b.fat - a.fat);
+        if (badge) badge.textContent = `${list.length} Máquinas`;
+        const totalFat = list.reduce((s, x) => s + x.fat, 0) || 1;
+        const maxFat = list[0]?.fat || 1;
+
+        box.innerHTML = list.length ? list.map(item => {
+          const pct = (item.fat / totalFat) * 100;
+          const barW = (item.fat / maxFat) * 100;
+          const ticket = item.malas > 0 ? item.fat / item.malas : 0;
+          const isSel = biState.terminal === item.term;
+          const dimmed = biState.terminal !== 'TODOS' && !isSel;
+          const desat = BI_TERM_DESATIVADAS.has(item.term);
+          return `
+            <button type="button" onclick="toggleBiTerminal('${escHtmlBI(item.term)}')" class="w-full text-left p-2 rounded-xl border ${isSel ? 'border-[#F2C811] bg-[#F2C811]/10' : 'border-[#1e2530] bg-[#141923] hover:border-zinc-600'} ${dimmed ? 'opacity-35' : ''} transition cursor-pointer">
+              <div class="flex items-center justify-between text-xs gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="font-mono-code font-extrabold text-white">${escHtmlBI(item.term)}</span>
+                  ${desat ? '<span class="badge bg-zinc-800 text-zinc-400 text-[9px]">Desat.</span>' : ''}
+                </div>
+                <div class="flex items-center gap-2 font-mono-code">
+                  <span class="text-[11px] text-[#94a3b8]">${item.malas.toLocaleString('pt-BR')} m</span>
+                  <span class="font-bold text-emerald-400">${fmtBRL(item.fat)}</span>
+                </div>
+              </div>
+              <div class="w-full bg-[#07090d] rounded-full h-1.5 my-1.5 overflow-hidden">
+                <div class="${isSel ? 'bg-[#F2C811]' : (desat ? 'bg-zinc-500' : 'bg-blue-500')} h-1.5 rounded-full" style="width:${barW.toFixed(1)}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-[#94a3b8] font-mono-code">
+                <span>${pct.toFixed(1)}% do total</span>
+                <span>Ticket: ${fmtBRL(ticket)}</span>
+              </div>
+            </button>
+          `;
+        }).join('') : '<p class="text-xs text-zinc-500 italic p-3">Sem dados para o filtro atual.</p>';
+      }
+
+      function renderBiItemsChart(cube) {
+        const box = document.getElementById('bi-chart-items');
+        const badge = document.getElementById('bi-items-badge');
+        if (!box) return;
+        const rows = filterBiRows(cube, 'item');
+        const { items, tipos } = cube.dims;
+        const map = {};
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const nm = items[r[5]];
+          const tp = tipos[r[4]];
+          if (!map[nm]) map[nm] = { item: nm, tipo: tp, fat: 0, qtd: 0 };
+          map[nm].fat += r[8];
+          map[nm].qtd += r[9];
+        }
+        const list = Object.values(map).sort((a, b) => b.fat - a.fat || b.qtd - a.qtd);
+        if (badge) badge.textContent = `${list.length} Itens`;
+        const totalFat = list.reduce((s, x) => s + x.fat, 0) || 1;
+        const maxVal = Math.max(1, ...list.map(x => x.fat));
+
+        box.innerHTML = list.length ? list.map(it => {
+          const pct = (it.fat / totalFat) * 100;
+          const barW = it.fat > 0 ? (it.fat / maxVal) * 100 : 2;
+          const isSel = biState.item === it.item;
+          const dimmed = biState.item !== 'TODOS' && !isSel;
+          const isProd = it.tipo === 'Produto';
+          return `
+            <button type="button" onclick="toggleBiItem(${JSON.stringify(it.item).replace(/"/g, '&quot;')})" class="w-full text-left p-2 rounded-xl border ${isSel ? 'border-[#F2C811] bg-[#F2C811]/10' : 'border-[#1e2530] bg-[#141923] hover:border-zinc-600'} ${dimmed ? 'opacity-35' : ''} transition cursor-pointer">
+              <div class="flex items-center justify-between text-xs gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="badge ${isProd ? 'bg-purple-500/20 text-purple-300' : 'bg-blue-500/20 text-blue-300'} text-[9px]">${isProd ? 'Prod' : 'Serv'}</span>
+                  <span class="font-semibold text-white truncate">${escHtmlBI(it.item)}</span>
+                </div>
+                <span class="font-mono-code font-bold text-amber-300 whitespace-nowrap">${fmtBRL(it.fat)}</span>
+              </div>
+              <div class="w-full bg-[#07090d] rounded-full h-1.5 my-1.5 overflow-hidden">
+                <div class="${isSel ? 'bg-[#F2C811]' : (isProd ? 'bg-purple-500' : 'bg-emerald-500')} h-1.5 rounded-full" style="width:${barW.toFixed(1)}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-[#94a3b8] font-mono-code">
+                <span>${it.qtd.toLocaleString('pt-BR')} unid.</span>
+                <span>${pct.toFixed(1)}% da receita</span>
+              </div>
+            </button>
+          `;
+        }).join('') : '<p class="text-xs text-zinc-500 italic p-3">Sem dados para o filtro atual.</p>';
+      }
+
+      function renderBiHeatmap(cube) {
+        const box = document.getElementById('bi-chart-heatmap');
+        const peakBadge = document.getElementById('bi-heatmap-peak');
+        if (!box) return;
+        const rows = filterBiRows(cube, 'heatmap');
+        const grid = Array.from({ length: 7 }, () => Array.from({ length: 24 }, () => ({ fat: 0, malas: 0 })));
+        let maxCell = 1;
+        let peakCell = null;
+
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const w = getDayWeekday(cube, r[0]);
+          const h = r[1];
+          const c = grid[w][h];
+          c.fat += r[8];
+          c.malas += r[10];
+          if (c.fat > maxCell) maxCell = c.fat;
+          if (!peakCell || c.fat > peakCell.fat) peakCell = { w, h, fat: c.fat, malas: c.malas };
+        }
+
+        if (peakBadge) {
+          peakBadge.textContent = peakCell && peakCell.fat > 0
+            ? `Pico: ${BI_DAYS_PT[peakCell.w]} ${String(peakCell.h).padStart(2,'0')}h (${fmtBRL(peakCell.fat)})`
+            : 'Sem dados';
+        }
+
+        const heatColor = (val, isSel) => {
+          if (isSel) return 'background: rgba(242, 200, 17, 0.85); color: #09090b; font-weight: 800;';
+          if (!val) return 'background: #10141d; color: #334155;';
+          const ratio = val / maxCell;
+          if (ratio > 0.75) return 'background: rgba(245, 158, 11, 0.75); color: #fff; font-weight: 700;';
+          if (ratio > 0.45) return 'background: rgba(59, 130, 246, 0.65); color: #fff;';
+          if (ratio > 0.2) return 'background: rgba(37, 99, 235, 0.35); color: #cbd5e1;';
+          return 'background: rgba(30, 41, 59, 0.65); color: #94a3b8;';
+        };
+
+        window._biHeatTips = {};
+        let html = '<table class="w-full border-collapse text-[10px] font-mono-code min-w-[680px]"><thead><tr><th class="p-1 text-left text-[#94a3b8]">Dia\\H</th>';
+        for (let h = 0; h < 24; h++) {
+          const isH = biState.selectedHour === h;
+          html += `<th onclick="toggleBiHour(${h})" class="p-1 text-center cursor-pointer rounded ${isH ? 'bg-[#F2C811] text-zinc-950 font-black' : 'text-[#94a3b8] hover:text-white hover:bg-[#141923]'}" title="Filtrar ${String(h).padStart(2,'0')}h">${String(h).padStart(2,'0')}</th>`;
+        }
+        html += '</tr></thead><tbody>';
+
+        for (let w = 0; w < 7; w++) {
+          const isW = biState.selectedWeekday === w;
+          html += `<tr><td onclick="toggleBiWeekday(${w})" class="p-1 font-bold cursor-pointer rounded ${isW ? 'bg-[#F2C811] text-zinc-950' : 'text-zinc-300 hover:bg-[#141923]'}">${BI_DAYS_PT[w]}</td>`;
+          for (let h = 0; h < 24; h++) {
+            const c = grid[w][h];
+            const isSel = (biState.selectedWeekday === null || biState.selectedWeekday === w) &&
+                          (biState.selectedHour === null || biState.selectedHour === h) &&
+                          (biState.selectedWeekday !== null || biState.selectedHour !== null);
+            const key = `${w}_${h}`;
+            window._biHeatTips[key] = `<div class="font-bold text-[#F2C811]">${BI_DAYS_PT[w]} • ${String(h).padStart(2,'0')}:00–${String(h).padStart(2,'0')}:59</div><div>Faturamento: <strong>${fmtBRL(c.fat)}</strong></div><div>Malas: <strong class="text-emerald-300">${c.malas.toLocaleString('pt-BR')}</strong></div><div class="text-[10px] text-zinc-400 mt-1">Clique para cruzar Dia × Hora</div>`;
+            const kVal = c.fat >= 1000 ? Math.round(c.fat / 1000) + 'k' : (c.fat > 0 ? Math.round(c.fat) : '');
+            html += `<td onclick="toggleBiHeatCell(${w}, ${h})" onmousemove="biShowHeatTip(event, '${key}')" onmouseleave="biHideTip()" style="${heatColor(c.fat, isSel)}" class="p-1 text-center border border-[#07090d] rounded-sm cursor-pointer hover:ring-1 hover:ring-white/60">${kVal}</td>`;
+          }
+          html += '</tr>';
+        }
+        html += '</tbody></table>';
+        box.innerHTML = html;
+      }
+
+      window.biShowHeatTip = function(evt, key) {
+        if (window._biHeatTips && window._biHeatTips[key]) showBiTooltip(evt, window._biHeatTips[key]);
+      };
+
+      function renderBiPaymentsChart(cube) {
+        const box = document.getElementById('bi-chart-payments');
+        if (!box) return;
+        const rows = filterBiRows(cube, 'pagamento');
+        const { pags } = cube.dims;
+        const map = {};
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const p = pags[r[6]];
+          if (!map[p]) map[p] = { pag: p, fat: 0, qtd: 0 };
+          map[p].fat += r[8];
+          map[p].qtd += r[9];
+        }
+        const list = Object.values(map).sort((a, b) => b.fat - a.fat || b.qtd - a.qtd).slice(0, 8);
+        const totalFat = list.reduce((s, x) => s + x.fat, 0) || 1;
+        const maxFat = Math.max(1, ...list.map(x => x.fat));
+
+        box.innerHTML = list.map(p => {
+          const pct = (p.fat / totalFat) * 100;
+          const barW = p.fat > 0 ? (p.fat / maxFat) * 100 : 2;
+          const isSel = biState.pagamento === p.pag;
+          const dimmed = biState.pagamento !== 'TODOS' && !isSel;
+          return `
+            <button type="button" onclick="toggleBiPagamento(${JSON.stringify(p.pag).replace(/"/g, '&quot;')})" class="w-full text-left px-2.5 py-1.5 rounded-xl border ${isSel ? 'border-[#F2C811] bg-[#F2C811]/10' : 'border-[#1e2530] bg-[#141923] hover:border-zinc-600'} ${dimmed ? 'opacity-35' : ''} transition cursor-pointer">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-white truncate">${escHtmlBI(formatarPagamentoBI(p.pag))}</span>
+                <span class="font-mono-code text-zinc-200 font-bold">${fmtBRL(p.fat)} <span class="text-[10px] text-[#94a3b8]">(${pct.toFixed(1)}%)</span></span>
+              </div>
+              <div class="w-full bg-[#07090d] rounded-full h-1.5 mt-1 overflow-hidden">
+                <div class="${isSel ? 'bg-[#F2C811]' : 'bg-cyan-400'} h-1.5 rounded-full" style="width:${barW.toFixed(1)}%"></div>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderBiWeekdaysChart(cube) {
+        const box = document.getElementById('bi-chart-weekdays');
+        if (!box) return;
+        const rows = filterBiRows(cube, 'selectedWeekday');
+        const map = Array.from({ length: 7 }, (_, w) => ({ w, fat: 0, malas: 0, days: new Set() }));
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const w = getDayWeekday(cube, r[0]);
+          map[w].fat += r[8];
+          map[w].malas += r[10];
+          map[w].days.add(r[0]);
+        }
+        const maxAvg = Math.max(1, ...map.map(x => x.days.size ? x.fat / x.days.size : 0));
+
+        box.innerHTML = map.map(item => {
+          const avg = item.days.size ? item.fat / item.days.size : 0;
+          const barW = (avg / maxAvg) * 100;
+          const isSel = biState.selectedWeekday === item.w;
+          const dimmed = biState.selectedWeekday !== null && !isSel;
+          return `
+            <button type="button" onclick="toggleBiWeekday(${item.w})" class="w-full text-left px-2.5 py-1.5 rounded-xl border ${isSel ? 'border-[#F2C811] bg-[#F2C811]/10' : 'border-[#1e2530] bg-[#141923] hover:border-zinc-600'} ${dimmed ? 'opacity-35' : ''} transition cursor-pointer">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-white">${BI_DAYS_PT[item.w]} <span class="text-[10px] font-normal text-[#94a3b8]">(${item.days.size}d)</span></span>
+                <span class="font-mono-code font-bold text-emerald-300">${fmtBRL(avg)}/dia</span>
+              </div>
+              <div class="w-full bg-[#07090d] rounded-full h-1.5 mt-1 overflow-hidden">
+                <div class="${isSel ? 'bg-[#F2C811]' : 'bg-emerald-500'} h-1.5 rounded-full" style="width:${barW.toFixed(1)}%"></div>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderBiColabsTable(cube) {
+        const tbody = document.getElementById('bi-table-colabs');
+        if (!tbody) return;
+        const rows = filterBiRows(cube, 'func');
+        const { funcs, turnos, tipos } = cube.dims;
+        const map = {};
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const nm = funcs[r[7]];
+          const tr = turnos[r[3]];
+          const isProd = tipos[r[4]] === 'Produto';
+          if (!map[nm]) map[nm] = { nome: nm, turno: tr, fat: 0, malas: 0, prod: 0, fatByTurno: { A: 0, B: 0, D: 0 } };
+          map[nm].fat += r[8];
+          map[nm].malas += r[10];
+          if (isProd) map[nm].prod += r[9];
+          map[nm].fatByTurno[tr] = (map[nm].fatByTurno[tr] || 0) + r[8];
+        }
+
+        let list = Object.values(map).map(c => {
+          const bestTurno = Object.entries(c.fatByTurno).sort((a, b) => b[1] - a[1])[0]?.[0] || c.turno;
+          return { ...c, turno: bestTurno, media: c.malas > 0 ? c.fat / c.malas : 0 };
+        });
+
+        const totalFat = list.reduce((s, x) => s + x.fat, 0) || 1;
+        const maxFat = Math.max(1, ...list.map(x => x.fat));
+
+        if (biState.colabSearch.trim()) {
+          const q = biState.colabSearch.toLowerCase().trim();
+          list = list.filter(c => c.nome.toLowerCase().includes(q));
+        }
+
+        const dir = biState.colabSortDir === 'asc' ? 1 : -1;
+        list.sort((a, b) => {
+          if (biState.colabSortBy === 'nome') return a.nome.localeCompare(b.nome, 'pt-BR') * dir;
+          return ((a[biState.colabSortBy] || 0) - (b[biState.colabSortBy] || 0)) * dir;
+        });
+
+        const corTurno = { A: 'text-blue-300 bg-blue-500/20', B: 'text-amber-300 bg-amber-500/20', D: 'text-purple-300 bg-purple-500/20' };
+
+        tbody.innerHTML = list.length ? list.map((c, idx) => {
+          const share = (c.fat / totalFat) * 100;
+          const barW = (c.fat / maxFat) * 100;
+          const isSel = biState.func === c.nome;
+          const dimmed = biState.func !== 'TODOS' && !isSel;
+          const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}º`;
+          return `
+            <tr onclick="toggleBiFunc(${JSON.stringify(c.nome).replace(/"/g, '&quot;')})" class="cursor-pointer transition ${isSel ? 'bg-[#F2C811]/15' : 'hover:bg-[#141923]'} ${dimmed ? 'opacity-35' : ''}">
+              <td class="py-2 px-3 text-center font-bold text-zinc-300">${medal}</td>
+              <td class="py-2 px-3 font-semibold text-white capitalize">${escHtmlBI(c.nome.toLowerCase())}</td>
+              <td class="py-2 px-3 text-center"><span class="badge ${corTurno[c.turno] || 'bg-zinc-800 text-zinc-300'}">${c.turno}</span></td>
+              <td class="py-2 px-3 text-right font-mono-code text-blue-300">${c.malas.toLocaleString('pt-BR')}</td>
+              <td class="py-2 px-3 text-right font-mono-code text-purple-300">${c.prod.toLocaleString('pt-BR')}</td>
+              <td class="py-2 px-3 text-right font-mono-code text-amber-300">${fmtBRL(c.media)}</td>
+              <td class="py-2 px-3 text-right font-mono-code font-bold text-emerald-400 relative">
+                <div class="relative z-10">${fmtBRL(c.fat)}</div>
+                <div class="h-1 bg-emerald-500/40 rounded-full mt-0.5 ml-auto" style="width:${barW.toFixed(1)}%"></div>
+              </td>
+              <td class="py-2 px-3 text-right font-mono-code text-zinc-300">${share.toFixed(2)}%</td>
+            </tr>
+          `;
+        }).join('') : '<tr><td colspan="8" class="py-6 text-center text-zinc-500">Nenhum colaborador encontrado para os filtros selecionados.</td></tr>';
+      }
+
+      window.renderPowerBI = function() {
+        const cube = getBiCube();
+        const infoEl = document.getElementById('bi-dataset-info');
+        if (!cube) {
+          if (infoEl) infoEl.textContent = 'Nenhum dado detalhado carregado — use "Carregar Planilha no BI".';
+          return;
+        }
+        if (infoEl) {
+          const totalLinhas = cube.rows.reduce((s, r) => s + r[9], 0);
+          infoEl.textContent = `${cube.periodo} • ${totalLinhas.toLocaleString('pt-BR')} registros • ${cube.arquivo || 'OneBoss'} (${cube.atualizadoEm || ''})`;
+        }
+        if (biState.dayEnd > (cube.totalDiasMes || 31)) biState.dayEnd = cube.totalDiasMes || 31;
+        populateBiSlicers(cube);
+        renderBiChips(cube);
+
+        const filteredRows = filterBiRows(cube, null);
+        renderBiKPIs(cube, filteredRows);
+        renderBiDailyChart(cube);
+        renderBiTurnosChart(cube);
+        renderBiTerminalsChart(cube);
+        renderBiItemsChart(cube);
+        renderBiHeatmap(cube);
+        renderBiPaymentsChart(cube);
+        renderBiWeekdaysChart(cube);
+        renderBiColabsTable(cube);
+      };
+
+      window.onBiSlicerChange = function() {
+        const s = parseInt(document.getElementById('bi-slicer-day-start')?.value || '1', 10);
+        const e = parseInt(document.getElementById('bi-slicer-day-end')?.value || '31', 10);
+        biState.dayStart = Math.min(s, e);
+        biState.dayEnd = Math.max(s, e);
+        biState.turno = document.getElementById('bi-slicer-turno')?.value || 'TODOS';
+        biState.tipo = document.getElementById('bi-slicer-tipo')?.value || 'TODOS';
+        biState.terminal = document.getElementById('bi-slicer-terminal')?.value || 'TODOS';
+        biState.pagamento = document.getElementById('bi-slicer-pagamento')?.value || 'TODOS';
+        biState.func = document.getElementById('bi-slicer-func')?.value || 'TODOS';
+        renderPowerBI();
+      };
+
+      window.setBiDayPreset = function(start, end) {
+        const cube = getBiCube();
+        const maxD = cube?.totalDiasMes || 31;
+        biState.dayStart = Math.max(1, start);
+        biState.dayEnd = Math.min(maxD, end);
+        biState.selectedDay = null;
+        renderPowerBI();
+      };
+
+      window.resetBiFilters = function() {
+        const cube = getBiCube();
+        biState.dayStart = 1;
+        biState.dayEnd = cube?.totalDiasMes || 31;
+        biState.selectedDay = null;
+        biState.selectedWeekday = null;
+        biState.selectedHour = null;
+        biState.turno = 'TODOS';
+        biState.tipo = 'TODOS';
+        biState.terminal = 'TODOS';
+        biState.pagamento = 'TODOS';
+        biState.item = 'TODOS';
+        biState.func = 'TODOS';
+        biState.colabSearch = '';
+        const searchEl = document.getElementById('bi-colab-search');
+        if (searchEl) searchEl.value = '';
+        renderPowerBI();
+      };
+
+      window.clearBiChip = function(idx) {
+        if (window._biChipClearHandlers && window._biChipClearHandlers[idx]) {
+          window._biChipClearHandlers[idx]();
+          renderPowerBI();
+        }
+      };
+
+      window.toggleBiDay = function(d) { biState.selectedDay = (biState.selectedDay === d) ? null : d; renderPowerBI(); };
+      window.toggleBiTurno = function(t) { biState.turno = (biState.turno === t) ? 'TODOS' : t; renderPowerBI(); };
+      window.toggleBiTerminal = function(term) { biState.terminal = (biState.terminal === term) ? 'TODOS' : term; renderPowerBI(); };
+      window.toggleBiItem = function(item) { biState.item = (biState.item === item) ? 'TODOS' : item; renderPowerBI(); };
+      window.toggleBiPagamento = function(pag) { biState.pagamento = (biState.pagamento === pag) ? 'TODOS' : pag; renderPowerBI(); };
+      window.toggleBiFunc = function(fn) { biState.func = (biState.func === fn) ? 'TODOS' : fn; renderPowerBI(); };
+      window.toggleBiWeekday = function(w) { biState.selectedWeekday = (biState.selectedWeekday === w) ? null : w; renderPowerBI(); };
+      window.toggleBiHour = function(h) { biState.selectedHour = (biState.selectedHour === h) ? null : h; renderPowerBI(); };
+      window.toggleBiHeatCell = function(w, h) {
+        if (biState.selectedWeekday === w && biState.selectedHour === h) {
+          biState.selectedWeekday = null;
+          biState.selectedHour = null;
+        } else {
+          biState.selectedWeekday = w;
+          biState.selectedHour = h;
+        }
+        renderPowerBI();
+      };
+
+      window.setBiDailyMetric = function(metric) {
+        biState.dailyMetric = metric;
+        const bFat = document.getElementById('bi-metric-fat');
+        const bMalas = document.getElementById('bi-metric-malas');
+        if (bFat && bMalas) {
+          bFat.className = metric === 'fat' ? 'px-2.5 py-1 rounded text-[11px] font-bold bg-[#F2C811] text-zinc-950 cursor-pointer' : 'px-2.5 py-1 rounded text-[11px] font-bold text-zinc-400 hover:text-white cursor-pointer';
+          bMalas.className = metric === 'malas' ? 'px-2.5 py-1 rounded text-[11px] font-bold bg-[#F2C811] text-zinc-950 cursor-pointer' : 'px-2.5 py-1 rounded text-[11px] font-bold text-zinc-400 hover:text-white cursor-pointer';
+        }
+        renderPowerBI();
+      };
+
+      window.onBiColabSearch = function(val) {
+        biState.colabSearch = val || '';
+        const cube = getBiCube();
+        if (cube) renderBiColabsTable(cube);
+      };
+
+      window.sortBiColabs = function(col) {
+        if (biState.colabSortBy === col) {
+          biState.colabSortDir = biState.colabSortDir === 'desc' ? 'asc' : 'desc';
+        } else {
+          biState.colabSortBy = col;
+          biState.colabSortDir = col === 'nome' ? 'asc' : 'desc';
+        }
+        ['nome', 'malas', 'prod', 'media', 'fat'].forEach(k => {
+          const el = document.getElementById('bi-sort-' + k);
+          if (el) el.textContent = (k === biState.colabSortBy) ? (biState.colabSortDir === 'desc' ? '▼' : '▲') : '';
+        });
+        const cube = getBiCube();
+        if (cube) renderBiColabsTable(cube);
+      };
+
+      window.exportarPrintBI = function() {
+        const root = document.getElementById('bi-dashboard-root');
+        const btn = document.getElementById('btn-bi-print');
+        if (!root || typeof html2canvas === 'undefined') return;
+        const orig = btn ? btn.innerHTML : '';
+        if (btn) btn.innerHTML = '<span>⏳</span><span>Gerando...</span>';
+        html2canvas(root, { backgroundColor: '#07090d', scale: 1.5, useCORS: true, logging: false }).then(canvas => {
+          const a = document.createElement('a');
+          a.download = `PowerBI_GRU_${(getBiCube()?.mes || 'atual')}.png`;
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+          if (btn) { btn.innerHTML = '<span>✅</span><span>Baixado!</span>'; setTimeout(() => { btn.innerHTML = orig; }, 2000); }
+        }).catch(() => { if (btn) btn.innerHTML = orig; });
+      };
+
+      window.handleBIFileUpload = function(event) {
+        const file = event?.target?.files?.[0];
+        if (!file || typeof XLSX === 'undefined') return;
+        const btn = document.getElementById('btn-bi-upload');
+        const orig = btn ? btn.innerHTML : '';
+        if (btn) btn.innerHTML = '<span>⏳</span><span>Processando...</span>';
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array', cellDates: true });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            const jsonRows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+            const agg = new Map();
+            let maxDt = null;
+            const normKey = (obj, candidates) => {
+              for (const k of Object.keys(obj)) {
+                const kn = k.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+                if (candidates.some(c => kn === c || kn.includes(c))) return k;
+              }
+              return null;
+            };
+            if (!jsonRows.length) throw new Error('Planilha vazia');
+            const s0 = jsonRows[0];
+            const kFunc = normKey(s0, ['funcionario', 'operador', 'nome']);
+            const kVal = normKey(s0, ['valor']);
+            const kTipo = normKey(s0, ['tipo']);
+            const kItem = normKey(s0, ['item']);
+            const kTerm = normKey(s0, ['terminal']);
+            const kPag = normKey(s0, ['forma de pagamento', 'pagamento']);
+            const kTid = normKey(s0, ['turno id', 'turnoid']);
+            const kTnum = normKey(s0, ['turno']);
+            const kDt = normKey(s0, ['data do turno', 'data']);
+            const kHr = normKey(s0, ['hora']);
+
+            const parseDateVal = (v) => {
+              if (v instanceof Date && !isNaN(v.getTime())) return v;
+              if (typeof v === 'number') {
+                const d = XLSX.SSF.parse_date_code(v);
+                if (d) return new Date(d.y, d.m - 1, d.d, d.H || 0, d.M || 0);
+              }
+              const s = String(v || '').trim();
+              if (!s) return null;
+              const dt = new Date(s.includes('/') ? s.split(' ')[0].split('/').reverse().join('-') + ' ' + (s.split(' ')[1] || '00:00') : s);
+              return isNaN(dt.getTime()) ? null : dt;
+            };
+
+            for (const row of jsonRows) {
+              const func = String(row[kFunc] || '').trim();
+              if (!func || func.toLowerCase() === 'total') continue;
+              let rawV = row[kVal];
+              if (typeof rawV === 'string') rawV = rawV.replace(/[^0-9,.-]/g, '').replace(/\./g, '').replace(',', '.');
+              const val = parseFloat(rawV) || 0;
+              const tipo = String(row[kTipo] || 'Outro').trim() || 'Outro';
+              const item = String(row[kItem] || 'Outro').trim() || 'Outro';
+              const term = String(row[kTerm] || 'N/A').trim() || 'N/A';
+              const pag = String(row[kPag] || '').trim() || 'Cortesia / S/ Pag.';
+              const turno = typeof inferirTurnoOneBoss === 'function'
+                ? inferirTurnoOneBoss(func, String(row[kTid] || ''), String(row[kTnum] || ''), '')
+                : 'B';
+              const dtObj = parseDateVal(row[kDt]);
+              const hrObj = parseDateVal(row[kHr]);
+              if (dtObj && (!maxDt || dtObj > maxDt)) maxDt = dtObj;
+              const d = dtObj ? dtObj.getDate() : 1;
+              const h = hrObj ? hrObj.getHours() : (dtObj ? dtObj.getHours() : 0);
+              const isMala = (/servi/i.test(tipo) || /aerobag|lacre|reembalar/i.test(item)) ? 1 : 0;
+
+              const key = `${d}|${h}|${term}|${turno}|${tipo}|${item}|${pag}|${func}`;
+              let entry = agg.get(key);
+              if (!entry) {
+                entry = { d, h, term, turno, tipo, item, pag, func, v: 0, n: 0, m: 0 };
+                agg.set(key, entry);
+              }
+              entry.v += val;
+              entry.n += 1;
+              entry.m += isMala;
+            }
+
+            const arr = Array.from(agg.values());
+            const terms = [...new Set(arr.map(x => x.term))].sort();
+            const turnos = ['A', 'B', 'D'];
+            const tipos = [...new Set(arr.map(x => x.tipo))].sort();
+            const items = [...new Set(arr.map(x => x.item))].sort();
+            const pags = [...new Set(arr.map(x => x.pag))].sort();
+            const funcs = [...new Set(arr.map(x => x.func))].sort();
+            const mMap = (l) => Object.fromEntries(l.map((v, i) => [v, i]));
+            const tM = mMap(terms), trM = mMap(turnos), tpM = mMap(tipos), itM = mMap(items), pM = mMap(pags), fM = mMap(funcs);
+
+            const ref = maxDt || new Date();
+            const ano = ref.getFullYear();
+            const mesNum = ref.getMonth() + 1;
+            const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+            window.BI_DADOS_MES = {
+              mes: `${ano}-${String(mesNum).padStart(2, '0')}`,
+              periodo: `${MESES[mesNum - 1]} / ${ano}`,
+              ano,
+              mesNum,
+              totalDiasMes: new Date(ano, mesNum, 0).getDate(),
+              arquivo: file.name,
+              atualizadoEm: 'Importado no navegador',
+              dims: { terms, turnos, tipos, items, pags, funcs },
+              rows: arr.map(x => [x.d, x.h, tM[x.term], trM[x.turno] ?? 1, tpM[x.tipo], itM[x.item], pM[x.pag], fM[x.func], Math.round(x.v), x.n, x.m])
+            };
+            resetBiFilters();
+          } catch (err) {
+            alert('Erro ao carregar planilha no BI: ' + err.message);
+          } finally {
+            if (btn) btn.innerHTML = orig;
+            if (event?.target) event.target.value = '';
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      };
+    })();
     </script>
   </main>
 
