@@ -1,6 +1,6 @@
 Resumo de Desempenho Parcial (31 Dias de Operação)
 
-Resultado Atual: Faturamento de R$ 2.003.223,00 com um volume de 12.799 malas movimentadas (Média atual de R$ 64.620,10/dia).
+Resultado Atual: Faturamento de R$ 2.003.223,00 com um volume de 11.364 malas movimentadas (Média atual de R$ 64.620,10/dia).
 
 Projeção Final do Mês: R$ 2.003.223,00. 🥉 Dentro da Meta Bronze (Base).
 
@@ -8,10 +8,10 @@ Meta Bronze atingida com sucesso! Rumo à Meta Prata (R$ 2.100.000,00).
 
 Participação por Turno:
 
-Turno B (Destaque): 56,65% do faturamento (R$ 1.134.851,00 / 7.298 malas) • Média: R$ 36.608,10/dia.
+Turno B (Destaque): 56,65% do faturamento (R$ 1.134.851,00 / 6.502 malas) • Média: R$ 36.608,10/dia.
 
-Turno A: 33,67% do faturamento (R$ 674.510,00 / 4.403 malas) • Média: R$ 21.758,39/dia.
+Turno A: 33,67% do faturamento (R$ 674.510,00 / 3.809 malas) • Média: R$ 21.758,39/dia.
 
-Turno C: 9,68% do faturamento (R$ 193.862,00 / 1.098 malas) • Média: R$ 6.253,61/dia.
+Turno C: 9,68% do faturamento (R$ 193.862,00 / 1.053 malas) • Média: R$ 6.253,61/dia.
 
-Total de Malas (Geral): 12.799 malas (31 Dias de operação)
+Total de Malas (Geral): 11.364 malas (31 Dias de operação)

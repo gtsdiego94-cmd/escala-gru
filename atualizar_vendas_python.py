@@ -83,6 +83,46 @@ def achar_ultimo_relatorio():
 
     return candidatos[0][0]
 
+def detectar_linhas_tachadas_ou_vermelhas(caminho_xlsx):
+    """Detecta índices de linhas (0-based do DataFrame) marcadas com texto riscado ou fonte vermelha no Excel."""
+    linhas_marcadas = set()
+    if not (caminho_xlsx.lower().endswith(".xlsx") or caminho_xlsx.lower().endswith(".xlsm")):
+        return linhas_marcadas
+    try:
+        import openpyxl
+        wb = openpyxl.load_workbook(caminho_xlsx, read_only=True, data_only=True)
+        ws = wb.active
+        cores_cancel = ("FF0000", "C00000", "9C0006", "DC2626", "EF4444", "B91C1C", "991B1B")
+        for idx_excel, row_cells in enumerate(ws.iter_rows(min_row=2), start=0):
+            for cell in row_cells:
+                if cell.font:
+                    if cell.font.strike:
+                        linhas_marcadas.add(idx_excel)
+                        break
+                    rgb = str(cell.font.color.rgb).upper() if (cell.font.color and cell.font.color.rgb) else ""
+                    if any(rgb.endswith(c) for c in cores_cancel):
+                        linhas_marcadas.add(idx_excel)
+                        break
+                if cell.fill and cell.fill.fill_type and cell.fill.fill_type != "none" and cell.fill.fgColor:
+                    fg = str(cell.fill.fgColor.rgb).upper() if cell.fill.fgColor.rgb else ""
+                    if fg.endswith("FFC7CE") or fg.endswith("FCA5A5") or fg.endswith("FEE2E2"):
+                        linhas_marcadas.add(idx_excel)
+                        break
+        wb.close()
+    except Exception:
+        pass
+    return linhas_marcadas
+
+def linha_tem_texto_cancelado(row, cols_texto):
+    termos = ("cancel", "estorn", "anul", "inutil")
+    for c in cols_texto:
+        val = row.get(c)
+        if pd.notna(val):
+            s = str(val).strip().lower()
+            if any(t in s for t in termos):
+                return True
+    return False
+
 def fmt_brl(v):
     return f"R$ {v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
@@ -104,44 +144,53 @@ def processar_relatorio():
     else:
         df = pd.read_csv(arquivo, encoding="latin1", sep=None, engine="python")
 
-    total_linhas = len(df)
-    print(f"📊 Total de registros lidos: {total_linhas}")
+    total_bruto = len(df)
+    print(f"📊 Total de registros lidos: {total_bruto}")
 
     # Identifica colunas
     col_valor = "Valor" if "Valor" in df.columns else "Total Venda"
+    col_total_venda = "Total Venda" if "Total Venda" in df.columns else ""
     col_func = "Funcionário" if "Funcionário" in df.columns else ("Funcionario" if "Funcionario" in df.columns else "Nome")
     col_tipo = "Tipo" if "Tipo" in df.columns else ""
     col_item = "Item" if "Item" in df.columns else ""
     col_tid = "Turno ID" if "Turno ID" in df.columns else "TurnoID"
     col_tnum = "Turno" if "Turno" in df.columns else ""
+    col_term = "Terminal" if "Terminal" in df.columns else ""
+    col_pag = "Forma de Pagamento" if "Forma de Pagamento" in df.columns else ""
+    cols_texto_check = [c for c in df.columns if any(k in str(c).lower() for k in ("status", "situac", "situaç", "cancel", "obs", "tipo", "item", "pagamento"))]
+
+    linhas_estilo_cancel = detectar_linhas_tachadas_ou_vermelhas(arquivo)
 
     fat_total = 0.0
     malas_total = 0
+    total_linhas = 0
+    ignoradas_cancel_zero = 0
     turnos = {
         'A': {'fat': 0.0, 'malas': 0},
         'B': {'fat': 0.0, 'malas': 0},
         'D': {'fat': 0.0, 'malas': 0}
     }
     colabs_map = {}
+    bi_agg = {}
     data_ultima = datetime.now().strftime("%d/%m/%Y")
 
-    # Contagem dinâmica de dias de operação
-    dias_unicos = set()
+    # Identificar coluna de data
+    col_dt_encontrada = None
     for col_dt in ["Data do Turno", "Data", "DATA"]:
         if col_dt in df.columns:
-            try:
-                s = pd.to_datetime(df[col_dt], errors='coerce').dt.date.dropna()
-                if len(s) > 0:
-                    dias_unicos = set(s)
-                    break
-            except:
-                pass
+            col_dt_encontrada = col_dt
+            break
+    col_hr_encontrada = "Hora" if "Hora" in df.columns else col_dt_encontrada
 
-    dias_operacao = len(dias_unicos) if len(dias_unicos) > 0 else datetime.now().day
+    dias_unicos = set()
 
-    for _, row in df.iterrows():
+    for idx_row, row in df.iterrows():
         func_nome = str(row[col_func]).strip() if pd.notna(row[col_func]) else ""
         if not func_nome or func_nome.lower() == "total":
+            continue
+
+        if idx_row in linhas_estilo_cancel or linha_tem_texto_cancelado(row, cols_texto_check):
+            ignoradas_cancel_zero += 1
             continue
 
         raw_val = row[col_valor]
@@ -152,6 +201,19 @@ def processar_relatorio():
         except:
             val = 0.0
 
+        # Ignora linhas zeradas / estornadas / apoio R$ 0 / canceladas
+        if val <= 0:
+            ignoradas_cancel_zero += 1
+            continue
+        if col_total_venda and pd.notna(row[col_total_venda]):
+            try:
+                tv = float(str(row[col_total_venda]).replace("R$", "").replace(".", "").replace(",", ".").strip())
+                if tv <= 0:
+                    ignoradas_cancel_zero += 1
+                    continue
+            except:
+                pass
+
         tipo_str = str(row[col_tipo]).lower() if col_tipo and pd.notna(row[col_tipo]) else ""
         item_str = str(row[col_item]).lower() if col_item and pd.notna(row[col_item]) else ""
         is_mala = "servi" in tipo_str or "aerobag" in item_str or "lacre" in item_str or "reembalar" in item_str
@@ -160,6 +222,7 @@ def processar_relatorio():
         tnum = row[col_tnum] if col_tnum in row else ""
         turno = inferir_turno(func_nome, tid, tnum)
 
+        total_linhas += 1
         fat_total += val
         if is_mala: malas_total += 1
 
@@ -171,6 +234,38 @@ def processar_relatorio():
             colabs_map[k] = {'nome': func_nome, 'turno': turno, 'fat': 0.0, 'malas': 0}
         colabs_map[k]['fat'] += val
         if is_mala: colabs_map[k]['malas'] += 1
+
+        # Data e hora para dias_unicos e cubo BI
+        d_num, h_num = 1, 0
+        if col_dt_encontrada and pd.notna(row[col_dt_encontrada]):
+            try:
+                dt_parsed = pd.to_datetime(row[col_dt_encontrada], errors='coerce')
+                if pd.notna(dt_parsed):
+                    dias_unicos.add(dt_parsed.date())
+                    d_num = int(dt_parsed.day)
+            except:
+                pass
+        if col_hr_encontrada and pd.notna(row[col_hr_encontrada]):
+            try:
+                hr_parsed = pd.to_datetime(row[col_hr_encontrada], errors='coerce')
+                if pd.notna(hr_parsed):
+                    h_num = int(hr_parsed.hour)
+            except:
+                pass
+
+        term_val = str(row[col_term]).strip() if col_term and pd.notna(row[col_term]) else "N/A"
+        tipo_val = str(row[col_tipo]).strip() if col_tipo and pd.notna(row[col_tipo]) else "Outro"
+        item_val = str(row[col_item]).strip() if col_item and pd.notna(row[col_item]) else "Outro"
+        pag_val = str(row[col_pag]).strip() if col_pag and pd.notna(row[col_pag]) else "Cortesia / S/ Pag."
+        bi_key = (d_num, h_num, term_val, turno, tipo_val, item_val, pag_val, func_nome)
+        if bi_key not in bi_agg:
+            bi_agg[bi_key] = [0.0, 0, 0]
+        bi_agg[bi_key][0] += val
+        bi_agg[bi_key][1] += 1
+        bi_agg[bi_key][2] += (1 if is_mala else 0)
+
+    dias_operacao = len(dias_unicos) if len(dias_unicos) > 0 else datetime.now().day
+    print(f"🧹 Linhas zeradas/canceladas removidas: {ignoradas_cancel_zero} | Válidas: {total_linhas}")
 
     colabs_list = []
     for c in sorted(colabs_map.values(), key=lambda x: x['fat'], reverse=True):
@@ -354,7 +449,49 @@ def processar_relatorio():
         else:
             print("⚠️ Aviso: bloco DADOS_ATUAIS não localizado no index.html")
 
-    # 1. Resumo Operacional para WhatsApp (Turnos & Top Colaboradores)
+    # 1b. Atualizar cubo limpo para a aba Power BI (bi_dados_mes.js)
+    try:
+        bi_terms = sorted({k[2] for k in bi_agg})
+        bi_turnos = ['A', 'B', 'D']
+        bi_tipos = sorted({k[4] for k in bi_agg})
+        bi_items = sorted({k[5] for k in bi_agg})
+        bi_pags = sorted({k[6] for k in bi_agg})
+        bi_funcs = sorted({k[7] for k in bi_agg})
+
+        i_term = {v: i for i, v in enumerate(bi_terms)}
+        i_turno = {v: i for i, v in enumerate(bi_turnos)}
+        i_tipo = {v: i for i, v in enumerate(bi_tipos)}
+        i_item = {v: i for i, v in enumerate(bi_items)}
+        i_pag = {v: i for i, v in enumerate(bi_pags)}
+        i_func = {v: i for i, v in enumerate(bi_funcs)}
+
+        bi_rows = []
+        for (d_n, h_n, t_v, tr_v, tp_v, it_v, pg_v, fn_v), (v_sum, n_cnt, m_cnt) in bi_agg.items():
+            v_clean = int(round(v_sum)) if abs(v_sum - round(v_sum)) < 1e-6 else round(v_sum, 2)
+            bi_rows.append([d_n, h_n, i_term[t_v], i_turno[tr_v], i_tipo[tp_v], i_item[it_v], i_pag[pg_v], i_func[fn_v], v_clean, n_cnt, m_cnt])
+
+        bi_cube = {
+            "mes": chave_mes,
+            "periodo": periodo_str,
+            "ano": ano_atual,
+            "mesNum": mes_atual,
+            "totalDiasMes": total_dias_mes,
+            "arquivo": os.path.basename(arquivo),
+            "atualizadoEm": datetime.now().strftime("%d/%m/%Y %H:%M"),
+            "dims": {"terms": bi_terms, "turnos": bi_turnos, "tipos": bi_tipos, "items": bi_items, "pags": bi_pags, "funcs": bi_funcs},
+            "rows": bi_rows
+        }
+        bi_js_path = os.path.join(REPO_DIR, "bi_dados_mes.js")
+        with open(bi_js_path, "w", encoding="utf-8") as f_bi:
+            f_bi.write("// Dados agregados do mês atual (OneBoss, sem canceladas/zeradas) para a aba Power BI\n")
+            f_bi.write("window.BI_DADOS_MES = ")
+            f_bi.write(json.dumps(bi_cube, separators=(",", ":"), ensure_ascii=False))
+            f_bi.write(";\n")
+        print(f"📊 bi_dados_mes.js atualizado ({len(bi_rows)} grupos limpos)!")
+    except Exception as e_bi:
+        print(f"⚠️ Aviso ao atualizar bi_dados_mes.js: {e_bi}")
+
+    # 2. Resumo Operacional para WhatsApp (Turnos & Top Colaboradores)
     msg_wpp = "📊 *RELATÓRIO OPERACIONAL GRU - ONEBOSS*\n"
     msg_wpp += f"📅 *Data:* {data_ultima} ({dias_operacao} dias de operação)\n"
     msg_wpp += "━━━━━━━━━━━━━━━━━━━━━\n\n"
@@ -472,7 +609,7 @@ def processar_relatorio():
     # Sincroniza com GitHub
     print("\n🌐 Enviando para o GitHub Pages...")
     try:
-        subprocess.run(["git", "-C", REPO_DIR, "add", "index.html", "resumo_whatsapp.txt", "resumo_diretoria.txt", "relatorio_diretoria.png", "gerar_card_imagem.py", "atualizar_vendas_python.py", "historico_vendas.json"], check=False)
+        subprocess.run(["git", "-C", REPO_DIR, "add", "index.html", "bi_dados_mes.js", "resumo_whatsapp.txt", "resumo_diretoria.txt", "relatorio_diretoria.png", "gerar_card_imagem.py", "atualizar_vendas_python.py", "historico_vendas.json"], check=False)
         subprocess.run(["git", "-C", REPO_DIR, "commit", "-m", f"feat: geracao automatica de imagem executiva para diretoria ({data_ultima})"], check=False)
         subprocess.run(["git", "-C", REPO_DIR, "push", "origin", "main"], check=False)
         print("🎉 Página online atualizada no GitHub!")
